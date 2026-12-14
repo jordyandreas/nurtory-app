@@ -8,10 +8,11 @@ abstract final class Gap {
 }
 
 abstract final class Corner {
-  /// Buttons and inputs.
-  static const double control = 12;
-  static const double card = 16;
-  static const double sheet = 24;
+  /// Inputs. Half their height, so the ends are round like the buttons.
+  static const double control = 28;
+  static const double message = 16;
+  static const double card = 24;
+  static const double sheet = 28;
 }
 
 /// Smallest comfortable touch target.

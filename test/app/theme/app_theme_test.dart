@@ -45,7 +45,9 @@ void main() {
   });
 
   test('input borders reach 3:1 against the screen', () {
-    expect(contrast(scheme.outline, scheme.surface), greaterThanOrEqualTo(3));
+    for (final behind in [scheme.surface, scheme.surfaceContainerLowest]) {
+      expect(contrast(scheme.outline, behind), greaterThanOrEqualTo(3));
+    }
   });
 
   test('component themes get a real font size', () {

@@ -42,9 +42,6 @@ ThemeData buildAppTheme() {
   );
   final text = _textTheme(base.textTheme);
 
-  const controlShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(Corner.control)),
-  );
   const buttonSize = Size(minTouchTarget, minTouchTarget);
   const buttonPadding = EdgeInsets.symmetric(
     horizontal: Gap.xl,
@@ -74,7 +71,7 @@ ThemeData buildAppTheme() {
       style: FilledButton.styleFrom(
         minimumSize: buttonSize,
         padding: buttonPadding,
-        shape: controlShape,
+        shape: const StadiumBorder(),
         textStyle: text.labelLarge,
       ),
     ),
@@ -82,7 +79,7 @@ ThemeData buildAppTheme() {
       style: OutlinedButton.styleFrom(
         minimumSize: buttonSize,
         padding: buttonPadding,
-        shape: controlShape,
+        shape: const StadiumBorder(),
         side: const BorderSide(color: AppPalette.outline),
         textStyle: text.labelLarge,
       ),
@@ -90,14 +87,17 @@ ThemeData buildAppTheme() {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         minimumSize: buttonSize,
-        shape: controlShape,
+        shape: const StadiumBorder(),
         textStyle: text.labelLarge,
       ),
     ),
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: AppPalette.card,
-      contentPadding: const EdgeInsets.all(Gap.lg),
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: 20,
+        vertical: Gap.lg,
+      ),
       labelStyle: const TextStyle(color: AppPalette.mutedForeground),
       hintStyle: const TextStyle(color: AppPalette.mutedForeground),
       border: _inputBorder(AppPalette.outline),
@@ -107,13 +107,27 @@ ThemeData buildAppTheme() {
       focusedErrorBorder: _inputBorder(AppPalette.error, width: 2),
     ),
     chipTheme: ChipThemeData(
-      backgroundColor: AppPalette.card,
-      selectedColor: _colorScheme.primaryContainer,
-      side: const BorderSide(color: AppPalette.outline),
+      color: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? AppPalette.primary
+            : AppPalette.muted,
+      ),
+      side: BorderSide.none,
       shape: const StadiumBorder(),
       showCheckmark: false,
-      labelStyle: text.labelLarge,
-      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.sm),
+      labelStyle: text.labelLarge!.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? _colorScheme.onPrimary
+              : AppPalette.mutedForeground,
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: Gap.md),
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: _colorScheme.primary,
+      foregroundColor: _colorScheme.onPrimary,
+      shape: const CircleBorder(),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: AppPalette.card,
@@ -127,7 +141,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
-      backgroundColor: AppPalette.background,
+      backgroundColor: AppPalette.card,
       showDragHandle: true,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(Corner.sheet)),
@@ -141,7 +155,9 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
-      shape: controlShape,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Corner.message)),
+      ),
       contentTextStyle: text.bodyMedium!.copyWith(color: Colors.white),
     ),
   );

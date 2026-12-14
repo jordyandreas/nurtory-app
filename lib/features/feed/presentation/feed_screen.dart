@@ -6,6 +6,7 @@ import 'package:nurtory/core/widgets/app_icon.dart';
 import 'package:nurtory/core/widgets/empty_state.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
+import 'package:nurtory/features/feed/presentation/feed_form.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
 class FeedScreen extends ConsumerWidget {
@@ -22,11 +23,18 @@ class FeedScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navFeed)),
+      floatingActionButton: FloatingActionButton(
+        tooltip: l10n.feedAdd,
+        onPressed: () => showFeedForm(context),
+        child: const Icon(Icons.add),
+      ),
       body: switch (ref.watch(feedEntriesProvider)) {
         AsyncValue(value: final entries?) when entries.isEmpty => message(
           l10n.feedEmpty,
         ),
         AsyncValue(value: final entries?) => ListView.builder(
+          // Keeps the last feed clear of the button.
+          padding: const EdgeInsets.only(bottom: 88),
           itemCount: entries.length,
           itemBuilder: (_, index) => _FeedTile(entries[index]),
         ),

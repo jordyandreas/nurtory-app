@@ -65,6 +65,41 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get logDate => 'Tanggal';
+
+  @override
+  String get logTime => 'Jam';
+
+  @override
+  String get logSaveError => 'Catatan tidak tersimpan. Coba lagi.';
+
+  @override
+  String get feedAdd => 'Catat susu';
+
+  @override
+  String get feedSaved => 'Susu tercatat';
+
+  @override
+  String get feedSideLabel => 'Sisi';
+
+  @override
+  String get feedMinutesLabel => 'Menit';
+
+  @override
+  String get feedMinutesHint => 'cth. 15';
+
+  @override
+  String feedMinutesShort(String minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get feedAmountLabel => 'Jumlah (ml)';
+
+  @override
+  String get feedAmountHint => 'cth. 90';
+
+  @override
   String get diaperEmpty => 'Belum ada catatan popok.';
 
   @override
