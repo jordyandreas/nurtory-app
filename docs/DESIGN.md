@@ -13,23 +13,25 @@ Tenang, lembut, dan mudah dibaca saat lelah atau di kamar gelap. Aksi yang palin
 | `background` | `#F7F4FF` | Latar |
 | `card` | `#FFFFFF` | Kartu |
 | `foreground` | `#443D5C` | Teks utama |
-| `mutedForeground` | `#756B8F` | Teks sekunder |
-| `primary` | `#7C6CE0` | Tombol, ikon aktif, tautan |
+| `mutedForeground` | `#6B6185` | Teks sekunder (lebih gelap dari web) |
+| `brand` | `#7C6CE0` | Ungu asli web, untuk ikon dan bidang besar |
+| `primary` | `#6656CC` | Tombol, teks, tautan (lebih gelap dari web) |
 | `onPrimary` | `#FFFFFF` | Teks di atas primary |
 | `lilac` / `onLilac` | `#E4D9FC` / `#4C3D6E` | Chip, sorotan |
 | `sky` / `onSky` | `#D4E2F8` / `#3D5270` | Aksen |
 | `mint` / `onMint` | `#D8EBE3` / `#3D6B58` | Aksen |
 | `muted` | `#F0EBFA` | Latar sekunder |
 | `border` | `#E2DAF2` | Garis |
-| `destructive` | `#E57373` | Hapus, error |
+| `outline` | `#847AA3` | Garis isian dan tombol |
+| `error` | `#B83A45` | Hapus, error (lebih gelap dari web) |
 
-Warna ditulis langsung di `ColorScheme` dan `ThemeExtension`, tidak dibuat otomatis dari satu warna. Kontras di atas putih: `primary` 4.14:1 dan `destructive` 2.99:1, keduanya di bawah batas 4.5:1 untuk teks kecil. Buat varian lebih gelap untuk teks kecil dan label tombol.
+Warna ditulis langsung di `ColorScheme` dan `ThemeExtension`, tidak dibuat otomatis dari satu warna. Warna teks minimal berkontras 4.5:1 dan garis isian 3:1. Keduanya dijaga oleh test.
 
 Warna per jenis catatan: susu lilac, pompa ungu, popok kuning, tidur indigo. Jenis selalu dibedakan juga dengan ikon dan teks, bukan warna saja.
 
 ## 3. Tipografi dan bentuk
 
-- Font Nunito (400, 500, 600, 700), dibundel di app supaya tersedia offline.
+- Font Nunito, dibundel di app supaya tersedia offline. Teks biasa memakai bobot 500, karena 400 terlalu tipis di layar HP. Judul memakai 600 dan 700.
 - Angka durasi dan jam memakai angka selebar sama (`tabularFigures`).
 - Sudut: kartu 16, tombol dan isian 12, chip bulat penuh.
 - Jarak memakai kelipatan 4. Tepi layar 16.
