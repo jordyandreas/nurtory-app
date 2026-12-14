@@ -146,6 +146,60 @@ abstract class AppLocalizations {
   /// **'Belum ada catatan susu.'**
   String get feedEmpty;
 
+  /// No description provided for @feedLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan susu tidak bisa dimuat.'**
+  String get feedLoadError;
+
+  /// No description provided for @feedNursing.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusui'**
+  String get feedNursing;
+
+  /// No description provided for @feedBreastMilk.
+  ///
+  /// In id, this message translates to:
+  /// **'ASI botol'**
+  String get feedBreastMilk;
+
+  /// No description provided for @feedFormula.
+  ///
+  /// In id, this message translates to:
+  /// **'Sufor'**
+  String get feedFormula;
+
+  /// No description provided for @feedSideLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'Kiri'**
+  String get feedSideLeft;
+
+  /// No description provided for @feedSideRight.
+  ///
+  /// In id, this message translates to:
+  /// **'Kanan'**
+  String get feedSideRight;
+
+  /// No description provided for @feedSideBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'Keduanya'**
+  String get feedSideBoth;
+
+  /// No description provided for @feedMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'{minutes} menit'**
+  String feedMinutes(String minutes);
+
+  /// No description provided for @feedAmount.
+  ///
+  /// In id, this message translates to:
+  /// **'{amount} ml'**
+  String feedAmount(String amount);
+
   /// No description provided for @diaperEmpty.
   ///
   /// In id, this message translates to:

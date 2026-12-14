@@ -34,6 +34,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedEmpty => 'Belum ada catatan susu.';
 
   @override
+  String get feedLoadError => 'Catatan susu tidak bisa dimuat.';
+
+  @override
+  String get feedNursing => 'Menyusui';
+
+  @override
+  String get feedBreastMilk => 'ASI botol';
+
+  @override
+  String get feedFormula => 'Sufor';
+
+  @override
+  String get feedSideLeft => 'Kiri';
+
+  @override
+  String get feedSideRight => 'Kanan';
+
+  @override
+  String get feedSideBoth => 'Keduanya';
+
+  @override
+  String feedMinutes(String minutes) {
+    return '$minutes menit';
+  }
+
+  @override
+  String feedAmount(String amount) {
+    return '$amount ml';
+  }
+
+  @override
   String get diaperEmpty => 'Belum ada catatan popok.';
 
   @override

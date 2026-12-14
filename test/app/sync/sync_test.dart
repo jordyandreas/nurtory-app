@@ -1,0 +1,112 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nurtory/features/auth/domain/auth_user.dart';
+
+import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_sync_server.dart';
+import '../../helpers/pump_app.dart';
+
+void main() {
+  late FakeSyncServer server;
+
+  setUp(() {
+    resetPreferences();
+    server = FakeSyncServer();
+  });
+
+  void saveOnWeb(
+    String id, {
+    String userId = 'user-1',
+    String kind = 'formula',
+    String? side,
+    int? minutes,
+    int? amountMl,
+  }) => server.rows[id] = {
+    'id': id,
+    'user_id': userId,
+    'logged_date': '2026-12-14',
+    'logged_time': '16:23:00',
+    'kind': kind,
+    'side': side,
+    'duration_min': minutes,
+    'amount_ml': amountMl,
+  };
+
+  Future<void> openFeeds(WidgetTester tester, [String tab = 'Susu']) async {
+    await tester.tap(find.text(tab).last);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('shows the feeds that were saved in the web app', (tester) async {
+    saveOnWeb('a', amountMl: 90);
+    saveOnWeb('b', kind: 'bottle-breast');
+    saveOnWeb('c', kind: 'breast', side: 'left', minutes: 15);
+
+    await pumpApp(tester, server: server);
+    await openFeeds(tester);
+
+    expect(find.text('Sufor · 90 ml'), findsOneWidget);
+    expect(find.text('ASI botol'), findsOneWidget);
+    expect(find.text('Menyusui · Kiri · 15 menit'), findsOneWidget);
+    expect(find.text('14 Desember 2026, 16:23'), findsNWidgets(3));
+  });
+
+  testWidgets('shows them in English too', (tester) async {
+    saveOnWeb('a', kind: 'breast', side: 'both', minutes: 15);
+
+    await pumpApp(tester, server: server, phoneLocale: const Locale('en'));
+    await openFeeds(tester, 'Milk');
+
+    expect(find.text('Nursing · Both · 15 min'), findsOneWidget);
+    expect(find.text('December 14, 2026, 4:23 PM'), findsOneWidget);
+  });
+
+  testWidgets('says so when there are none', (tester) async {
+    await pumpApp(tester, server: server);
+    await openFeeds(tester);
+
+    expect(find.text('Belum ada catatan susu.'), findsOneWidget);
+  });
+
+  testWidgets('coming back to the app brings new feeds', (tester) async {
+    await pumpApp(tester, server: server);
+    await openFeeds(tester);
+    saveOnWeb('a', amountMl: 90);
+
+    [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ].forEach(tester.binding.handleAppLifecycleStateChanged);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Sufor · 90 ml'), findsOneWidget);
+  });
+
+  testWidgets('does not ask the server anything when signed out', (
+    tester,
+  ) async {
+    await pumpApp(tester, server: server, auth: FakeAuthRepository());
+
+    expect(server.requests, isEmpty);
+  });
+
+  testWidgets('another account gets its own feeds', (tester) async {
+    saveOnWeb('a', amountMl: 90);
+    saveOnWeb('b', userId: 'user-2', amountMl: 120);
+    final auth = FakeAuthRepository(currentUser: testUser);
+    await pumpApp(tester, server: server, auth: auth);
+
+    auth.setUser(null);
+    await tester.pumpAndSettle();
+    auth.setUser(const AuthUser(id: 'user-2', email: 'other@example.com'));
+    await tester.pumpAndSettle();
+    await openFeeds(tester);
+
+    expect(find.text('Sufor · 120 ml'), findsOneWidget);
+    expect(find.text('Sufor · 90 ml'), findsNothing);
+  });
+}

@@ -34,6 +34,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedEmpty => 'No milk logged yet.';
 
   @override
+  String get feedLoadError => 'Couldn\'t load the milk log.';
+
+  @override
+  String get feedNursing => 'Nursing';
+
+  @override
+  String get feedBreastMilk => 'Bottled breast milk';
+
+  @override
+  String get feedFormula => 'Formula';
+
+  @override
+  String get feedSideLeft => 'Left';
+
+  @override
+  String get feedSideRight => 'Right';
+
+  @override
+  String get feedSideBoth => 'Both';
+
+  @override
+  String feedMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String feedAmount(String amount) {
+    return '$amount ml';
+  }
+
+  @override
   String get diaperEmpty => 'No diapers logged yet.';
 
   @override
