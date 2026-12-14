@@ -8,8 +8,12 @@ import 'package:nurtory/core/preferences/preferences.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
-    final license = await rootBundle.loadString('assets/fonts/OFL.txt');
-    yield LicenseEntryWithLineBreaks(const ['Nunito'], license);
+    final nunito = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(const ['Nunito'], nunito);
+    final lucide = await rootBundle.loadString(
+      'assets/icons/LUCIDE_LICENSE.txt',
+    );
+    yield LicenseEntryWithLineBreaks(const ['Lucide'], lucide);
   });
 
   final preferences = await loadPreferences();

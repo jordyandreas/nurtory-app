@@ -18,7 +18,8 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 - [x] Tema, font, dan komponen dasar
 - [x] Dua bahasa
 - [ ] Login, daftar, keluar, dan sesi tersimpan
-- [ ] Navigasi lima tab dengan redirect login
+- [x] Navigasi lima tab
+- [ ] Redirect ke login jika belum ada sesi
 
 **Selesai jika:** pengguna bisa login, menutup app, lalu membukanya lagi tanpa login ulang.
 

@@ -140,77 +140,35 @@ abstract class AppLocalizations {
   /// **'Tidur'**
   String get navSleep;
 
-  /// No description provided for @greetingMorning.
+  /// No description provided for @feedEmpty.
   ///
   /// In id, this message translates to:
-  /// **'Selamat pagi'**
-  String get greetingMorning;
+  /// **'Belum ada catatan susu.'**
+  String get feedEmpty;
 
-  /// No description provided for @asleepNow.
+  /// No description provided for @diaperEmpty.
   ///
   /// In id, this message translates to:
-  /// **'Sedang tidur'**
-  String get asleepNow;
+  /// **'Belum ada catatan popok.'**
+  String get diaperEmpty;
 
-  /// Short duration, for example 1h 45m
+  /// No description provided for @pumpEmpty.
   ///
   /// In id, this message translates to:
-  /// **'{hours}j {minutes}m'**
-  String durationHoursMinutes(int hours, int minutes);
+  /// **'Belum ada catatan pompa.'**
+  String get pumpEmpty;
 
-  /// No description provided for @amountLabel.
+  /// No description provided for @sleepEmpty.
   ///
   /// In id, this message translates to:
-  /// **'Jumlah'**
-  String get amountLabel;
+  /// **'Belum ada catatan tidur.'**
+  String get sleepEmpty;
 
-  /// No description provided for @emailLabel.
+  /// No description provided for @homeEmpty.
   ///
   /// In id, this message translates to:
-  /// **'Email'**
-  String get emailLabel;
-
-  /// No description provided for @emailInvalid.
-  ///
-  /// In id, this message translates to:
-  /// **'Email belum benar'**
-  String get emailInvalid;
-
-  /// No description provided for @save.
-  ///
-  /// In id, this message translates to:
-  /// **'Simpan'**
-  String get save;
-
-  /// No description provided for @cancel.
-  ///
-  /// In id, this message translates to:
-  /// **'Batal'**
-  String get cancel;
-
-  /// No description provided for @feedSaved.
-  ///
-  /// In id, this message translates to:
-  /// **'Susu tersimpan'**
-  String get feedSaved;
-
-  /// Temporary: theme preview only
-  ///
-  /// In id, this message translates to:
-  /// **'Contoh tampilan tema'**
-  String get previewSubtitle;
-
-  /// Temporary: theme preview only
-  ///
-  /// In id, this message translates to:
-  /// **'Form'**
-  String get previewForm;
-
-  /// Temporary: theme preview only
-  ///
-  /// In id, this message translates to:
-  /// **'Tidak aktif'**
-  String get previewDisabled;
+  /// **'Belum ada catatan.'**
+  String get homeEmpty;
 }
 
 class _AppLocalizationsDelegate

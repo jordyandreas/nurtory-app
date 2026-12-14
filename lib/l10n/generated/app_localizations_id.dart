@@ -31,40 +31,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get navSleep => 'Tidur';
 
   @override
-  String get greetingMorning => 'Selamat pagi';
+  String get feedEmpty => 'Belum ada catatan susu.';
 
   @override
-  String get asleepNow => 'Sedang tidur';
+  String get diaperEmpty => 'Belum ada catatan popok.';
 
   @override
-  String durationHoursMinutes(int hours, int minutes) {
-    return '${hours}j ${minutes}m';
-  }
+  String get pumpEmpty => 'Belum ada catatan pompa.';
 
   @override
-  String get amountLabel => 'Jumlah';
+  String get sleepEmpty => 'Belum ada catatan tidur.';
 
   @override
-  String get emailLabel => 'Email';
-
-  @override
-  String get emailInvalid => 'Email belum benar';
-
-  @override
-  String get save => 'Simpan';
-
-  @override
-  String get cancel => 'Batal';
-
-  @override
-  String get feedSaved => 'Susu tersimpan';
-
-  @override
-  String get previewSubtitle => 'Contoh tampilan tema';
-
-  @override
-  String get previewForm => 'Form';
-
-  @override
-  String get previewDisabled => 'Tidak aktif';
+  String get homeEmpty => 'Belum ada catatan.';
 }

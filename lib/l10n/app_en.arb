@@ -7,16 +7,9 @@
   "navDiaper": "Diapers",
   "navPump": "Pump",
   "navSleep": "Sleep",
-  "greetingMorning": "Good morning",
-  "asleepNow": "Asleep now",
-  "durationHoursMinutes": "{hours}h {minutes}m",
-  "amountLabel": "Amount",
-  "emailLabel": "Email",
-  "emailInvalid": "This email doesn't look right",
-  "save": "Save",
-  "cancel": "Cancel",
-  "feedSaved": "Milk saved",
-  "previewSubtitle": "Theme preview",
-  "previewForm": "Form",
-  "previewDisabled": "Disabled"
+  "feedEmpty": "No milk logged yet.",
+  "diaperEmpty": "No diapers logged yet.",
+  "pumpEmpty": "No pumps logged yet.",
+  "sleepEmpty": "No sleep logged yet.",
+  "homeEmpty": "Nothing logged yet."
 }
