@@ -105,7 +105,7 @@ Selain salinan tabel di atas:
 
 | Tabel | Isi |
 |---|---|
-| `outbox` | Urutan, akun, tabel, id baris, aksi. Satu catatan paling banyak punya satu antrean. Jumlah percobaan dan error terakhir ditambahkan bersama sinkronisasi |
+| `outbox` | Urutan, akun, tabel, id baris, aksi, alasan ditolak server (null berarti masih menunggu). Satu catatan paling banyak punya satu antrean |
 | `sync_state` | Akun, tabel, waktu sinkronisasi terakhir yang lengkap |
 
 ## Project Supabase
