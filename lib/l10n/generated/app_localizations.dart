@@ -169,6 +169,120 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Belum ada catatan.'**
   String get homeEmpty;
+
+  /// No description provided for @authSignIn.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk'**
+  String get authSignIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar'**
+  String get authSignUp;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Buat akun'**
+  String get authCreateAccount;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authEmailInvalid.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan email yang valid.'**
+  String get authEmailInvalid;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi'**
+  String get authPassword;
+
+  /// No description provided for @authPasswordHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Minimal 6 karakter'**
+  String get authPasswordHint;
+
+  /// No description provided for @authPasswordShort.
+  ///
+  /// In id, this message translates to:
+  /// **'Minimal 6 karakter.'**
+  String get authPasswordShort;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan kata sandi'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Sembunyikan kata sandi'**
+  String get authHidePassword;
+
+  /// No description provided for @authConfirmEmail.
+  ///
+  /// In id, this message translates to:
+  /// **'Cek email untuk mengaktifkan akun.'**
+  String get authConfirmEmail;
+
+  /// No description provided for @authErrorCredentials.
+  ///
+  /// In id, this message translates to:
+  /// **'Email atau kata sandi salah.'**
+  String get authErrorCredentials;
+
+  /// No description provided for @authErrorEmailTaken.
+  ///
+  /// In id, this message translates to:
+  /// **'Email ini sudah terdaftar. Coba masuk.'**
+  String get authErrorEmailTaken;
+
+  /// No description provided for @authErrorWeakPassword.
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi ini terlalu lemah. Coba yang lain.'**
+  String get authErrorWeakPassword;
+
+  /// No description provided for @authErrorTooMany.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.'**
+  String get authErrorTooMany;
+
+  /// No description provided for @authErrorNetwork.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak bisa terhubung. Cek internet, lalu coba lagi.'**
+  String get authErrorNetwork;
+
+  /// No description provided for @authErrorUnknown.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada yang salah. Coba lagi.'**
+  String get authErrorUnknown;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun'**
+  String get accountTitle;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar'**
+  String get accountSignOut;
 }
 
 class _AppLocalizationsDelegate

@@ -72,6 +72,16 @@ void main() {
     expect(tab('Sleep'), findsOneWidget);
   });
 
+  testWidgets('an open sheet covers the bottom bar', (tester) async {
+    for (final tooltip in ['Bahasa', 'Akun']) {
+      await pumpApp(tester);
+      await tester.tap(find.byTooltip(tooltip));
+      await tester.pumpAndSettle();
+
+      expect(tab('Susu').hitTestable(), findsNothing, reason: tooltip);
+    }
+  });
+
   testWidgets('every tab fits a small phone at 200% text size', (tester) async {
     tester.view.physicalSize = const Size(320, 480);
     tester.view.devicePixelRatio = 1;

@@ -44,4 +44,64 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeEmpty => 'Belum ada catatan.';
+
+  @override
+  String get authSignIn => 'Masuk';
+
+  @override
+  String get authSignUp => 'Daftar';
+
+  @override
+  String get authCreateAccount => 'Buat akun';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authEmailInvalid => 'Masukkan email yang valid.';
+
+  @override
+  String get authPassword => 'Kata sandi';
+
+  @override
+  String get authPasswordHint => 'Minimal 6 karakter';
+
+  @override
+  String get authPasswordShort => 'Minimal 6 karakter.';
+
+  @override
+  String get authShowPassword => 'Tampilkan kata sandi';
+
+  @override
+  String get authHidePassword => 'Sembunyikan kata sandi';
+
+  @override
+  String get authConfirmEmail => 'Cek email untuk mengaktifkan akun.';
+
+  @override
+  String get authErrorCredentials => 'Email atau kata sandi salah.';
+
+  @override
+  String get authErrorEmailTaken => 'Email ini sudah terdaftar. Coba masuk.';
+
+  @override
+  String get authErrorWeakPassword =>
+      'Kata sandi ini terlalu lemah. Coba yang lain.';
+
+  @override
+  String get authErrorTooMany =>
+      'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.';
+
+  @override
+  String get authErrorNetwork =>
+      'Tidak bisa terhubung. Cek internet, lalu coba lagi.';
+
+  @override
+  String get authErrorUnknown => 'Ada yang salah. Coba lagi.';
+
+  @override
+  String get accountTitle => 'Akun';
+
+  @override
+  String get accountSignOut => 'Keluar';
 }

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nurtory/app/app.dart';
 import 'package:nurtory/core/preferences/preferences.dart';
+import 'package:nurtory/core/supabase/supabase.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,7 +17,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(const ['Lucide'], lucide);
   });
 
-  final preferences = await loadPreferences();
+  final (preferences, _) = await (loadPreferences(), initializeSupabase()).wait;
   runApp(
     ProviderScope(
       overrides: [preferencesProvider.overrideWithValue(preferences)],

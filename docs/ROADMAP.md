@@ -8,7 +8,7 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 - [x] Flutter 3.50.1 terpasang; app kosong berjalan di emulator Android dan simulator iOS
 - [x] Project dibuat (nama package `nurtory`), dengan lint dan `.gitignore`
 - [x] `AGENTS.md` berisi batasan dari PRD bagian 3
-- [ ] Akun contoh didaftarkan lewat web dengan data fiktif, dan `env/dev.json` diisi
+- [x] Akun contoh didaftarkan lewat web dengan data fiktif, dan `env/dev.json` diisi
 - [x] Repo GitHub public dan CI berjalan
 
 **Selesai jika:** app kosong berjalan di emulator Android dan simulator iOS.
@@ -17,9 +17,9 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 
 - [x] Tema, font, dan komponen dasar
 - [x] Dua bahasa
-- [ ] Login, daftar, keluar, dan sesi tersimpan
+- [x] Login, daftar, keluar, dan sesi tersimpan
 - [x] Navigasi lima tab
-- [ ] Redirect ke login jika belum ada sesi
+- [x] Redirect ke login jika belum ada sesi
 
 **Selesai jika:** pengguna bisa login, menutup app, lalu membukanya lagi tanpa login ulang.
 
