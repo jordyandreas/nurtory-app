@@ -1,0 +1,100 @@
+# Desain
+
+Status: draft untuk review. Warna dan karakter mengikuti versi web; navigasi dan form disesuaikan untuk HP.
+
+## 1. Arah
+
+Tenang, lembut, dan mudah dibaca saat lelah atau di kamar gelap. Aksi yang paling sering dipakai ada di jangkauan ibu jari.
+
+## 2. Warna
+
+| Token | Nilai | Dipakai untuk |
+|---|---|---|
+| `background` | `#F7F4FF` | Latar |
+| `card` | `#FFFFFF` | Kartu |
+| `foreground` | `#443D5C` | Teks utama |
+| `mutedForeground` | `#756B8F` | Teks sekunder |
+| `primary` | `#7C6CE0` | Tombol, ikon aktif, tautan |
+| `onPrimary` | `#FFFFFF` | Teks di atas primary |
+| `lilac` / `onLilac` | `#E4D9FC` / `#4C3D6E` | Chip, sorotan |
+| `sky` / `onSky` | `#D4E2F8` / `#3D5270` | Aksen |
+| `mint` / `onMint` | `#D8EBE3` / `#3D6B58` | Aksen |
+| `muted` | `#F0EBFA` | Latar sekunder |
+| `border` | `#E2DAF2` | Garis |
+| `destructive` | `#E57373` | Hapus, error |
+
+Warna ditulis langsung di `ColorScheme` dan `ThemeExtension`, tidak dibuat otomatis dari satu warna. Kontras di atas putih: `primary` 4.14:1 dan `destructive` 2.99:1, keduanya di bawah batas 4.5:1 untuk teks kecil. Buat varian lebih gelap untuk teks kecil dan label tombol.
+
+Warna per jenis catatan: susu lilac, pompa ungu, popok kuning, tidur indigo. Jenis selalu dibedakan juga dengan ikon dan teks, bukan warna saja.
+
+## 3. Tipografi dan bentuk
+
+- Font Nunito (400, 500, 600, 700), dibundel di app supaya tersedia offline.
+- Angka durasi dan jam memakai angka selebar sama (`tabularFigures`).
+- Sudut: kartu 16, tombol dan isian 12, chip bulat penuh.
+- Jarak memakai kelipatan 4. Tepi layar 16.
+- Target sentuh minimal 48 dp.
+
+Efek kaca dari versi web hanya dipakai di bar navigasi. Blur di setiap kartu membebani HP kelas bawah.
+
+## 4. Navigasi
+
+```
+Login
+└── Tab bawah
+    ├── Home ── Profil anak
+    │        ├─ Pertumbuhan
+    │        └─ Pengaturan (bahasa, pengingat, akun)
+    ├── Susu
+    ├── Popok
+    ├── Pompa
+    └── Tidur
+        (tombol catat cepat tersedia di semua tab)
+```
+
+Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" pindah ke Home.
+
+## 5. Pola layar
+
+**Layar fitur** (Susu, Popok, Pompa, Tidur), dari atas ke bawah:
+1. Catatan terakhir dan jadwal berikutnya
+2. Pilihan rentang dan ringkasan
+3. Grafik untuk rentang lebih dari satu hari
+4. Pilihan tanggal dan riwayat
+
+**Form catat**
+- Tanggal dan jam sudah terisi waktu sekarang.
+- Chip preset di atas isian angka.
+- Tombol simpan tetap terlihat di atas keyboard.
+- Setelah simpan: sheet tertutup, lalu snackbar dengan aksi WhatsApp.
+
+**Riwayat**
+- Ketuk baris untuk mengubah. Hapus lewat menu baris, dengan konfirmasi.
+
+## 6. Keadaan layar
+
+| Keadaan | Tampilan |
+|---|---|
+| Pertama kali memuat | Skeleton |
+| Kosong | Ilustrasi kecil, satu kalimat, tombol catat |
+| Offline | Bar tipis; layar tetap bisa dipakai |
+| Belum terkirim | Ikon kecil di baris |
+| Gagal terkirim | Tanda di baris dengan pilihan coba lagi atau hapus |
+| Error memuat | Pesan singkat dan tombol coba lagi |
+
+## 7. Aksesibilitas
+
+- Semua ikon tombol punya label.
+- Layar tetap terbaca pada ukuran teks 200%.
+- Animasi dikurangi jika pengaturan sistem memintanya.
+- Grafik punya ringkasan teks untuk pembaca layar.
+
+## 8. Bahasa dan format
+
+- Indonesia adalah bahasa awal, sama seperti web.
+- Jam: 24 jam untuk Indonesia, AM/PM untuk Inggris.
+- Teks diambil dari file terjemahan web supaya istilahnya sama.
+
+## 9. Aset
+
+Ikon Lucide, ditambah ikon popok dan pompa buatan sendiri dari versi web. Logo diambil dari `public/logo.png` di repo web.

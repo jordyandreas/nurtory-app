@@ -1,0 +1,87 @@
+# Roadmap
+
+Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibagi menjadi beberapa perubahan kecil yang bisa di-review satu per satu.
+
+## Fase 0: Persiapan
+
+- [x] Lima dokumen di folder ini disetujui
+- [x] Flutter 3.50.1 terpasang; app kosong berjalan di emulator Android dan simulator iOS
+- [x] Project dibuat (nama package `nurtory`), dengan lint dan `.gitignore`
+- [x] `AGENTS.md` berisi batasan dari PRD bagian 3
+- [ ] Project Supabase development dibuat dan diisi data contoh
+- [ ] Repo GitHub private dan CI berjalan
+
+**Selesai jika:** app kosong berjalan di emulator Android dan simulator iOS.
+
+## Fase 1: Fondasi
+
+- [ ] Tema, font, dan komponen dasar
+- [ ] Dua bahasa
+- [ ] Login, daftar, keluar, dan sesi tersimpan
+- [ ] Navigasi lima tab dengan redirect login
+
+**Selesai jika:** pengguna bisa login, menutup app, lalu membukanya lagi tanpa login ulang.
+
+## Fase 2: Susu dari ujung ke ujung
+
+Fase terpenting, karena polanya dipakai semua fitur lain.
+
+- [ ] Domain: model, validasi, ringkasan, beserta test
+- [ ] Fixture JSON dari versi web dan test kesesuaian
+- [ ] Drift: tabel Susu dan antrean
+- [ ] Sinkronisasi kirim dan tarik, beserta test
+- [ ] Layar: form, riwayat, ringkasan, ubah, hapus
+- [ ] Test widget untuk form
+
+**Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web development.
+
+## Fase 3: Fitur inti
+
+- [ ] Popok (**dikerjakan sendiri oleh pemilik project**, mengikuti pola Susu)
+- [ ] Pompa
+- [ ] Tidur, termasuk lewat tengah malam dan lupa mencatat bangun
+- [ ] Profil anak
+- [ ] Home: ringkasan, catat cepat, linimasa
+- [ ] Bagikan ke WhatsApp
+
+**Selesai jika:** aktivitas satu hari penuh bisa dicatat tanpa membuka web.
+
+## Fase 4: Fitur unggulan
+
+- [ ] Pertumbuhan dan grafik WHO dengan `CustomPainter`
+- [ ] Pengingat susu dan pompa dengan notifikasi lokal
+- [ ] Tampilan status sinkronisasi dan penanganan gagal kirim
+- [ ] Uji kinerja dengan 10.000 catatan
+
+**Selesai jika:** semua fitur v1.0 di PRD berfungsi di Android dan iOS.
+
+## Fase 5: Kemasan portfolio
+
+- [ ] README bahasa Inggris: masalah, screenshot, GIF, diagram, keputusan teknis, cara menjalankan
+- [ ] Akun demo dengan data contoh, dan cara mengembalikan datanya
+- [ ] APK di GitHub Releases
+- [ ] Cek seluruh riwayat git: tidak ada kunci, data anak, atau data pribadi
+- [ ] Repo diubah menjadi public
+
+**Selesai jika:** orang lain bisa mencoba app dan memahami kodenya tanpa bantuan. **Mulai melamar di titik ini.**
+
+## Setelah v1.0
+
+- **v1.1:** Makanan, Kesehatan, Potty, Milestone, Vaksin, perayaan umur, pengaturan preset ml
+- **v1.2:** mode Kehamilan
+- **Rilis ke store:** putuskan fitur hapus akun (butuh perubahan backend), buat kebijakan privasi, siapkan akun developer
+
+## Cara kerja
+
+1. Tiap perubahan kecil dan punya satu tujuan.
+2. Alasan keputusan dijelaskan sebelum kode dilanjutkan.
+3. Pemilik project me-review dan bisa menjelaskan ulang sebelum lanjut.
+4. Perubahan keputusan dicatat di dokumen ini atau `ARCHITECTURE.md`.
+
+### Pertanyaan yang harus bisa dijawab saat interview
+
+- Kenapa Riverpod, dan bagaimana provider diganti saat test?
+- Kenapa UI membaca Drift, bukan Supabase?
+- Apa yang terjadi jika dua perangkat mengubah catatan yang sama?
+- Bagaimana mencegah sinkronisasi menghapus data saat koneksi putus?
+- Kenapa tidur disimpan sebagai dua kejadian, bukan satu sesi?
