@@ -1,0 +1,10 @@
+# Web fixtures
+
+The app must calculate the same numbers as the web app. These scripts run the web app's own TypeScript functions on made-up data and save the results in `test/fixtures/`. The Dart tests compare against those files.
+
+Run a script again after the rules change in the web app. It needs the web repo next to this one, with its packages installed. The script only reads the web repo, and CI uses the saved files.
+
+```bash
+WEB=../monitoring-baby-dashboard
+"$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/feed.ts > test/fixtures/feed.json
+```

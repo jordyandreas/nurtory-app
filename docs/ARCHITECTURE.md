@@ -36,6 +36,7 @@ lib/
 │   ├── sync/             # antrean kirim dan tarik data
 │   ├── supabase/         # client dan mapper umum
 │   ├── time/             # jam yang bisa diganti saat test
+│   ├── logs/             # tanggal-jam catatan, jarak antar sesi, preset ml
 │   └── widgets/          # komponen bersama
 ├── features/
 │   ├── auth/
@@ -126,7 +127,7 @@ Lima tab dengan `StatefulShellRoute`: Home, Susu, Popok, Pompa, Tidur. Path sama
 | Jenis | Yang dites |
 |---|---|
 | Unit | Semua aturan domain, terutama tidur, umur, WHO, dan jadwal |
-| Kesesuaian dengan web | Output fungsi TypeScript disimpan sebagai JSON, lalu dibandingkan dengan Dart |
+| Kesesuaian dengan web | Output fungsi TypeScript disimpan sebagai JSON lewat `tool/web_fixtures/`, lalu dibandingkan dengan Dart |
 | Repository dan sync | Drift di memori dengan Supabase tiruan: offline, kirim ulang, halaman gagal, penghapusan |
 | Widget | Validasi form Susu, Popok, Tidur, dan Pertumbuhan |
 | Golden | Grafik WHO |
