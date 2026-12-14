@@ -9,7 +9,7 @@ Baca dulu sebelum menulis kode: `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/DAT
 1. Repo web (`../monitoring-baby-dashboard`) hanya dibaca. Jangan edit, commit, atau ubah branch di sana.
 2. Jangan ubah Supabase: tidak ada migrasi, perubahan RLS, trigger, atau Edge Function. Jangan jalankan `supabase db push`.
 3. Jika fitur butuh perubahan backend, berhenti dan tanya pemilik project.
-4. Development memakai project Supabase development. Jangan sambungkan ke project asli tanpa izin.
+4. App memakai project Supabase yang sama dengan web. Login hanya dengan akun contoh sampai sinkronisasi teruji. Jangan pakai akun asli tanpa izin.
 5. Jangan commit `env/dev.json`, `env/prod.json`, service role key, atau data anak yang asli.
 
 ## Aturan kode

@@ -8,7 +8,7 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 - [x] Flutter 3.50.1 terpasang; app kosong berjalan di emulator Android dan simulator iOS
 - [x] Project dibuat (nama package `nurtory`), dengan lint dan `.gitignore`
 - [x] `AGENTS.md` berisi batasan dari PRD bagian 3
-- [ ] Project Supabase development dibuat dan diisi data contoh
+- [ ] Akun contoh didaftarkan lewat web dengan data fiktif, dan `env/dev.json` diisi
 - [ ] Repo GitHub private dan CI berjalan
 
 **Selesai jika:** app kosong berjalan di emulator Android dan simulator iOS.
@@ -33,7 +33,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [ ] Layar: form, riwayat, ringkasan, ubah, hapus
 - [ ] Test widget untuk form
 
-**Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web development.
+**Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web dengan akun contoh.
 
 ## Fase 3: Fitur inti
 
@@ -51,14 +51,14 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [ ] Pertumbuhan dan grafik WHO dengan `CustomPainter`
 - [ ] Pengingat susu dan pompa dengan notifikasi lokal
 - [ ] Tampilan status sinkronisasi dan penanganan gagal kirim
-- [ ] Uji kinerja dengan 10.000 catatan
+- [ ] Uji kinerja dengan 10.000 catatan di database lokal, tanpa mengirimnya ke server
 
 **Selesai jika:** semua fitur v1.0 di PRD berfungsi di Android dan iOS.
 
 ## Fase 5: Kemasan portfolio
 
 - [ ] README bahasa Inggris: masalah, screenshot, GIF, diagram, keputusan teknis, cara menjalankan
-- [ ] Akun demo dengan data contoh, dan cara mengembalikan datanya
+- [ ] Putuskan bentuk demo publik: akun demo yang dibagikan akan berada di backend asli
 - [ ] APK di GitHub Releases
 - [ ] Cek seluruh riwayat git: tidak ada kunci, data anak, atau data pribadi
 - [ ] Repo diubah menjadi public

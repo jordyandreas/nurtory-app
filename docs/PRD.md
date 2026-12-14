@@ -23,7 +23,7 @@ Nurtory mencatat perjalanan anak, dari kehamilan sampai balita. Versi web sudah 
 2. Tidak ada perubahan Supabase dari project ini: tabel, RLS, trigger, maupun Edge Function.
 3. Data yang ditulis app harus tetap terbaca benar di web. Formatnya ada di [DATA_MODEL.md](DATA_MODEL.md).
 4. Fitur yang butuh perubahan backend harus ditanyakan dulu ke pemilik project.
-5. Development dan demo memakai project Supabase terpisah dengan data contoh.
+5. App memakai project Supabase yang sama dengan web. Sampai sinkronisasi selesai dan teruji, login di app hanya dengan akun contoh berisi data fiktif, bukan akun asli.
 
 ## 4. Cakupan rilis
 

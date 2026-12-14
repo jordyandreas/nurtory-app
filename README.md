@@ -9,7 +9,7 @@ A Flutter app (Android and iOS) for tracking a baby's feeds, diapers, pumping, s
 Requires Flutter 3.50.1 or newer on the stable channel.
 
 ```bash
-cp env/example.json env/dev.json   # then fill in your Supabase development project
+cp env/example.json env/dev.json   # then fill in your Supabase URL and anon key
 flutter pub get
 flutter run --dart-define-from-file=env/dev.json
 ```

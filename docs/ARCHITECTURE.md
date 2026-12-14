@@ -141,6 +141,6 @@ GitHub Actions menjalankan cek format, `flutter analyze`, dan `flutter test` di 
 | Risiko | Penanganan |
 |---|---|
 | Sinkronisasi menghapus data | Hapus lokal hanya setelah semua halaman berhasil; dites khusus |
-| Bug merusak data asli | Development memakai project Supabase terpisah |
-| Tarikan penuh makin berat | Cukup untuk satu keluarga; diukur dengan data 10.000 baris |
+| Bug merusak data asli | Backend sama dengan web, jadi app hanya login dengan akun contoh sampai sinkronisasi teruji. RLS memisahkan data antar akun |
+| Tarikan penuh makin berat | Cukup untuk satu keluarga; diukur dengan 10.000 baris di database lokal dan server tiruan |
 | Hasil hitungan berbeda dari web | Test kesesuaian dengan fixture JSON |

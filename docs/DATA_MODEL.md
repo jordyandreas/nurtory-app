@@ -106,10 +106,12 @@ Selain salinan tabel di atas:
 | `outbox` | Urutan, akun, tabel, id baris, aksi, isi, jumlah percobaan, error terakhir |
 | `sync_state` | Akun, tabel, waktu sinkronisasi terakhir yang lengkap |
 
-## Project Supabase development
+## Project Supabase
 
-Buat project baru, lalu jalankan semua file migrasi dari repo web secara berurutan. Perhatikan:
+App memakai project Supabase yang sama dengan web. Tidak ada project development terpisah.
 
-- `20261122120000_sleep_events.sql` menghapus dan membuat ulang `sleep_logs`. Aman di project kosong, berbahaya di project yang sudah berisi data.
-- `20261005190000_push_reminders.sql` mencoba memasang penjadwal push, lalu `20261018120000_disable_push_cron.sql` mematikannya. Jalankan keduanya; tidak perlu mengisi secret push.
-- Jangan pernah menjalankan `supabase db push` ke project asli dari project ini.
+- Sampai sinkronisasi selesai dan teruji, login di app hanya dengan akun contoh: email berbeda dari akun asli, dengan profil bayi fiktif.
+- RLS membatasi setiap akun ke barisnya sendiri, jadi bug di app saat memakai akun contoh tidak menyentuh data akun lain.
+- `env/dev.json` berisi URL dan anon key yang sama dengan web, dan tidak di-commit.
+- Jangan pernah menjalankan migrasi atau `supabase db push` dari project ini.
+- Uji beban memakai database lokal dan server tiruan, bukan backend ini.
