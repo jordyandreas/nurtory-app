@@ -14,7 +14,7 @@ flutter pub get
 flutter run --dart-define-from-file=env/dev.json
 ```
 
-Generated code is committed. After changing a Riverpod provider, run `dart run build_runner build`. After changing a translation in `lib/l10n/*.arb`, run `flutter gen-l10n`.
+Generated code is committed. After changing a Riverpod provider, a Freezed model, or a Drift table, run `dart run build_runner build`. After changing a translation in `lib/l10n/*.arb`, run `flutter gen-l10n`.
 
 ## Checks
 

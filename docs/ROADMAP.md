@@ -29,7 +29,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 
 - [x] Domain: model, validasi, ringkasan, beserta test
 - [x] Fixture JSON dari versi web dan test kesesuaian
-- [ ] Drift: tabel Susu dan antrean
+- [x] Drift: tabel Susu dan antrean
 - [ ] Sinkronisasi kirim dan tarik, beserta test
 - [ ] Layar: form, riwayat, ringkasan, ubah, hapus
 - [ ] Test widget untuk form

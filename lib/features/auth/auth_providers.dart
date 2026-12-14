@@ -1,3 +1,4 @@
+import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/supabase/supabase.dart';
 import 'package:nurtory/features/auth/data/supabase_auth_repository.dart';
 import 'package:nurtory/features/auth/domain/auth_repository.dart';
@@ -20,5 +21,16 @@ class CurrentUser extends _$CurrentUser {
     final subscription = repository.userChanges.listen((user) => state = user);
     ref.onDispose(subscription.cancel);
     return repository.currentUser;
+  }
+
+  /// Signs out and removes the account's logs from this phone.
+  ///
+  /// Only for a user who chose to sign out. When the server ends the session
+  /// the logs stay, because some may not have been sent yet.
+  Future<void> signOut() async {
+    final userId = state?.id;
+    final database = ref.read(appDatabaseProvider);
+    await ref.read(authRepositoryProvider).signOut();
+    if (userId != null) await database.deleteUserData(userId);
   }
 }

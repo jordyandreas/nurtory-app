@@ -1,7 +1,9 @@
+import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nurtory/app/app.dart';
+import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/preferences/preferences.dart';
 import 'package:nurtory/features/auth/auth_providers.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -32,6 +34,11 @@ Future<void> pumpApp(
       key: UniqueKey(),
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
+        appDatabaseProvider.overrideWith((ref) {
+          final database = AppDatabase(NativeDatabase.memory());
+          ref.onDispose(database.close);
+          return database;
+        }),
         authRepositoryProvider.overrideWithValue(
           auth ?? FakeAuthRepository(currentUser: testUser),
         ),
