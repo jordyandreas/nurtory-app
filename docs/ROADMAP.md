@@ -27,8 +27,8 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 
 Fase terpenting, karena polanya dipakai semua fitur lain.
 
-- [ ] Domain: model, validasi, ringkasan, beserta test
-- [ ] Fixture JSON dari versi web dan test kesesuaian
+- [x] Domain: model, validasi, ringkasan, beserta test
+- [x] Fixture JSON dari versi web dan test kesesuaian
 - [ ] Drift: tabel Susu dan antrean
 - [ ] Sinkronisasi kirim dan tarik, beserta test
 - [ ] Layar: form, riwayat, ringkasan, ubah, hapus

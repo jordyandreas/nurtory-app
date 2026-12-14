@@ -1,0 +1,3826 @@
+{
+ "feeds": [
+  {
+   "name": "no feeds",
+   "entries": [],
+   "summary": {
+    "count": 0,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": null
+  },
+  {
+   "name": "one feed",
+   "entries": [
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "kind": "formula",
+     "amountMl": 60
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 60,
+    "avgMl": 60,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "a"
+  },
+  {
+   "name": "a bottle without an amount",
+   "entries": [
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "kind": "formula"
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "a"
+  },
+  {
+   "name": "two feeds in the same minute",
+   "entries": [
+    {
+     "id": "new",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "kind": "formula",
+     "amountMl": 60
+    },
+    {
+     "id": "old",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "kind": "formula",
+     "amountMl": 90
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 150,
+    "avgMl": 75,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 0,
+    "shortest": 0,
+    "longest": 0
+   },
+   "latestId": "new"
+  },
+  {
+   "name": "an overnight gap",
+   "entries": [
+    {
+     "id": "b",
+     "date": "2026-01-02",
+     "time": "05:30",
+     "kind": "formula",
+     "amountMl": 60
+    },
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "23:15",
+     "kind": "formula",
+     "amountMl": 90
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 150,
+    "avgMl": 75,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 375,
+    "shortest": 375,
+    "longest": 375
+   },
+   "latestId": "b"
+  },
+  {
+   "name": "averages that end in a half",
+   "entries": [
+    {
+     "id": "c",
+     "date": "2026-01-01",
+     "time": "10:01",
+     "kind": "formula",
+     "amountMl": 61
+    },
+    {
+     "id": "b",
+     "date": "2026-01-01",
+     "time": "09:00",
+     "kind": "formula",
+     "amountMl": 60
+    },
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "kind": "formula"
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 121,
+    "avgMl": 61,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 61,
+    "shortest": 60,
+    "longest": 61
+   },
+   "latestId": "c"
+  },
+  {
+   "name": "random 1",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "10:04",
+     "kind": "bottle-breast",
+     "amountMl": 173
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 173,
+    "avgMl": 173,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 2",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "01:57",
+     "kind": "bottle-breast",
+     "amountMl": 225
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "18:41",
+     "kind": "formula",
+     "amountMl": 47
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "10:22",
+     "kind": "formula",
+     "amountMl": 284
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "08:44",
+     "kind": "formula",
+     "amountMl": 219
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "20:50",
+     "kind": "bottle-breast",
+     "amountMl": 153
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "14:01",
+     "kind": "formula",
+     "amountMl": 187
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "07:12",
+     "kind": "bottle-breast",
+     "amountMl": 261
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1376,
+    "avgMl": 197,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 877,
+    "shortest": 190,
+    "longest": 2062
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 3",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "10:27",
+     "kind": "breast",
+     "durationMin": 19
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 19
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 4",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "17:36",
+     "kind": "formula",
+     "amountMl": 86
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "14:48",
+     "kind": "formula"
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 86,
+    "avgMl": 86,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 5592,
+    "shortest": 5592,
+    "longest": 5592
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 5",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "21:26",
+     "kind": "formula",
+     "amountMl": 69
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "05:22",
+     "kind": "bottle-breast",
+     "amountMl": 143
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "15:18",
+     "kind": "formula",
+     "amountMl": 5
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "22:05",
+     "kind": "formula",
+     "amountMl": 191
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "15:39",
+     "kind": "breast",
+     "durationMin": 125
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "11:31",
+     "kind": "bottle-breast",
+     "amountMl": 203
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "09:23",
+     "kind": "bottle-breast",
+     "amountMl": 14
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-01",
+     "time": "14:03",
+     "kind": "breast",
+     "side": "both"
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-04",
+     "time": "02:35",
+     "kind": "bottle-breast",
+     "amountMl": 35
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-04",
+     "time": "11:17",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-05",
+     "time": "18:31",
+     "kind": "bottle-breast"
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 660,
+    "avgMl": 94,
+    "nursingMin": 125
+   },
+   "intervals": {
+    "average": 603,
+    "shortest": 172,
+    "longest": 1288
+   },
+   "latestId": "feed-10"
+  },
+  {
+   "name": "random 6",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "12:00",
+     "kind": "bottle-breast",
+     "amountMl": 168
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "22:56",
+     "kind": "bottle-breast",
+     "amountMl": 80
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "04:45",
+     "kind": "bottle-breast",
+     "amountMl": 36
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "10:30",
+     "kind": "formula",
+     "amountMl": 190
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "10:27",
+     "kind": "bottle-breast",
+     "amountMl": 55
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-01",
+     "time": "00:04",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-02",
+     "time": "13:18",
+     "kind": "formula",
+     "amountMl": 7
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 536,
+    "avgMl": 89,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1079,
+    "shortest": 171,
+    "longest": 2531
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 7",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "12:30",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 114
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "07:23",
+     "kind": "formula",
+     "amountMl": 243
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "09:11",
+     "kind": "breast",
+     "durationMin": 65
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 243,
+    "avgMl": 243,
+    "nursingMin": 179
+   },
+   "intervals": {
+    "average": 2061,
+    "shortest": 1133,
+    "longest": 2988
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 8",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "03:36",
+     "kind": "bottle-breast",
+     "amountMl": 106
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "17:21",
+     "kind": "bottle-breast",
+     "amountMl": 276
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "16:34",
+     "kind": "bottle-breast",
+     "amountMl": 289
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "10:49",
+     "kind": "breast",
+     "durationMin": 57
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "09:46",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 122
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "08:50",
+     "kind": "bottle-breast",
+     "amountMl": 235
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "15:34",
+     "kind": "breast",
+     "durationMin": 114
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-05",
+     "time": "20:53",
+     "kind": "formula",
+     "amountMl": 209
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 1115,
+    "avgMl": 223,
+    "nursingMin": 293
+   },
+   "intervals": {
+    "average": 703,
+    "shortest": 56,
+    "longest": 2055
+   },
+   "latestId": "feed-7"
+  },
+  {
+   "name": "random 9",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "21:20",
+     "kind": "formula",
+     "amountMl": 183
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "13:14",
+     "kind": "breast",
+     "durationMin": 116
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 183,
+    "avgMl": 183,
+    "nursingMin": 116
+   },
+   "intervals": {
+    "average": 486,
+    "shortest": 486,
+    "longest": 486
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 10",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "05:27",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 124
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "22:35",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 20
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "14:41",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "14:58",
+     "kind": "formula",
+     "amountMl": 137
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "14:18",
+     "kind": "breast",
+     "durationMin": 96
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 137,
+    "avgMl": 137,
+    "nursingMin": 240
+   },
+   "intervals": {
+    "average": 1322,
+    "shortest": 571,
+    "longest": 2349
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 11",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "01:52",
+     "kind": "formula",
+     "amountMl": 97
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 97,
+    "avgMl": 97,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 12",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "14:30",
+     "kind": "formula",
+     "amountMl": 193
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "19:44",
+     "kind": "bottle-breast",
+     "amountMl": 292
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "03:30",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "12:14",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "22:20",
+     "kind": "bottle-breast",
+     "amountMl": 13
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "09:57",
+     "kind": "formula",
+     "amountMl": 208
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-04",
+     "time": "14:06",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 23
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 706,
+    "avgMl": 177,
+    "nursingMin": 23
+   },
+   "intervals": {
+    "average": 934,
+    "shortest": 137,
+    "longest": 1750
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 13",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "21:28",
+     "kind": "bottle-breast",
+     "amountMl": 210
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "08:00",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 72
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 210,
+    "avgMl": 210,
+    "nursingMin": 72
+   },
+   "intervals": {
+    "average": 632,
+    "shortest": 632,
+    "longest": 632
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 14",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "09:08",
+     "kind": "formula",
+     "amountMl": 123
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "09:53",
+     "kind": "bottle-breast",
+     "amountMl": 284
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "10:13",
+     "kind": "formula",
+     "amountMl": 117
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "16:43",
+     "kind": "bottle-breast",
+     "amountMl": 214
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "19:11",
+     "kind": "bottle-breast",
+     "amountMl": 216
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-04",
+     "time": "12:25",
+     "kind": "bottle-breast",
+     "amountMl": 181
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-04",
+     "time": "09:34",
+     "kind": "formula",
+     "amountMl": 254
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-04",
+     "time": "10:18",
+     "kind": "bottle-breast",
+     "amountMl": 136
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-03",
+     "time": "10:26",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 27
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-02",
+     "time": "08:36",
+     "kind": "formula",
+     "amountMl": 279
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "14:56",
+     "kind": "formula",
+     "amountMl": 222
+    },
+    {
+     "id": "feed-11",
+     "date": "2026-01-05",
+     "time": "13:17",
+     "kind": "bottle-breast",
+     "amountMl": 106
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 2132,
+    "avgMl": 194,
+    "nursingMin": 27
+   },
+   "intervals": {
+    "average": 546,
+    "shortest": 20,
+    "longest": 1408
+   },
+   "latestId": "feed-11"
+  },
+  {
+   "name": "random 15",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "11:43",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 78
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "09:35",
+     "kind": "formula",
+     "amountMl": 213
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "12:42",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 63
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "18:01",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 166
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "23:19",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 93
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "04:46",
+     "kind": "breast",
+     "durationMin": 227
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "21:05",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 59
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 213,
+    "avgMl": 213,
+    "nursingMin": 686
+   },
+   "intervals": {
+    "average": 502,
+    "shortest": 59,
+    "longest": 1253
+   },
+   "latestId": "feed-4"
+  },
+  {
+   "name": "random 16",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "17:41",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 154
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "03:34",
+     "kind": "breast",
+     "durationMin": 228
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 382
+   },
+   "intervals": {
+    "average": 6607,
+    "shortest": 6607,
+    "longest": 6607
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 17",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "01:21",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 21
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "18:57",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 68
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "05:40",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 3
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "07:24",
+     "kind": "bottle-breast",
+     "amountMl": 186
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "09:01",
+     "kind": "formula",
+     "amountMl": 79
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-01",
+     "time": "12:08",
+     "kind": "bottle-breast",
+     "amountMl": 273
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "18:07",
+     "kind": "bottle-breast",
+     "amountMl": 180
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 718,
+    "avgMl": 180,
+    "nursingMin": 92
+   },
+   "intervals": {
+    "average": 944,
+    "shortest": 50,
+    "longest": 2984
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 18",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "12:09",
+     "kind": "bottle-breast",
+     "amountMl": 89
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "20:07",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 123
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "16:26",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 215
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "01:07",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "09:10",
+     "kind": "formula",
+     "amountMl": 237
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-01",
+     "time": "08:40",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 77
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "06:22",
+     "kind": "bottle-breast",
+     "amountMl": 26
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-03",
+     "time": "17:08",
+     "kind": "bottle-breast",
+     "amountMl": 68
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 420,
+    "avgMl": 105,
+    "nursingMin": 415
+   },
+   "intervals": {
+    "average": 941,
+    "shortest": 138,
+    "longest": 1661
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 19",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "00:20",
+     "kind": "breast",
+     "durationMin": 56
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "07:07",
+     "kind": "formula",
+     "amountMl": 244
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-01",
+     "time": "09:44",
+     "kind": "formula",
+     "amountMl": 215
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "08:44",
+     "kind": "bottle-breast",
+     "amountMl": 262
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-04",
+     "time": "00:33",
+     "kind": "bottle-breast",
+     "amountMl": 124
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 845,
+    "avgMl": 211,
+    "nursingMin": 56
+   },
+   "intervals": {
+    "average": 1065,
+    "shortest": 407,
+    "longest": 2316
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 20",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "15:29",
+     "kind": "formula",
+     "amountMl": 227
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "06:18",
+     "kind": "formula",
+     "amountMl": 157
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "06:30",
+     "kind": "bottle-breast",
+     "amountMl": 28
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "11:52",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 7
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "18:12",
+     "kind": "bottle-breast",
+     "amountMl": 121
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "22:21",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 224
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "07:26",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 161
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 533,
+    "avgMl": 133,
+    "nursingMin": 392
+   },
+   "intervals": {
+    "average": 1121,
+    "shortest": 68,
+    "longest": 2391
+   },
+   "latestId": "feed-5"
+  },
+  {
+   "name": "random 21",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "23:59",
+     "kind": "formula",
+     "amountMl": 157
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "05:44",
+     "kind": "formula",
+     "amountMl": 84
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "11:30",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "01:43",
+     "kind": "breast",
+     "durationMin": 147
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "09:51",
+     "kind": "formula",
+     "amountMl": 270
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-04",
+     "time": "06:31",
+     "kind": "bottle-breast",
+     "amountMl": 257
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "06:36",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 206
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 768,
+    "avgMl": 192,
+    "nursingMin": 353
+   },
+   "intervals": {
+    "average": 1134,
+    "shortest": 47,
+    "longest": 2587
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 22",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "12:03",
+     "kind": "bottle-breast",
+     "amountMl": 241
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "22:50",
+     "kind": "bottle-breast",
+     "amountMl": 238
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "00:38",
+     "kind": "formula",
+     "amountMl": 257
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "21:04",
+     "kind": "bottle-breast",
+     "amountMl": 84
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 820,
+    "avgMl": 205,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 780,
+    "shortest": 106,
+    "longest": 2125
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 23",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "10:36",
+     "kind": "bottle-breast",
+     "amountMl": 201
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 201,
+    "avgMl": 201,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 24",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "18:29",
+     "kind": "bottle-breast",
+     "amountMl": 160
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "12:17",
+     "kind": "bottle-breast",
+     "amountMl": 102
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "16:25",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 144
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "20:56",
+     "kind": "formula",
+     "amountMl": 232
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "11:34",
+     "kind": "breast",
+     "side": "both"
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "07:16",
+     "kind": "formula",
+     "amountMl": 222
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "17:13",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-04",
+     "time": "17:58",
+     "kind": "bottle-breast",
+     "amountMl": 27
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-03",
+     "time": "23:41",
+     "kind": "formula",
+     "amountMl": 261
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-02",
+     "time": "16:05",
+     "kind": "bottle-breast",
+     "amountMl": 205
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "08:15",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 106
+    },
+    {
+     "id": "feed-11",
+     "date": "2026-01-05",
+     "time": "07:41",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 164
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1209,
+    "avgMl": 173,
+    "nursingMin": 414
+   },
+   "intervals": {
+    "average": 444,
+    "shortest": 20,
+    "longest": 985
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 25",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "20:13",
+     "kind": "bottle-breast",
+     "amountMl": 236
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "00:15",
+     "kind": "bottle-breast",
+     "amountMl": 110
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "06:57",
+     "kind": "formula",
+     "amountMl": 7
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "22:50",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "22:16",
+     "kind": "formula",
+     "amountMl": 23
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "10:35",
+     "kind": "formula",
+     "amountMl": 158
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "21:25",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-01",
+     "time": "17:17",
+     "kind": "formula",
+     "amountMl": 208
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-02",
+     "time": "22:03",
+     "kind": "bottle-breast",
+     "amountMl": 255
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-02",
+     "time": "17:31",
+     "kind": "formula",
+     "amountMl": 109
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "01:17",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 43
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 1106,
+    "avgMl": 138,
+    "nursingMin": 43
+   },
+   "intervals": {
+    "average": 514,
+    "shortest": 34,
+    "longest": 1780
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 26",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "20:40",
+     "kind": "formula",
+     "amountMl": 106
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "21:25",
+     "kind": "formula",
+     "amountMl": 298
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "17:41",
+     "kind": "formula",
+     "amountMl": 178
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "06:31",
+     "kind": "formula"
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 582,
+    "avgMl": 194,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 2143,
+    "shortest": 1485,
+    "longest": 2656
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 27",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "05:27",
+     "kind": "formula",
+     "amountMl": 75
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "01:27",
+     "kind": "bottle-breast",
+     "amountMl": 286
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "20:34",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 108
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "06:52",
+     "kind": "formula",
+     "amountMl": 182
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "04:42",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 18
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "22:43",
+     "kind": "bottle-breast",
+     "amountMl": 154
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "12:10",
+     "kind": "bottle-breast",
+     "amountMl": 31
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-01",
+     "time": "02:48",
+     "kind": "formula",
+     "amountMl": 56
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-03",
+     "time": "03:45",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 231
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-01",
+     "time": "19:59",
+     "kind": "bottle-breast",
+     "amountMl": 203
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "04:20",
+     "kind": "formula",
+     "amountMl": 83
+    },
+    {
+     "id": "feed-11",
+     "date": "2026-01-01",
+     "time": "00:40",
+     "kind": "breast",
+     "side": "both"
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1070,
+    "avgMl": 134,
+    "nursingMin": 357
+   },
+   "intervals": {
+    "average": 586,
+    "shortest": 45,
+    "longest": 1758
+   },
+   "latestId": "feed-6"
+  },
+  {
+   "name": "random 28",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "01:33",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "14:08",
+     "kind": "bottle-breast",
+     "amountMl": 95
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "09:08",
+     "kind": "formula",
+     "amountMl": 76
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "19:57",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 170
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "03:19",
+     "kind": "formula",
+     "amountMl": 187
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 358,
+    "avgMl": 119,
+    "nursingMin": 170
+   },
+   "intervals": {
+    "average": 1167,
+    "shortest": 649,
+    "longest": 2231
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 29",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "12:18",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "15:18",
+     "kind": "formula",
+     "amountMl": 26
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "18:06",
+     "kind": "formula",
+     "amountMl": 79
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "14:30",
+     "kind": "formula",
+     "amountMl": 247
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "15:33",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "05:52",
+     "kind": "formula",
+     "amountMl": 126
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 478,
+    "avgMl": 120,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1165,
+    "shortest": 195,
+    "longest": 3048
+   },
+   "latestId": "feed-4"
+  },
+  {
+   "name": "random 30",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "07:32",
+     "kind": "bottle-breast",
+     "amountMl": 176
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 176,
+    "avgMl": 176,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 31",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "01:59",
+     "kind": "breast",
+     "durationMin": 211
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "17:54",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 202
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "00:49",
+     "kind": "formula",
+     "amountMl": 210
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "19:00",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 70
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "07:56",
+     "kind": "formula",
+     "amountMl": 102
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "11:21",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "17:12",
+     "kind": "formula",
+     "amountMl": 231
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 543,
+    "avgMl": 181,
+    "nursingMin": 483
+   },
+   "intervals": {
+    "average": 498,
+    "shortest": 66,
+    "longest": 1089
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 32",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "06:48",
+     "kind": "formula",
+     "amountMl": 39
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "18:33",
+     "kind": "bottle-breast",
+     "amountMl": 219
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-01",
+     "time": "09:09",
+     "kind": "formula",
+     "amountMl": 88
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "01:32",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 4
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "05:35",
+     "kind": "formula",
+     "amountMl": 16
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "06:09",
+     "kind": "formula",
+     "amountMl": 161
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "01:11",
+     "kind": "bottle-breast",
+     "amountMl": 7
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-05",
+     "time": "21:53",
+     "kind": "bottle-breast",
+     "amountMl": 95
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-02",
+     "time": "09:28",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 226
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-04",
+     "time": "07:02",
+     "kind": "bottle-breast",
+     "amountMl": 263
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-01",
+     "time": "21:14",
+     "kind": "bottle-breast",
+     "amountMl": 1
+    },
+    {
+     "id": "feed-11",
+     "date": "2026-01-02",
+     "time": "23:07",
+     "kind": "formula",
+     "amountMl": 151
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1040,
+    "avgMl": 104,
+    "nursingMin": 230
+   },
+   "intervals": {
+    "average": 613,
+    "shortest": 39,
+    "longest": 1791
+   },
+   "latestId": "feed-7"
+  },
+  {
+   "name": "random 33",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "22:18",
+     "kind": "bottle-breast",
+     "amountMl": 270
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "16:41",
+     "kind": "breast",
+     "side": "left"
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "18:56",
+     "kind": "bottle-breast",
+     "amountMl": 117
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 387,
+    "avgMl": 194,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1609,
+    "shortest": 1575,
+    "longest": 1642
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 34",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "17:03",
+     "kind": "formula",
+     "amountMl": 227
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "10:37",
+     "kind": "bottle-breast",
+     "amountMl": 233
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-01",
+     "time": "04:17",
+     "kind": "bottle-breast",
+     "amountMl": 276
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "13:25",
+     "kind": "bottle-breast",
+     "amountMl": 68
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 804,
+    "avgMl": 201,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1143,
+    "shortest": 380,
+    "longest": 2662
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 35",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "11:33",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 122
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "05:54",
+     "kind": "formula",
+     "amountMl": 13
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "01:07",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 54
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "15:57",
+     "kind": "formula",
+     "amountMl": 91
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "16:43",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 89
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "23:25",
+     "kind": "bottle-breast",
+     "amountMl": 138
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 242,
+    "avgMl": 81,
+    "nursingMin": 265
+   },
+   "intervals": {
+    "average": 754,
+    "shortest": 339,
+    "longest": 1704
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 36",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "06:41",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 167
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 167
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 37",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "10:46",
+     "kind": "formula",
+     "amountMl": 148
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-03",
+     "time": "16:26",
+     "kind": "formula",
+     "amountMl": 72
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "15:50",
+     "kind": "bottle-breast",
+     "amountMl": 183
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 403,
+    "avgMl": 134,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 2008,
+    "shortest": 1476,
+    "longest": 2540
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 38",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "00:46",
+     "kind": "bottle-breast",
+     "amountMl": 88
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "23:10",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 196
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "09:32",
+     "kind": "formula",
+     "amountMl": 244
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "21:45",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 172
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "22:08",
+     "kind": "bottle-breast",
+     "amountMl": 145
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 477,
+    "avgMl": 159,
+    "nursingMin": 368
+   },
+   "intervals": {
+    "average": 1456,
+    "shortest": 684,
+    "longest": 2965
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 39",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "09:27",
+     "kind": "bottle-breast",
+     "amountMl": 168
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "12:11",
+     "kind": "formula",
+     "amountMl": 294
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "06:45",
+     "kind": "formula",
+     "amountMl": 178
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "13:54",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 111
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "23:00",
+     "kind": "bottle-breast",
+     "amountMl": 270
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "09:21",
+     "kind": "bottle-breast",
+     "amountMl": 123
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-04",
+     "time": "23:36",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 2
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-05",
+     "time": "14:39",
+     "kind": "bottle-breast",
+     "amountMl": 281
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-05",
+     "time": "16:55",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-03",
+     "time": "00:57",
+     "kind": "bottle-breast",
+     "amountMl": 118
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "12:00",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 195
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 1432,
+    "avgMl": 205,
+    "nursingMin": 308
+   },
+   "intervals": {
+    "average": 621,
+    "shortest": 11,
+    "longest": 2253
+   },
+   "latestId": "feed-8"
+  },
+  {
+   "name": "random 40",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "11:40",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 36
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "16:43",
+     "kind": "formula",
+     "amountMl": 208
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 208,
+    "avgMl": 208,
+    "nursingMin": 36
+   },
+   "intervals": {
+    "average": 2577,
+    "shortest": 2577,
+    "longest": 2577
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 41",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "23:47",
+     "kind": "formula",
+     "amountMl": 183
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "15:45",
+     "kind": "bottle-breast",
+     "amountMl": 83
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "17:08",
+     "kind": "formula",
+     "amountMl": 87
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "05:53",
+     "kind": "formula",
+     "amountMl": 260
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "07:48",
+     "kind": "bottle-breast",
+     "amountMl": 140
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "02:07",
+     "kind": "formula",
+     "amountMl": 228
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "23:58",
+     "kind": "bottle-breast",
+     "amountMl": 153
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1134,
+    "avgMl": 162,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1141,
+    "shortest": 115,
+    "longest": 2963
+   },
+   "latestId": "feed-6"
+  },
+  {
+   "name": "random 42",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "20:00",
+     "kind": "bottle-breast",
+     "amountMl": 282
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "20:50",
+     "kind": "formula",
+     "amountMl": 169
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "02:26",
+     "kind": "formula",
+     "amountMl": 230
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "08:36",
+     "kind": "bottle-breast",
+     "amountMl": 111
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "22:43",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "10:22",
+     "kind": "formula",
+     "amountMl": 47
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "12:15",
+     "kind": "formula",
+     "amountMl": 252
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-02",
+     "time": "12:45",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-03",
+     "time": "15:53",
+     "kind": "formula",
+     "amountMl": 19
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-02",
+     "time": "03:15",
+     "kind": "bottle-breast"
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1110,
+    "avgMl": 159,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 314,
+    "shortest": 113,
+    "longest": 821
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 43",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "04:17",
+     "kind": "bottle-breast",
+     "amountMl": 85
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "03:47",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 73
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "08:18",
+     "kind": "formula",
+     "amountMl": 263
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "08:57",
+     "kind": "breast",
+     "side": "both"
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "01:52",
+     "kind": "formula",
+     "amountMl": 251
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "07:23",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 200
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "10:05",
+     "kind": "bottle-breast",
+     "amountMl": 73
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-01",
+     "time": "03:17",
+     "kind": "formula",
+     "amountMl": 141
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-05",
+     "time": "02:36",
+     "kind": "formula",
+     "amountMl": 17
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 830,
+    "avgMl": 138,
+    "nursingMin": 273
+   },
+   "intervals": {
+    "average": 763,
+    "shortest": 44,
+    "longest": 1470
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 44",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "12:34",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "05:29",
+     "kind": "formula",
+     "amountMl": 110
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "10:21",
+     "kind": "breast",
+     "durationMin": 11
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "14:11",
+     "kind": "bottle-breast",
+     "amountMl": 19
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "03:52",
+     "kind": "breast",
+     "durationMin": 159
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "02:04",
+     "kind": "bottle-breast",
+     "amountMl": 241
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 370,
+    "avgMl": 123,
+    "nursingMin": 170
+   },
+   "intervals": {
+    "average": 1106,
+    "shortest": 97,
+    "longest": 2153
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 45",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "04:52",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 117
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "08:58",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "01:46",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 74
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "00:12",
+     "kind": "bottle-breast",
+     "amountMl": 24
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "01:14",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 71
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "05:05",
+     "kind": "bottle-breast",
+     "amountMl": 221
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-04",
+     "time": "16:10",
+     "kind": "bottle-breast",
+     "amountMl": 181
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-02",
+     "time": "21:02",
+     "kind": "formula",
+     "amountMl": 29
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-02",
+     "time": "07:01",
+     "kind": "bottle-breast",
+     "amountMl": 30
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 485,
+    "avgMl": 97,
+    "nursingMin": 262
+   },
+   "intervals": {
+    "average": 751,
+    "shortest": 32,
+    "longest": 2588
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 46",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "14:00",
+     "kind": "formula",
+     "amountMl": 112
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "03:52",
+     "kind": "formula",
+     "amountMl": 286
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "00:12",
+     "kind": "bottle-breast",
+     "amountMl": 249
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "18:37",
+     "kind": "bottle-breast",
+     "amountMl": 105
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "03:03",
+     "kind": "bottle-breast",
+     "amountMl": 192
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "20:24",
+     "kind": "formula",
+     "amountMl": 26
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-05",
+     "time": "21:03",
+     "kind": "bottle-breast",
+     "amountMl": 217
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1187,
+    "avgMl": 170,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 984,
+    "shortest": 171,
+    "longest": 1888
+   },
+   "latestId": "feed-6"
+  },
+  {
+   "name": "random 47",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-04",
+     "time": "13:15",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 65
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "11:39",
+     "kind": "formula",
+     "amountMl": 39
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "05:00",
+     "kind": "formula",
+     "amountMl": 56
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 95,
+    "avgMl": 48,
+    "nursingMin": 65
+   },
+   "intervals": {
+    "average": 920,
+    "shortest": 495,
+    "longest": 1344
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 48",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "14:50",
+     "kind": "bottle-breast",
+     "amountMl": 165
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "17:38",
+     "kind": "formula",
+     "amountMl": 278
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "03:48",
+     "kind": "formula",
+     "amountMl": 179
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "05:40",
+     "kind": "bottle-breast",
+     "amountMl": 137
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-04",
+     "time": "08:42",
+     "kind": "bottle-breast",
+     "amountMl": 9
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "12:59",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 189
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-02",
+     "time": "18:34",
+     "kind": "formula",
+     "amountMl": 229
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-03",
+     "time": "22:44",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 119
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-01",
+     "time": "08:57",
+     "kind": "bottle-breast",
+     "amountMl": 102
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-05",
+     "time": "14:00",
+     "kind": "formula",
+     "amountMl": 244
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-04",
+     "time": "23:39",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 223
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 1343,
+    "avgMl": 168,
+    "nursingMin": 531
+   },
+   "intervals": {
+    "average": 606,
+    "shortest": 61,
+    "longest": 1496
+   },
+   "latestId": "feed-9"
+  },
+  {
+   "name": "random 49",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "19:01",
+     "kind": "formula",
+     "amountMl": 55
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "16:37",
+     "kind": "bottle-breast",
+     "amountMl": 210
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-01",
+     "time": "10:03",
+     "kind": "formula",
+     "amountMl": 18
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 283,
+    "avgMl": 94,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 3149,
+    "shortest": 1834,
+    "longest": 4464
+   },
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 50",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "12:17",
+     "kind": "bottle-breast",
+     "amountMl": 183
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 183,
+    "avgMl": 183,
+    "nursingMin": 0
+   },
+   "intervals": null,
+   "latestId": "feed-0"
+  },
+  {
+   "name": "random 51",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "10:09",
+     "kind": "formula",
+     "amountMl": 26
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "12:00",
+     "kind": "bottle-breast",
+     "amountMl": 116
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "18:19",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 64
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "00:55",
+     "kind": "formula",
+     "amountMl": 212
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "06:29",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 76
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "21:07",
+     "kind": "bottle-breast",
+     "amountMl": 300
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 654,
+    "avgMl": 164,
+    "nursingMin": 140
+   },
+   "intervals": {
+    "average": 886,
+    "shortest": 228,
+    "longest": 1220
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 52",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "21:11",
+     "kind": "formula",
+     "amountMl": 230
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-04",
+     "time": "05:29",
+     "kind": "bottle-breast",
+     "amountMl": 220
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "06:30",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-01",
+     "time": "06:03",
+     "kind": "formula",
+     "amountMl": 123
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-04",
+     "time": "00:30",
+     "kind": "bottle-breast",
+     "amountMl": 180
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "15:31",
+     "kind": "formula",
+     "amountMl": 48
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "15:37",
+     "kind": "bottle-breast",
+     "amountMl": 203
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1004,
+    "avgMl": 167,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1055,
+    "shortest": 199,
+    "longest": 2907
+   },
+   "latestId": "feed-5"
+  },
+  {
+   "name": "random 53",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "23:04",
+     "kind": "formula",
+     "amountMl": 264
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "20:24",
+     "kind": "formula",
+     "amountMl": 70
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "23:07",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "20:47",
+     "kind": "formula",
+     "amountMl": 125
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "15:50",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 95
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-04",
+     "time": "11:29",
+     "kind": "bottle-breast",
+     "amountMl": 256
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-02",
+     "time": "23:05",
+     "kind": "formula",
+     "amountMl": 146
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-02",
+     "time": "16:58",
+     "kind": "formula",
+     "amountMl": 176
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-01",
+     "time": "10:19",
+     "kind": "formula",
+     "amountMl": 186
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-05",
+     "time": "13:13",
+     "kind": "formula",
+     "amountMl": 87
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-02",
+     "time": "00:01",
+     "kind": "bottle-breast",
+     "amountMl": 99
+    },
+    {
+     "id": "feed-11",
+     "date": "2026-01-03",
+     "time": "11:07",
+     "kind": "formula",
+     "amountMl": 213
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1622,
+    "avgMl": 162,
+    "nursingMin": 95
+   },
+   "intervals": {
+    "average": 593,
+    "shortest": 23,
+    "longest": 1544
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 54",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "20:30",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "19:27",
+     "kind": "formula",
+     "amountMl": 97
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-04",
+     "time": "03:20",
+     "kind": "bottle-breast",
+     "amountMl": 111
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-03",
+     "time": "04:38",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 222
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-01",
+     "time": "15:50",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-02",
+     "time": "10:05",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-01",
+     "time": "08:36",
+     "kind": "bottle-breast",
+     "amountMl": 287
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 495,
+    "avgMl": 165,
+    "nursingMin": 222
+   },
+   "intervals": {
+    "average": 667,
+    "shortest": 217,
+    "longest": 1362
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 55",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-02",
+     "time": "05:47",
+     "kind": "bottle-breast",
+     "amountMl": 97
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "09:59",
+     "kind": "bottle-breast",
+     "amountMl": 22
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "15:45",
+     "kind": "formula",
+     "amountMl": 36
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "17:56",
+     "kind": "formula",
+     "amountMl": 189
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-03",
+     "time": "07:37",
+     "kind": "formula",
+     "amountMl": 2
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 346,
+    "avgMl": 69,
+    "nursingMin": 0
+   },
+   "intervals": {
+    "average": 1262,
+    "shortest": 131,
+    "longest": 3022
+   },
+   "latestId": "feed-3"
+  },
+  {
+   "name": "random 56",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "13:36",
+     "kind": "formula",
+     "amountMl": 79
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "16:56",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-05",
+     "time": "18:24",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-05",
+     "time": "13:38",
+     "kind": "bottle-breast",
+     "amountMl": 44
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-02",
+     "time": "17:36",
+     "kind": "formula",
+     "amountMl": 265
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-05",
+     "time": "09:47",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 238
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-04",
+     "time": "13:32",
+     "kind": "formula",
+     "amountMl": 36
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-04",
+     "time": "13:17",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 194
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 424,
+    "avgMl": 106,
+    "nursingMin": 432
+   },
+   "intervals": {
+    "average": 630,
+    "shortest": 15,
+    "longest": 1421
+   },
+   "latestId": "feed-2"
+  },
+  {
+   "name": "random 57",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-03",
+     "time": "23:03",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-05",
+     "time": "23:36",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 49
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-02",
+     "time": "19:58",
+     "kind": "breast",
+     "side": "left",
+     "durationMin": 24
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "19:11",
+     "kind": "formula",
+     "amountMl": 194
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-04",
+     "time": "12:13",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 46
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-04",
+     "time": "19:18",
+     "kind": "formula",
+     "amountMl": 129
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-03",
+     "time": "15:05",
+     "kind": "bottle-breast",
+     "amountMl": 276
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-04",
+     "time": "07:43",
+     "kind": "bottle-breast",
+     "amountMl": 81
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-04",
+     "time": "20:40",
+     "kind": "formula",
+     "amountMl": 62
+    },
+    {
+     "id": "feed-9",
+     "date": "2026-01-01",
+     "time": "00:29",
+     "kind": "bottle-breast",
+     "amountMl": 189
+    },
+    {
+     "id": "feed-10",
+     "date": "2026-01-03",
+     "time": "07:52",
+     "kind": "breast",
+     "durationMin": 203
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 931,
+    "avgMl": 155,
+    "nursingMin": 322
+   },
+   "intervals": {
+    "average": 715,
+    "shortest": 47,
+    "longest": 2562
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 58",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "14:11",
+     "kind": "bottle-breast",
+     "amountMl": 264
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-02",
+     "time": "01:58",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 28
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-03",
+     "time": "13:37",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 4
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-02",
+     "time": "15:19",
+     "kind": "bottle-breast"
+    },
+    {
+     "id": "feed-4",
+     "date": "2026-01-05",
+     "time": "21:37",
+     "kind": "formula",
+     "amountMl": 14
+    },
+    {
+     "id": "feed-5",
+     "date": "2026-01-03",
+     "time": "13:53",
+     "kind": "bottle-breast",
+     "amountMl": 245
+    },
+    {
+     "id": "feed-6",
+     "date": "2026-01-02",
+     "time": "17:46",
+     "kind": "bottle-breast",
+     "amountMl": 153
+    },
+    {
+     "id": "feed-7",
+     "date": "2026-01-02",
+     "time": "02:12",
+     "kind": "breast",
+     "side": "right"
+    },
+    {
+     "id": "feed-8",
+     "date": "2026-01-05",
+     "time": "14:16",
+     "kind": "formula",
+     "amountMl": 36
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 712,
+    "avgMl": 142,
+    "nursingMin": 32
+   },
+   "intervals": {
+    "average": 776,
+    "shortest": 14,
+    "longest": 2903
+   },
+   "latestId": "feed-4"
+  },
+  {
+   "name": "random 59",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-01",
+     "time": "18:31",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 15
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "20:23",
+     "kind": "breast",
+     "side": "both",
+     "durationMin": 77
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 0,
+    "avgMl": null,
+    "nursingMin": 92
+   },
+   "intervals": {
+    "average": 112,
+    "shortest": 112,
+    "longest": 112
+   },
+   "latestId": "feed-1"
+  },
+  {
+   "name": "random 60",
+   "entries": [
+    {
+     "id": "feed-0",
+     "date": "2026-01-05",
+     "time": "12:13",
+     "kind": "formula",
+     "amountMl": 38
+    },
+    {
+     "id": "feed-1",
+     "date": "2026-01-01",
+     "time": "01:38",
+     "kind": "formula"
+    },
+    {
+     "id": "feed-2",
+     "date": "2026-01-01",
+     "time": "19:27",
+     "kind": "bottle-breast",
+     "amountMl": 47
+    },
+    {
+     "id": "feed-3",
+     "date": "2026-01-04",
+     "time": "22:40",
+     "kind": "breast",
+     "side": "right",
+     "durationMin": 136
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 85,
+    "avgMl": 43,
+    "nursingMin": 136
+   },
+   "intervals": {
+    "average": 2132,
+    "shortest": 813,
+    "longest": 4513
+   },
+   "latestId": "feed-0"
+  }
+ ],
+ "presets": [
+  {
+   "saved": null,
+   "normalized": [
+    30,
+    45,
+    50,
+    60,
+    70,
+    90,
+    120,
+    180,
+    240
+   ]
+  },
+  {
+   "saved": [],
+   "normalized": [
+    30,
+    45,
+    50,
+    60,
+    70,
+    90,
+    120,
+    180,
+    240
+   ]
+  },
+  {
+   "saved": [
+    0,
+    -5,
+    2001
+   ],
+   "normalized": [
+    30,
+    45,
+    50,
+    60,
+    70,
+    90,
+    120,
+    180,
+    240
+   ]
+  },
+  {
+   "saved": [
+    90,
+    60,
+    90,
+    30
+   ],
+   "normalized": [
+    30,
+    60,
+    90
+   ]
+  },
+  {
+   "saved": [
+    59.5,
+    60.4,
+    0.4,
+    0.5,
+    2000.4
+   ],
+   "normalized": [
+    1,
+    60,
+    2000
+   ]
+  },
+  {
+   "saved": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190,
+    200,
+    210,
+    220,
+    230,
+    240,
+    250
+   ],
+   "normalized": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190,
+    200
+   ]
+  }
+ ]
+}
