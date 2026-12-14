@@ -2,9 +2,10 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nurtory/app/app.dart';
 import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/app/theme/app_theme.dart';
+
+import '../../helpers/pump_app.dart';
 
 double contrast(Color a, Color b) {
   final lighter = max(a.computeLuminance(), b.computeLuminance());
@@ -13,6 +14,8 @@ double contrast(Color a, Color b) {
 }
 
 void main() {
+  setUp(resetPreferences);
+
   final scheme = buildAppTheme().colorScheme;
   const colors = AppColors.light;
 
@@ -54,7 +57,7 @@ void main() {
   });
 
   testWidgets('controls meet the touch target guidelines', (tester) async {
-    await tester.pumpWidget(const NurtoryApp());
+    await pumpApp(tester);
 
     await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
     await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
@@ -69,7 +72,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-    await tester.pumpWidget(const NurtoryApp());
+    await pumpApp(tester);
     await tester.drag(find.byType(ListView), const Offset(0, -2000));
     await tester.pumpAndSettle();
 

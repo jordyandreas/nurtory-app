@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/app/language/language_button.dart';
 import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/app/theme/app_dimens.dart';
 import 'package:nurtory/app/theme/app_theme.dart';
+import 'package:nurtory/core/format/app_formats.dart';
+import 'package:nurtory/l10n/l10n.dart';
 
 /// Temporary home screen for reviewing the theme.
 /// Delete it when the tab navigation lands.
@@ -20,15 +23,21 @@ class _ThemePreviewState extends State<ThemePreview> {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = context.appColors;
+    final l10n = context.l10n;
+    final formats = context.formats;
+    final sampleTime = DateTime(2026, 1, 15, 16, 23);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Nurtory')),
+      appBar: AppBar(
+        title: const Text('Nurtory'),
+        actions: const [LanguageButton()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(Gap.lg),
         children: [
-          Text('Selamat pagi', style: text.headlineSmall),
+          Text(l10n.greetingMorning, style: text.headlineSmall),
           Text(
-            'Contoh tampilan tema',
+            l10n.previewSubtitle,
             style: text.bodyMedium!.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -40,9 +49,18 @@ class _ThemePreviewState extends State<ThemePreview> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sedang tidur', style: text.titleMedium),
+                  Text(l10n.asleepNow, style: text.titleMedium),
                   const SizedBox(height: Gap.xs),
-                  Text('1 j 45 mnt', style: text.headlineMedium!.tabular),
+                  Text(
+                    l10n.durationHoursMinutes(1, 45),
+                    style: text.headlineMedium!.tabular,
+                  ),
+                  const SizedBox(height: Gap.xs),
+                  Text(
+                    '${formats.time(sampleTime)} · '
+                    '${formats.date(sampleTime)} · '
+                    '${formats.number(4.5)} kg',
+                  ),
                 ],
               ),
             ),
@@ -52,14 +70,14 @@ class _ThemePreviewState extends State<ThemePreview> {
             spacing: Gap.sm,
             runSpacing: Gap.sm,
             children: [
-              _Tag('Susu', colors.feed),
-              _Tag('Pompa', colors.pump),
-              _Tag('Popok', colors.diaper),
-              _Tag('Tidur', colors.sleep),
+              _Tag(l10n.navFeed, colors.feed),
+              _Tag(l10n.navPump, colors.pump),
+              _Tag(l10n.navDiaper, colors.diaper),
+              _Tag(l10n.navSleep, colors.sleep),
             ],
           ),
           const SizedBox(height: Gap.xl),
-          Text('Form', style: text.titleLarge),
+          Text(l10n.previewForm, style: text.titleLarge),
           const SizedBox(height: Gap.md),
           Wrap(
             spacing: Gap.sm,
@@ -73,37 +91,43 @@ class _ThemePreviewState extends State<ThemePreview> {
             ],
           ),
           const SizedBox(height: Gap.md),
-          const TextField(
+          TextField(
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: 'Jumlah', suffixText: 'ml'),
+            decoration: InputDecoration(
+              labelText: l10n.amountLabel,
+              suffixText: 'ml',
+            ),
           ),
           const SizedBox(height: Gap.md),
-          const TextField(
+          TextField(
             decoration: InputDecoration(
-              labelText: 'Email',
-              errorText: 'Email belum benar',
+              labelText: l10n.emailLabel,
+              errorText: l10n.emailInvalid,
             ),
           ),
           const SizedBox(height: Gap.lg),
-          FilledButton(onPressed: _showSaved, child: const Text('Simpan')),
+          FilledButton(onPressed: _showSaved, child: Text(l10n.save)),
           const SizedBox(height: Gap.sm),
-          OutlinedButton(onPressed: () {}, child: const Text('Batal')),
+          OutlinedButton(onPressed: () {}, child: Text(l10n.cancel)),
           const SizedBox(height: Gap.sm),
-          const FilledButton(onPressed: null, child: Text('Tidak aktif')),
+          FilledButton(onPressed: null, child: Text(l10n.previewDisabled)),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (index) => setState(() => _tab = index),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Home'),
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.local_drink_outlined),
-            label: 'Susu',
+            icon: const Icon(Icons.home_outlined),
+            label: l10n.navHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.bedtime_outlined),
-            label: 'Tidur',
+            icon: const Icon(Icons.local_drink_outlined),
+            label: l10n.navFeed,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.bedtime_outlined),
+            label: l10n.navSleep,
           ),
         ],
       ),
@@ -112,7 +136,7 @@ class _ThemePreviewState extends State<ThemePreview> {
 
   void _showSaved() {
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Susu tersimpan')));
+        .showSnackBar(SnackBar(content: Text(context.l10n.feedSaved)));
   }
 }
 
