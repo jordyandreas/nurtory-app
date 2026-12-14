@@ -41,6 +41,19 @@ extension FeedRowToEntry on FeedRow {
   };
 }
 
+/// The server sends a time as `HH:mm:ss`. Only hours and minutes are kept.
+FeedRow feedRowFromServer(Map<String, Object?> json) => FeedRow(
+  id: json['id']! as String,
+  userId: json['user_id']! as String,
+  loggedDate: json['logged_date']! as String,
+  loggedTime: (json['logged_time']! as String).substring(0, 5),
+  kind: json['kind']! as String,
+  side: json['side'] as String?,
+  durationMin: json['duration_min'] as int?,
+  amountMl: json['amount_ml'] as int?,
+  createdAt: DateTime.parse(json['created_at']! as String),
+);
+
 extension FeedEntryToRow on FeedEntry {
   /// Columns that don't belong to this kind of feed are set to null, not left
   /// out. Otherwise nursing changed into a bottle would keep its side.

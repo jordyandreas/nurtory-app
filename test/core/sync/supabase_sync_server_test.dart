@@ -85,6 +85,38 @@ void main() {
     expect(request.url.queryParameters['id'], 'eq.a');
   });
 
+  group('fetching', () {
+    Future<List<Map<String, Object?>>> fetch({String? afterId}) =>
+        server.fetchPage('feed_logs', userId: 'user-1', afterId: afterId);
+
+    test('asks for the rows after an id, in the order of the ids', () async {
+      answer = (request) async => json(request, [row]);
+
+      expect(await fetch(), [row]);
+      expect(await fetch(afterId: 'a'), [row]);
+
+      final [first, second] = [for (final r in requests) r.url.queryParameters];
+      expect(requests.map((r) => r.method), everyElement('GET'));
+      expect(first['user_id'], 'eq.user-1');
+      expect(first['order'], startsWith('id.asc'));
+      expect(first['limit'], '1000');
+      expect(first, isNot(contains('id')));
+      expect(second['id'], 'gt.a');
+    });
+
+    test('does not trust an empty answer after signing out', () async {
+      answer = (request) async {
+        if (request.url.path.contains('/auth/')) {
+          return json(request, <String, Object>{});
+        }
+        await client.auth.signOut();
+        return json(request, <Object>[]);
+      };
+
+      await expectLater(fetch(), throwsA(isA<SessionEnded>()));
+    });
+  });
+
   test('a save that returns no row is a refusal', () async {
     answer = (request) async => json(request, <Object>[]);
 

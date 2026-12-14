@@ -10,6 +10,12 @@ class FakeSyncServer implements SyncServer {
   /// Every request that was tried, such as `save a`.
   final requests = <String>[];
 
+  /// The [requests] without the ones that only read.
+  List<String> get sent => [
+    for (final request in requests)
+      if (!request.startsWith('fetch')) request,
+  ];
+
   /// Set it to make every request fail.
   SyncException? failure;
 
@@ -34,6 +40,28 @@ class FakeSyncServer implements SyncServer {
   }) async {
     await _request('delete $id', id);
     rows.remove(id);
+  }
+
+  /// How many rows the server gives at once, whatever was asked for.
+  int pageSize = 1000;
+
+  @override
+  Future<List<Map<String, Object?>>> fetchPage(
+    String table, {
+    required String userId,
+    String? afterId,
+  }) async {
+    await _request('fetch after $afterId', '');
+    final ids = [
+      for (final MapEntry(:key, :value) in rows.entries)
+        if (value['user_id'] == userId &&
+            (afterId == null || key.compareTo(afterId) > 0))
+          key,
+    ]..sort();
+    return [
+      for (final id in ids.take(pageSize))
+        {'created_at': '2026-12-14T08:00:00.123456+00:00', ...rows[id]!},
+    ];
   }
 
   Future<void> _request(String name, String id) async {

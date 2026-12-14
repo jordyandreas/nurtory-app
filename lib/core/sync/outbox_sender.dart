@@ -4,8 +4,6 @@ import 'package:nurtory/core/database/tables.dart';
 import 'package:nurtory/core/sync/sync_server.dart';
 import 'package:nurtory/core/sync/sync_table.dart';
 
-enum SendResult { done, serverUnavailable, sessionEnded }
-
 /// Sends the waiting changes of one account, oldest first.
 class OutboxSender {
   new(
@@ -30,17 +28,17 @@ class OutboxSender {
   }
 
   /// Keeps going until nothing is waiting, or until no change can be sent.
-  Future<SendResult> sendAll() async {
+  Future<SyncResult> sendAll() async {
     while (true) {
       final entry = await _next();
-      if (entry == null) return SendResult.done;
+      if (entry == null) return SyncResult.done;
       try {
         await _send(entry);
         await _remove(entry);
       } on ServerUnavailable {
-        return SendResult.serverUnavailable;
+        return SyncResult.serverUnavailable;
       } on SessionEnded {
-        return SendResult.sessionEnded;
+        return SyncResult.sessionEnded;
       } on ChangeRejected catch (error) {
         // One bad change must not hold up the ones behind it.
         await _markRejected(entry, error.reason);

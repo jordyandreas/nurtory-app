@@ -9,6 +9,7 @@ class SupabaseSyncServer implements SyncServer {
   const new(this._client);
 
   static const _timeout = Duration(seconds: 20);
+  static const _pageSize = 1000;
 
   final SupabaseClient _client;
 
@@ -35,11 +36,27 @@ class SupabaseSyncServer implements SyncServer {
         .select('id'),
   );
 
-  Future<void> _guard(String userId, Future<void> Function() request) async {
+  @override
+  Future<List<Map<String, Object?>>> fetchPage(
+    String table, {
+    required String userId,
+    String? afterId,
+  }) => _guard(userId, () {
+    final query = _client.from(table).select().eq('user_id', userId);
+    return (afterId == null ? query : query.gt('id', afterId))
+        .order('id', ascending: true)
+        .limit(_pageSize);
+  });
+
+  Future<T> _guard<T>(String userId, Future<T> Function() request) async {
     // Without this, a change could be sent as nobody, or as the next account.
-    if (_client.auth.currentUser?.id != userId) throw const SessionEnded();
+    _checkUser(userId);
     try {
-      await request().timeout(_timeout);
+      final result = await request().timeout(_timeout);
+      // Row level security answers a signed-out request with no rows instead
+      // of an error, which would look like everything was deleted.
+      _checkUser(userId);
+      return result;
     } on TimeoutException {
       throw const ServerUnavailable();
     } on ClientException {
@@ -55,6 +72,10 @@ class SupabaseSyncServer implements SyncServer {
     } on PostgrestException catch (error) {
       throw _toSyncException(error);
     }
+  }
+
+  void _checkUser(String userId) {
+    if (_client.auth.currentUser?.id != userId) throw const SessionEnded();
   }
 
   static final _httpStatus = RegExp(r'^\d{3}$');

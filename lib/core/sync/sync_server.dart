@@ -1,4 +1,4 @@
-/// The server, as far as sync needs it. Both calls are safe to repeat, so a
+/// The server, as far as sync needs it. All calls are safe to repeat, so a
 /// request whose answer got lost can be sent again.
 abstract interface class SyncServer {
   /// Adds the row, or replaces the one with the same id.
@@ -14,9 +14,26 @@ abstract interface class SyncServer {
     required String userId,
     required String id,
   });
+
+  /// The next rows in the order of their ids, or none when [afterId] was the
+  /// last one.
+  ///
+  /// Continuing after an id, instead of skipping a number of rows, means that
+  /// a row deleted in the meantime can't make another one fall between two
+  /// pages.
+  ///
+  /// Throws a [SyncException].
+  Future<List<Map<String, Object?>>> fetchPage(
+    String table, {
+    required String userId,
+    String? afterId,
+  });
 }
 
-/// Why a change didn't arrive. Each one needs another reaction.
+/// How a round of sending or pulling ended.
+enum SyncResult { done, serverUnavailable, sessionEnded }
+
+/// Why a request failed. Each one needs another reaction.
 sealed class SyncException implements Exception {
   const new();
 }
@@ -31,7 +48,7 @@ class SessionEnded extends SyncException {
   const new();
 }
 
-/// The server refused this one change. Sending it again unchanged won't help.
+/// The server refused this one request. Repeating it unchanged won't help.
 class ChangeRejected extends SyncException {
   const new(this.reason);
 

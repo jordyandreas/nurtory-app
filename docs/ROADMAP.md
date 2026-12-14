@@ -31,7 +31,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [x] Fixture JSON dari versi web dan test kesesuaian
 - [x] Drift: tabel Susu dan antrean
 - [x] Sinkronisasi: kirim, beserta test
-- [ ] Sinkronisasi: tarik, beserta test
+- [x] Sinkronisasi: tarik, beserta test
 - [ ] Sinkronisasi diaktifkan dan dicoba dengan akun contoh
 - [ ] Layar: form, riwayat, ringkasan, ubah, hapus
 - [ ] Test widget untuk form

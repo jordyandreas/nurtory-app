@@ -54,7 +54,7 @@ void main() {
       ),
     );
 
-    expect(await sender.sendAll(), SendResult.done);
+    expect(await sender.sendAll(), SyncResult.done);
 
     expect(server.rows['a'], {
       'id': 'a',
@@ -83,8 +83,8 @@ void main() {
   });
 
   for (final (failure, result) in const [
-    (ServerUnavailable(), SendResult.serverUnavailable),
-    (SessionEnded(), SendResult.sessionEnded),
+    (ServerUnavailable(), SyncResult.serverUnavailable),
+    (SessionEnded(), SyncResult.sessionEnded),
   ]) {
     test('stops and keeps everything on $result', () async {
       await feeds.save(bottle('a'));
@@ -96,7 +96,7 @@ void main() {
       expect(await outbox(), hasLength(2));
 
       server.failure = null;
-      expect(await sender.sendAll(), SendResult.done);
+      expect(await sender.sendAll(), SyncResult.done);
       expect(server.rows.keys, ['a', 'b']);
     });
   }
@@ -106,7 +106,7 @@ void main() {
       server.rejectedIds.add('a');
       await feeds.save(bottle('a'));
       await feeds.save(bottle('b'));
-      expect(await sender.sendAll(), SendResult.done);
+      expect(await sender.sendAll(), SyncResult.done);
     });
 
     test('does not hold up the others, and keeps its reason', () async {

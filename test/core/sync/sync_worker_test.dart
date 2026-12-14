@@ -6,8 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/core/sync/outbox_sender.dart';
-import 'package:nurtory/core/sync/outbox_worker.dart';
+import 'package:nurtory/core/sync/server_puller.dart';
 import 'package:nurtory/core/sync/sync_server.dart';
+import 'package:nurtory/core/sync/sync_worker.dart';
 import 'package:nurtory/features/feed/data/drift_feed_repository.dart';
 import 'package:nurtory/features/feed/data/feed_sync_table.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
@@ -17,7 +18,7 @@ import '../../helpers/fake_sync_server.dart';
 void main() {
   late FakeSyncServer server;
   late DriftFeedRepository feeds;
-  late OutboxWorker worker;
+  late SyncWorker worker;
 
   /// Runs [body] with a clock that only moves when told to.
   void testWithClock(String name, void Function(FakeAsync clock) body) {
@@ -30,9 +31,14 @@ void main() {
           userId: 'user-1',
           clock: () => DateTime.utc(2026, 12, 14, 8),
         );
-        worker = OutboxWorker(
+        worker = SyncWorker(
           OutboxSender(
             database,
+            server,
+            userId: 'user-1',
+            tables: [FeedSyncTable(database)],
+          ),
+          ServerPuller(
             server,
             userId: 'user-1',
             tables: [FeedSyncTable(database)],
@@ -79,7 +85,7 @@ void main() {
     save(clock, 'b');
     clock.elapse(const Duration(hours: 1));
 
-    expect(server.requests, ['save a', 'save b']);
+    expect(server.sent, ['save a', 'save b']);
   });
 
   testWithClock('waits longer after each failed try, up to 5 minutes', (clock) {
@@ -116,7 +122,7 @@ void main() {
     clock.elapse(const Duration(minutes: 10));
 
     server.failure = null;
-    worker.retryNow();
+    worker.syncNow();
     clock.elapse(Duration.zero);
 
     expect(server.rows.keys, ['a']);
@@ -137,11 +143,11 @@ void main() {
     save(clock, 'a');
     server.duringRequest = slowRequest;
     save(clock, 'b');
-    worker.retryNow();
+    worker.syncNow();
     clock.elapse(const Duration(minutes: 1));
 
     expect(mostRunning, 1);
-    expect(server.requests, ['save a', 'save b']);
+    expect(server.sent, ['save a', 'save b']);
   });
 
   testWithClock('does not keep trying without a session', (clock) {
@@ -161,42 +167,147 @@ void main() {
     server.requests.clear();
 
     unawaited(worker.stop());
-    worker.retryNow();
+    worker.syncNow();
     save(clock, 'b');
     clock.elapse(const Duration(hours: 1));
 
     expect(server.requests, isEmpty);
   });
 
+  Map<String, Object?> webFeed(String id) => {
+    'id': id,
+    'user_id': 'user-1',
+    'logged_date': '2026-12-14',
+    'logged_time': '08:00:00',
+    'kind': 'formula',
+  };
+
+  List<String> savedIds(FakeAsync clock) {
+    var ids = <String>[];
+    final subscription = feeds.watchAll().listen(
+      (entries) => ids = [for (final entry in entries) entry.id],
+    );
+    clock.elapse(Duration.zero);
+    unawaited(subscription.cancel());
+    clock.elapse(Duration.zero);
+    return ids;
+  }
+
+  testWithClock('sends first, then pulls', (clock) {
+    server.rows['web'] = webFeed('web');
+    save(clock, 'phone');
+
+    start(clock);
+
+    expect(server.requests.take(2), ['save phone', 'fetch after null']);
+    expect(savedIds(clock), unorderedEquals(['web', 'phone']));
+  });
+
+  testWithClock('pulls at the start and when asked, not on a save', (clock) {
+    int pulls() =>
+        server.requests.where((name) => name == 'fetch after null').length;
+    start(clock);
+    final atStart = pulls();
+    expect(atStart, isPositive);
+
+    save(clock, 'a');
+    expect(pulls(), atStart);
+
+    worker.syncNow();
+    clock.elapse(Duration.zero);
+    expect(pulls(), atStart + 1);
+  });
+
+  testWithClock('tries a failed pull again', (clock) {
+    server
+      ..rows['web'] = webFeed('web')
+      ..failure = const ServerUnavailable();
+    start(clock);
+    expect(savedIds(clock), isEmpty);
+
+    server.failure = null;
+    clock.elapse(const Duration(seconds: 2));
+
+    expect(savedIds(clock), ['web']);
+  });
+
+  testWithClock('a feed saved during a pull is kept, then sent', (clock) {
+    start(clock);
+    server.duringRequest = () =>
+        Future<void>.delayed(const Duration(seconds: 5));
+    worker.syncNow();
+    clock.elapse(const Duration(seconds: 1));
+
+    save(clock, 'a');
+    expect(server.sent, isEmpty);
+
+    clock.elapse(const Duration(seconds: 10));
+    expect(server.sent, ['save a']);
+    expect(savedIds(clock), ['a']);
+  });
+
+  test('syncs again when asked during a pull', () async {
+    final puller = _ManualPuller();
+    final worker = SyncWorker(_ManualSender(isInstant: true), puller)..start();
+    addTearDown(worker.stop);
+    await pumpEventQueue();
+    expect(puller.runs, hasLength(1));
+
+    worker.syncNow();
+    puller.runs.single.complete(SyncResult.done);
+    await pumpEventQueue();
+
+    expect(puller.runs, hasLength(2));
+    puller.runs.last.complete(SyncResult.done);
+  });
+
   test('sends again when a change arrives just as sending ends', () async {
     final sender = _ManualSender();
-    final worker = OutboxWorker(sender)..start();
+    final worker = SyncWorker(sender, _ManualPuller(isInstant: true))..start();
     addTearDown(worker.stop);
-    sender.newest.add(1);
     await pumpEventQueue();
-    sender.newest.add(2);
+    sender.newest.add(1);
     await pumpEventQueue();
     expect(sender.runs, hasLength(1));
 
-    sender.runs.single.complete(SendResult.done);
+    sender.runs.single.complete(SyncResult.done);
     await pumpEventQueue();
 
     expect(sender.runs, hasLength(2));
-    sender.runs.last.complete(SendResult.done);
+    sender.runs.last.complete(SyncResult.done);
   });
 }
 
 /// Finishes when the test says so.
 class _ManualSender implements OutboxSender {
+  new({this.isInstant = false});
+
+  final bool isInstant;
   final newest = StreamController<int?>();
-  final runs = <Completer<SendResult>>[];
+  final runs = <Completer<SyncResult>>[];
 
   @override
   Stream<int?> watchNewest() => newest.stream;
 
   @override
-  Future<SendResult> sendAll() {
+  Future<SyncResult> sendAll() {
     runs.add(Completer());
+    if (isInstant) runs.last.complete(SyncResult.done);
+    return runs.last.future;
+  }
+}
+
+/// Finishes when the test says so.
+class _ManualPuller implements ServerPuller {
+  new({this.isInstant = false});
+
+  final bool isInstant;
+  final runs = <Completer<SyncResult>>[];
+
+  @override
+  Future<SyncResult> pullAll() {
+    runs.add(Completer());
+    if (isInstant) runs.last.complete(SyncResult.done);
     return runs.last.future;
   }
 }
