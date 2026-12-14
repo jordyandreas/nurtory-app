@@ -9,13 +9,13 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 - [x] Project dibuat (nama package `nurtory`), dengan lint dan `.gitignore`
 - [x] `AGENTS.md` berisi batasan dari PRD bagian 3
 - [ ] Akun contoh didaftarkan lewat web dengan data fiktif, dan `env/dev.json` diisi
-- [ ] Repo GitHub private dan CI berjalan
+- [x] Repo GitHub public dan CI berjalan
 
 **Selesai jika:** app kosong berjalan di emulator Android dan simulator iOS.
 
 ## Fase 1: Fondasi
 
-- [ ] Tema, font, dan komponen dasar
+- [x] Tema, font, dan komponen dasar
 - [ ] Dua bahasa
 - [ ] Login, daftar, keluar, dan sesi tersimpan
 - [ ] Navigasi lima tab dengan redirect login
@@ -61,7 +61,6 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [ ] Putuskan bentuk demo publik: akun demo yang dibagikan akan berada di backend asli
 - [ ] APK di GitHub Releases
 - [ ] Cek seluruh riwayat git: tidak ada kunci, data anak, atau data pribadi
-- [ ] Repo diubah menjadi public
 
 **Selesai jika:** orang lain bisa mencoba app dan memahami kodenya tanpa bantuan. **Mulai melamar di titik ini.**
 
