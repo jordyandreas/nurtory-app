@@ -31,40 +31,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navSleep => 'Sleep';
 
   @override
-  String get greetingMorning => 'Good morning';
+  String get feedEmpty => 'No milk logged yet.';
 
   @override
-  String get asleepNow => 'Asleep now';
+  String get diaperEmpty => 'No diapers logged yet.';
 
   @override
-  String durationHoursMinutes(int hours, int minutes) {
-    return '${hours}h ${minutes}m';
-  }
+  String get pumpEmpty => 'No pumps logged yet.';
 
   @override
-  String get amountLabel => 'Amount';
+  String get sleepEmpty => 'No sleep logged yet.';
 
   @override
-  String get emailLabel => 'Email';
-
-  @override
-  String get emailInvalid => 'This email doesn\'t look right';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get cancel => 'Cancel';
-
-  @override
-  String get feedSaved => 'Milk saved';
-
-  @override
-  String get previewSubtitle => 'Theme preview';
-
-  @override
-  String get previewForm => 'Form';
-
-  @override
-  String get previewDisabled => 'Disabled';
+  String get homeEmpty => 'Nothing logged yet.';
 }

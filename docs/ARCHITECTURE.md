@@ -113,7 +113,7 @@ Data lokal dipisah per `user_id` dan dihapus saat keluar. Data satu akun tidak b
 
 ## 7. Navigasi
 
-Lima tab dengan `StatefulShellRoute`: Home, Susu, Popok, Pompa, Tidur. Pertumbuhan, profil, dan pengaturan dibuka dari Home. Pengguna tanpa sesi diarahkan ke `/login`, lalu kembali ke tujuan awal setelah login. Sesi yang tersimpan tetap membuka app saat offline.
+Lima tab dengan `StatefulShellRoute`: Home, Susu, Popok, Pompa, Tidur. Path sama dengan web. Di Android, tombol Back dari tab lain kembali ke Home dulu, baru keluar dari app. Pertumbuhan, profil, dan pengaturan dibuka dari Home. Pengguna tanpa sesi diarahkan ke `/login`, lalu kembali ke tujuan awal setelah login. Sesi yang tersimpan tetap membuka app saat offline.
 
 ## 8. Konfigurasi
 
