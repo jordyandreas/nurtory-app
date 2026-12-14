@@ -3,6 +3,7 @@ import 'package:nurtory/app/language/language_button.dart';
 import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/core/widgets/app_icon.dart';
 import 'package:nurtory/core/widgets/empty_state.dart';
+import 'package:nurtory/features/auth/presentation/account_button.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -12,7 +13,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
       title: const Text('Nurtory'),
-      actions: const [LanguageButton()],
+      actions: const [LanguageButton(), AccountButton()],
     ),
     body: EmptyState(
       icon: AppIcons.home,

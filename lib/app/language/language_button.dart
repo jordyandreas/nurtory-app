@@ -13,6 +13,8 @@ class LanguageButton extends StatelessWidget {
     tooltip: context.l10n.languageTitle,
     onPressed: () => showModalBottomSheet<void>(
       context: context,
+      // Cover the bottom bar, so no tab can be tapped behind the sheet.
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const _LanguageSheet(),
