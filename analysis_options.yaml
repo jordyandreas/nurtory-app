@@ -6,6 +6,7 @@ analyzer:
     - android/**
     - ios/**
     - "**/*.g.dart"
+    - lib/l10n/generated/**
     - "**/*.freezed.dart"
 
 linter:

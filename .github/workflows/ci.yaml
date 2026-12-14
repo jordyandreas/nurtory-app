@@ -24,6 +24,9 @@ jobs:
           flutter-version: 3.50.1
           cache: true
       - run: flutter pub get --enforce-lockfile
+      # Generated code is committed. Fail if it no longer matches its source.
+      - run: dart run build_runner build
+      - run: git add --all && git diff --cached --exit-code
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test

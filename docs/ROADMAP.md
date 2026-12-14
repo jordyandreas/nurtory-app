@@ -16,7 +16,7 @@ Setiap fase selesai jika semua kotaknya tercentang dan CI hijau. Satu fase dibag
 ## Fase 1: Fondasi
 
 - [x] Tema, font, dan komponen dasar
-- [ ] Dua bahasa
+- [x] Dua bahasa
 - [ ] Login, daftar, keluar, dan sesi tersimpan
 - [ ] Navigasi lima tab dengan redirect login
 

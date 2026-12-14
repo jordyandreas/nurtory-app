@@ -93,8 +93,10 @@ Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" p
 
 ## 8. Bahasa dan format
 
-- Indonesia adalah bahasa awal, sama seperti web.
+- App mengikuti bahasa HP, dan pengguna bisa memilih sendiri. Berbeda dari web yang selalu mulai dengan Indonesia.
+- HP dengan bahasa selain Indonesia dan Inggris memakai Indonesia.
 - Jam: 24 jam untuk Indonesia, AM/PM untuk Inggris.
+- Desimal: koma untuk Indonesia, titik untuk Inggris.
 - Teks diambil dari file terjemahan web supaya istilahnya sama.
 
 ## 9. Aset

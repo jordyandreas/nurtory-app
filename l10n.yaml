@@ -1,0 +1,9 @@
+arb-dir: lib/l10n
+output-dir: lib/l10n/generated
+template-arb-file: app_id.arb
+output-localization-file: app_localizations.dart
+# The first locale is the fallback when the phone uses another language.
+preferred-supported-locales: [id]
+nullable-getter: false
+required-resource-attributes: false
+untranslated-messages-file: build/untranslated.json

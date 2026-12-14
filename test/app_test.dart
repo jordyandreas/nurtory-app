@@ -1,9 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nurtory/app/app.dart';
+
+import 'helpers/pump_app.dart';
 
 void main() {
+  setUp(resetPreferences);
+
   testWidgets('shows the app name on launch', (tester) async {
-    await tester.pumpWidget(const NurtoryApp());
+    await pumpApp(tester);
 
     expect(find.text('Nurtory'), findsOneWidget);
   });

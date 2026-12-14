@@ -1,0 +1,42 @@
+{
+  "@@locale": "id",
+  "languageTitle": "Bahasa",
+  "languageSystem": "Ikuti HP",
+  "navHome": "Beranda",
+  "navFeed": "Susu",
+  "navDiaper": "Popok",
+  "navPump": "Pompa",
+  "navSleep": "Tidur",
+  "greetingMorning": "Selamat pagi",
+  "asleepNow": "Sedang tidur",
+  "durationHoursMinutes": "{hours}j {minutes}m",
+  "@durationHoursMinutes": {
+    "description": "Short duration, for example 1h 45m",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "amountLabel": "Jumlah",
+  "emailLabel": "Email",
+  "emailInvalid": "Email belum benar",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "feedSaved": "Susu tersimpan",
+  "previewSubtitle": "Contoh tampilan tema",
+  "@previewSubtitle": {
+    "description": "Temporary: theme preview only"
+  },
+  "previewForm": "Form",
+  "@previewForm": {
+    "description": "Temporary: theme preview only"
+  },
+  "previewDisabled": "Tidak aktif",
+  "@previewDisabled": {
+    "description": "Temporary: theme preview only"
+  }
+}
