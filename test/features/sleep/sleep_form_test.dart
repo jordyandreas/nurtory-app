@@ -80,6 +80,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Finder inForm(Finder finder) =>
+      find.descendant(of: find.byType(SleepForm), matching: finder);
+
   final saveButton = find.byType(FilledButton);
   bool canSave(WidgetTester tester) =>
       tester.widget<FilledButton>(saveButton).enabled;
@@ -97,7 +100,7 @@ void main() {
     expect(chosen(tester), {SleepKind.sleep});
     expect(find.text('Tanggal tidur'), findsOneWidget);
     expect(find.text('Jam tidur'), findsOneWidget);
-    expect(find.textContaining('Sedang tidur'), findsNothing);
+    expect(inForm(find.textContaining('Sedang tidur')), findsNothing);
 
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
@@ -187,7 +190,7 @@ void main() {
     await openEdit(tester, nap);
 
     expect(find.text('Ubah tidur'), findsOneWidget);
-    expect(find.textContaining('Sedang tidur'), findsNothing);
+    expect(inForm(find.textContaining('Sedang tidur')), findsNothing);
     expect(chosen(tester), {SleepKind.sleep});
 
     await tap(tester, 'Bangun');

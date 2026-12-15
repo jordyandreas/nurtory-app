@@ -22,6 +22,7 @@ class DailyChart extends StatefulWidget {
     required this.title,
     required this.hint,
     required this.pointLabel,
+    this.valueLabel,
     super.key,
   }) : assert(days.length > 1, 'A chart needs more than one day');
 
@@ -34,6 +35,10 @@ class DailyChart extends StatefulWidget {
   /// What the screen reader says for a day, for example
   /// `3 minum pada Sel, 15 Des 2026`.
   final String Function(int value, String date) pointLabel;
+
+  /// How a value is written, for example `2j 5m` for minutes of sleep.
+  /// Plain numbers when null.
+  final String Function(int value)? valueLabel;
 
   /// More days than this only get a few dates below the chart, and no
   /// numbers above the points, because they would overlap.
@@ -70,6 +75,7 @@ class _DailyChartState extends State<DailyChart> {
     );
 
     final days = widget.days;
+    final valueText = widget.valueLabel ?? formats.number;
     final hasValues = days.any((day) => day.value > 0);
     final isWide = days.length > DailyChart.roomyDays;
     String dateOf(DateTime day) => formats.weekdayDate(day);
@@ -124,6 +130,7 @@ class _DailyChartState extends State<DailyChart> {
                           widget.pointLabel(day.value, dateOf(day.day)),
                       ],
                       showValues: !isWide,
+                      valueText: valueText,
                       selected: selected,
                       onTap: _toggle,
                     ),
@@ -135,7 +142,7 @@ class _DailyChartState extends State<DailyChart> {
                         child: Center(
                           child: _Bubble(
                             date: dateOf(days[selected].day),
-                            value: formats.number(days[selected].value),
+                            value: valueText(days[selected].value),
                             onClose: () => setState(() => _selected = null),
                           ),
                         ),
@@ -239,6 +246,7 @@ class _Plot extends StatelessWidget {
     required this.todayIndex,
     required this.pointLabels,
     required this.showValues,
+    required this.valueText,
     required this.selected,
     required this.onTap,
   });
@@ -252,6 +260,7 @@ class _Plot extends StatelessWidget {
   final int todayIndex;
   final List<String> pointLabels;
   final bool showValues;
+  final String Function(int value) valueText;
   final int? selected;
   final ValueChanged<int> onTap;
 
@@ -268,8 +277,13 @@ class _Plot extends StatelessWidget {
 
     final max = days.map((day) => day.value).reduce(_max);
     final ticks = chartTicks(max);
-    final tickWidth = ticks
-        .map((tick) => measure('$tick', styles.axis).width)
+    // Zero needs no unit, as on the web.
+    final tickLabels = [
+      for (final tick in ticks)
+        if (tick == 0) '0' else valueText(tick),
+    ];
+    final tickWidth = tickLabels
+        .map((tick) => measure(tick, styles.axis).width)
         .reduce(_maxDouble);
     final labelHeight = measure('0', styles.axis).height;
     final valueHeight = measure('0', styles.value).height;
@@ -312,6 +326,8 @@ class _Plot extends StatelessWidget {
               layout: layout,
               days: days,
               ticks: ticks,
+              tickLabels: tickLabels,
+              valueText: valueText,
               labels: labels,
               todayIndex: todayIndex,
               pointLabels: pointLabels,
@@ -364,6 +380,8 @@ class _ChartPainter extends CustomPainter {
     required this.layout,
     required this.days,
     required this.ticks,
+    required this.tickLabels,
+    required this.valueText,
     required this.labels,
     required this.todayIndex,
     required this.pointLabels,
@@ -376,6 +394,8 @@ class _ChartPainter extends CustomPainter {
   final _Layout layout;
   final List<ChartDay> days;
   final List<int> ticks;
+  final List<String> tickLabels;
+  final String Function(int value) valueText;
   final List<String> labels;
   final int todayIndex;
   final List<String> pointLabels;
@@ -401,10 +421,10 @@ class _ChartPainter extends CustomPainter {
     final grid = Paint()
       ..color = styles.grid
       ..strokeWidth = 1;
-    for (final tick in ticks) {
-      final y = layout.y(tick);
+    for (var i = 0; i < ticks.length; i++) {
+      final y = layout.y(ticks[i]);
       canvas.drawLine(Offset(layout.start, y), Offset(size.width, y), grid);
-      final label = _text('$tick', styles.axis);
+      final label = _text(tickLabels[i], styles.axis);
       label.paint(
         canvas,
         Offset(layout.start - Gap.sm - label.width, y - label.height / 2),
@@ -449,7 +469,7 @@ class _ChartPainter extends CustomPainter {
       final point = points[i];
       final value = days[i].value;
       if (showValues && value > 0) {
-        final label = _text('$value', styles.value);
+        final label = _text(valueText(value), styles.value);
         label.paint(
           canvas,
           point - Offset(label.width / 2, label.height + Gap.xs),

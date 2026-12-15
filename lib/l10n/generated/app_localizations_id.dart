@@ -464,4 +464,81 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sleepUpdated => 'Tidur diperbarui';
+
+  @override
+  String get sleepLoadError => 'Catatan tidur tidak bisa dimuat.';
+
+  @override
+  String get sleepDeleted => 'Tidur dihapus';
+
+  @override
+  String get sleepLastSleep => 'Terakhir tidur';
+
+  @override
+  String get sleepLastWake => 'Terakhir bangun';
+
+  @override
+  String sleepOngoingFor(String duration) {
+    return 'Sedang tidur - $duration';
+  }
+
+  @override
+  String sleepOngoingExtra(String duration) {
+    return '+$duration sedang berjalan';
+  }
+
+  @override
+  String sleepDurationUntilMidnight(String duration) {
+    return 'Durasi tidur s/d 00:00: $duration';
+  }
+
+  @override
+  String sleepDurationSinceMidnight(String duration) {
+    return 'Durasi tidur sejak 00:00: $duration';
+  }
+
+  @override
+  String get sleepSummaryTitle => 'Ringkasan tidur';
+
+  @override
+  String get sleepSummaryTotal => 'Total tidur';
+
+  @override
+  String get sleepSummaryAwake => 'Total bangun';
+
+  @override
+  String get sleepSummaryLongest => 'Tidur terlama';
+
+  @override
+  String get sleepSummaryAverage => 'Rata-rata per sesi';
+
+  @override
+  String get sleepCountToday => 'sesi hari ini';
+
+  @override
+  String sleepCountOnDay(String date) {
+    return 'sesi $date';
+  }
+
+  @override
+  String sleepCountLastDays(int count) {
+    return 'sesi dalam $count hari terakhir';
+  }
+
+  @override
+  String sleepCountSpan(String from, String to) {
+    return 'sesi $from – $to';
+  }
+
+  @override
+  String get sleepChartTitle => 'Tidur harian';
+
+  @override
+  String get sleepChartHint =>
+      'Setiap titik adalah satu hari. Titik lebih tinggi berarti tidur lebih lama hari itu.';
+
+  @override
+  String sleepChartPoint(String duration, String date) {
+    return '$duration pada $date';
+  }
 }

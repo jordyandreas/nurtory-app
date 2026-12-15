@@ -21,6 +21,7 @@ void main() {
     WidgetTester tester,
     List<ChartDay> days, {
     double width = 338,
+    String Function(int value)? valueLabel,
   }) async {
     tester.view
       ..physicalSize = Size(width, 600)
@@ -41,6 +42,7 @@ void main() {
               title: 'Minum harian',
               hint: 'Setiap titik adalah satu hari.',
               pointLabel: (value, date) => '$value minum pada $date',
+              valueLabel: valueLabel,
             ),
           ),
         ),
@@ -101,6 +103,42 @@ void main() {
     await tapDay(tester, 2, 7);
 
     expect(find.text('Jum, 11 Des 2026'), findsNothing);
+  });
+
+  testWidgets('values can be written as durations', (tester) async {
+    await pumpChart(
+      tester,
+      daysWith([0, 90, 465]),
+      valueLabel: (minutes) => '${minutes ~/ 60}j ${minutes % 60}m',
+    );
+
+    await tapDay(tester, 2, 3);
+
+    expect(find.text('7j 45m'), findsOneWidget);
+    expect(find.text('465'), findsNothing);
+  });
+
+  testWidgets('the scale makes room for longer values', (tester) async {
+    final semantics = tester.ensureSemantics();
+    double firstPoint() => find.semantics
+        .byLabel('0 minum pada Min, 13 Des 2026')
+        .evaluate()
+        .single
+        .rect
+        .center
+        .dx;
+
+    await pumpChart(tester, daysWith([0, 90, 465]));
+    final plain = firstPoint();
+    await pumpChart(
+      tester,
+      daysWith([0, 90, 465]),
+      valueLabel: (minutes) => '${minutes ~/ 60}j ${minutes % 60}m',
+    );
+
+    // "7j 45m" on the scale is wider than "465", so the line starts later.
+    expect(firstPoint(), greaterThan(plain));
+    semantics.dispose();
   });
 
   testWidgets('the number closes with its button', (tester) async {

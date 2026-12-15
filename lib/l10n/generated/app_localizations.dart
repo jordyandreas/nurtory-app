@@ -901,6 +901,126 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Tidur diperbarui'**
   String get sleepUpdated;
+
+  /// No description provided for @sleepLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan tidur tidak bisa dimuat.'**
+  String get sleepLoadError;
+
+  /// No description provided for @sleepDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur dihapus'**
+  String get sleepDeleted;
+
+  /// No description provided for @sleepLastSleep.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir tidur'**
+  String get sleepLastSleep;
+
+  /// No description provided for @sleepLastWake.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir bangun'**
+  String get sleepLastWake;
+
+  /// No description provided for @sleepOngoingFor.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang tidur - {duration}'**
+  String sleepOngoingFor(String duration);
+
+  /// No description provided for @sleepOngoingExtra.
+  ///
+  /// In id, this message translates to:
+  /// **'+{duration} sedang berjalan'**
+  String sleepOngoingExtra(String duration);
+
+  /// No description provided for @sleepDurationUntilMidnight.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi tidur s/d 00:00: {duration}'**
+  String sleepDurationUntilMidnight(String duration);
+
+  /// No description provided for @sleepDurationSinceMidnight.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi tidur sejak 00:00: {duration}'**
+  String sleepDurationSinceMidnight(String duration);
+
+  /// No description provided for @sleepSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan tidur'**
+  String get sleepSummaryTitle;
+
+  /// No description provided for @sleepSummaryTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Total tidur'**
+  String get sleepSummaryTotal;
+
+  /// No description provided for @sleepSummaryAwake.
+  ///
+  /// In id, this message translates to:
+  /// **'Total bangun'**
+  String get sleepSummaryAwake;
+
+  /// No description provided for @sleepSummaryLongest.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur terlama'**
+  String get sleepSummaryLongest;
+
+  /// No description provided for @sleepSummaryAverage.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata per sesi'**
+  String get sleepSummaryAverage;
+
+  /// No description provided for @sleepCountToday.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi hari ini'**
+  String get sleepCountToday;
+
+  /// No description provided for @sleepCountOnDay.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi {date}'**
+  String sleepCountOnDay(String date);
+
+  /// No description provided for @sleepCountLastDays.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi dalam {count} hari terakhir'**
+  String sleepCountLastDays(int count);
+
+  /// No description provided for @sleepCountSpan.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi {from} – {to}'**
+  String sleepCountSpan(String from, String to);
+
+  /// No description provided for @sleepChartTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur harian'**
+  String get sleepChartTitle;
+
+  /// No description provided for @sleepChartHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap titik adalah satu hari. Titik lebih tinggi berarti tidur lebih lama hari itu.'**
+  String get sleepChartHint;
+
+  /// No description provided for @sleepChartPoint.
+  ///
+  /// In id, this message translates to:
+  /// **'{duration} pada {date}'**
+  String sleepChartPoint(String duration, String date);
 }
 
 class _AppLocalizationsDelegate

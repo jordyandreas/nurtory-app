@@ -45,7 +45,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 
 - [ ] Popok (**dikerjakan sendiri oleh pemilik project**, mengikuti pola Susu)
 - [x] Pompa
-- [ ] Tidur, termasuk lewat tengah malam dan lupa mencatat bangun
+- [x] Tidur, termasuk lewat tengah malam dan lupa mencatat bangun
 - [ ] Profil anak
 - [ ] Home: ringkasan, catat cepat, linimasa
 - [ ] Bagikan ke WhatsApp

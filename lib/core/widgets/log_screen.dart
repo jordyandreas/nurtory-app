@@ -100,7 +100,6 @@ class LogDayView<T> extends ConsumerWidget {
     required this.loggedAt,
     required this.icon,
     required this.tone,
-    required this.lastDetails,
     required this.cardTitle,
     required this.cardDetails,
     required this.summary,
@@ -113,8 +112,15 @@ class LogDayView<T> extends ConsumerWidget {
     required this.onPeriodChanged,
     required this.onEdit,
     required this.onAction,
+    this.lastDetails,
+    this.top,
+    this.chartValue,
+    this.chartValueLabel,
     super.key,
-  });
+  }) : assert(
+         (lastDetails == null) != (top == null),
+         'Either the default last card or an own top',
+       );
 
   /// By date, newest first, and never empty.
   final Map<String, List<T>> logs;
@@ -123,13 +129,20 @@ class LogDayView<T> extends ConsumerWidget {
   final Tone tone;
 
   /// What the card of the last log says under the time.
-  final String Function(T log) lastDetails;
+  final String Function(T log)? lastDetails;
+
+  /// Instead of the card of the last log, for a screen that needs more.
+  final Widget? top;
   final String Function(T log) cardTitle;
   final String Function(T log) cardDetails;
   final Widget Function(LogPeriodView<T> view) summary;
   final String chartTitle;
   final String chartHint;
   final String Function(int count, String date) chartPoint;
+
+  /// The value of a date in the chart. The number of logs that day when null.
+  final int Function(String date)? chartValue;
+  final String Function(int value)? chartValueLabel;
 
   final DateTime? chosenDay;
   final ValueChanged<DateTime> onChosen;
@@ -162,11 +175,13 @@ class LogDayView<T> extends ConsumerWidget {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
           sliver: SliverToBoxAdapter(
-            child: LastLogCard(
-              loggedAt: loggedAt(latest),
-              details: lastDetails(latest),
-              tone: tone,
-            ),
+            child:
+                top ??
+                LastLogCard(
+                  loggedAt: loggedAt(latest),
+                  details: lastDetails!(latest),
+                  tone: tone,
+                ),
           ),
         ),
         SliverPadding(
@@ -232,14 +247,14 @@ class LogDayView<T> extends ConsumerWidget {
                         for (final periodDay in periodDays)
                           (
                             day: periodDay,
-                            value:
-                                logs[LogTime.from(periodDay).date]?.length ?? 0,
+                            value: _chartValueOf(LogTime.from(periodDay).date),
                           ),
                       ],
                       today: today,
                       title: chartTitle,
                       hint: chartHint,
                       pointLabel: chartPoint,
+                      valueLabel: chartValueLabel,
                     ),
             )),
           ),
@@ -278,6 +293,9 @@ class LogDayView<T> extends ConsumerWidget {
       ],
     );
   }
+
+  int _chartValueOf(String date) =>
+      chartValue?.call(date) ?? logs[date]?.length ?? 0;
 
   Future<void> _pickDay(
     BuildContext context,

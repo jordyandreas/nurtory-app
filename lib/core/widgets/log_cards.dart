@@ -17,12 +17,18 @@ class LastLogCard extends ConsumerWidget {
     required this.loggedAt,
     required this.details,
     required this.tone,
+    this.label,
     super.key,
   });
 
   final LogTime loggedAt;
+
+  /// Under the time. Nothing is shown when it is empty.
   final String details;
   final Tone tone;
+
+  /// Instead of "Terakhir", when a screen has more than one last log.
+  final String? label;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -48,7 +54,7 @@ class LastLogCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.logLast,
+                  label ?? l10n.logLast,
                   style: text.labelMedium!.copyWith(color: tone.foreground),
                 ),
                 // Parents ask how long ago, so that is the biggest text.
@@ -56,7 +62,9 @@ class LastLogCard extends ConsumerWidget {
                   ago ?? time,
                   style: text.headlineSmall!.copyWith(color: tone.foreground),
                 ),
-                Text([if (ago != null) time, details].join(' · ')),
+                if ([if (ago != null) time, if (details.isNotEmpty) details]
+                    case final parts when parts.isNotEmpty)
+                  Text(parts.join(' · ')),
               ],
             ),
           ),

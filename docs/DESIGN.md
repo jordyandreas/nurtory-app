@@ -70,7 +70,7 @@ Ringkasan tetap tampil di hari kosong, supaya periode lain tetap bisa dipilih. R
 
 Periode lebih dari satu hari menampilkan grafik "Minum harian", seperti di web: satu titik per hari, garis dengan area di bawahnya, dan angka di atas titik untuk 7 hari atau kurang. Untuk 30 hari hanya lima tanggal yang ditulis, dan angkanya muncul saat titik diketuk. Ketukan memilih titik terdekat, karena di HP 30 titik hanya berjarak sekitar 10 dp. Pembaca layar membacakan setiap hari beserta jumlahnya.
 
-Urutan ini dibangun sekali di `LogDayView` (dan aksinya di `LogScreenState`). Setiap fitur hanya mengisi bagian khasnya: isi kartu ringkasan, teks kartu riwayat, dan teks grafik. Ringkasan Pompa berisi jumlah sesi, total, dan rata-rata dalam tiga kotak sejajar seperti di web; sesi 0 ml ikut dihitung dalam rata-rata.
+Urutan ini dibangun sekali di `LogDayView` (dan aksinya di `LogScreenState`). Setiap fitur hanya mengisi bagian khasnya: isi kartu ringkasan, teks kartu riwayat, dan teks grafik. Ringkasan Pompa berisi jumlah sesi, total, dan rata-rata dalam tiga kotak sejajar seperti di web; sesi 0 ml ikut dihitung dalam rata-rata. Tidur memakai dua kartu terakhir (terakhir tidur dan terakhir bangun) sebagai pengganti kartu biasa, dan grafiknya berisi menit tidur per hari dengan label durasi. Angka Tidur dihitung dari semua catatan, bukan hanya catatan di periode itu, karena tidur malam yang dimulai kemarin tetap dihitung bagian paginya.
 
 **Form catat**
 - Tanggal dan jam sudah terisi waktu sekarang.

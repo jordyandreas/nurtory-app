@@ -10,12 +10,16 @@ class StatTile extends StatelessWidget {
     required this.value,
     required this.label,
     required this.tone,
+    this.note,
     super.key,
   });
 
   final String value;
   final String label;
   final Tone tone;
+
+  /// A small extra under the label, for example what is still running.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -50,6 +54,11 @@ class StatTile extends StatelessWidget {
                 label,
                 style: text.labelMedium!.copyWith(color: tone.foreground),
               ),
+              if (note case final note?)
+                Text(
+                  note,
+                  style: text.labelSmall!.copyWith(color: tone.foreground),
+                ),
             ],
           ),
         ),

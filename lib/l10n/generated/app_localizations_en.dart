@@ -501,4 +501,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sleepUpdated => 'Sleep updated';
+
+  @override
+  String get sleepLoadError => 'Couldn\'t load the sleep log.';
+
+  @override
+  String get sleepDeleted => 'Sleep removed';
+
+  @override
+  String get sleepLastSleep => 'Last asleep';
+
+  @override
+  String get sleepLastWake => 'Last awake';
+
+  @override
+  String sleepOngoingFor(String duration) {
+    return 'Asleep now - $duration';
+  }
+
+  @override
+  String sleepOngoingExtra(String duration) {
+    return '+$duration in progress';
+  }
+
+  @override
+  String sleepDurationUntilMidnight(String duration) {
+    return 'Slept $duration until 00:00';
+  }
+
+  @override
+  String sleepDurationSinceMidnight(String duration) {
+    return 'Slept $duration since 00:00';
+  }
+
+  @override
+  String get sleepSummaryTitle => 'Sleep summary';
+
+  @override
+  String get sleepSummaryTotal => 'Total sleep';
+
+  @override
+  String get sleepSummaryAwake => 'Total awake';
+
+  @override
+  String get sleepSummaryLongest => 'Longest sleep';
+
+  @override
+  String get sleepSummaryAverage => 'Average per session';
+
+  @override
+  String get sleepCountToday => 'sessions today';
+
+  @override
+  String sleepCountOnDay(String date) {
+    return 'sessions on $date';
+  }
+
+  @override
+  String sleepCountLastDays(int count) {
+    return 'sessions in the last $count days';
+  }
+
+  @override
+  String sleepCountSpan(String from, String to) {
+    return 'sessions $from – $to';
+  }
+
+  @override
+  String get sleepChartTitle => 'Daily sleep';
+
+  @override
+  String get sleepChartHint =>
+      'Each point is one day. A higher point means more sleep logged that day.';
+
+  @override
+  String sleepChartPoint(String duration, String date) {
+    return '$duration on $date';
+  }
 }
