@@ -984,6 +984,417 @@ class PumpLogsCompanion extends UpdateCompanion<PumpRow> {
   }
 }
 
+class $SleepLogsTable extends SleepLogs
+    with TableInfo<$SleepLogsTable, SleepRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SleepLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loggedDateMeta = const VerificationMeta(
+    'loggedDate',
+  );
+  @override
+  late final GeneratedColumn<String> loggedDate = GeneratedColumn<String>(
+    'logged_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loggedTimeMeta = const VerificationMeta(
+    'loggedTime',
+  );
+  @override
+  late final GeneratedColumn<String> loggedTime = GeneratedColumn<String>(
+    'logged_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
+      GeneratedColumn<int>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($SleepLogsTable.$convertercreatedAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    loggedDate,
+    loggedTime,
+    kind,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sleep_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SleepRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('logged_date')) {
+      context.handle(
+        _loggedDateMeta,
+        loggedDate.isAcceptableOrUnknown(data['logged_date']!, _loggedDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedDateMeta);
+    }
+    if (data.containsKey('logged_time')) {
+      context.handle(
+        _loggedTimeMeta,
+        loggedTime.isAcceptableOrUnknown(data['logged_time']!, _loggedTimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedTimeMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, id};
+  @override
+  SleepRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SleepRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      loggedDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}logged_date'],
+      )!,
+      loggedTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}logged_time'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      createdAt: $SleepLogsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $SleepLogsTable createAlias(String alias) {
+    return $SleepLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertercreatedAt =
+      const MicrosecondsConverter();
+}
+
+class SleepRow extends DataClass implements Insertable<SleepRow> {
+  final String id;
+  final String userId;
+  final String loggedDate;
+  final String loggedTime;
+  final String kind;
+  final DateTime createdAt;
+  const SleepRow({
+    required this.id,
+    required this.userId,
+    required this.loggedDate,
+    required this.loggedTime,
+    required this.kind,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['logged_date'] = Variable<String>(loggedDate);
+    map['logged_time'] = Variable<String>(loggedTime);
+    map['kind'] = Variable<String>(kind);
+    {
+      map['created_at'] = Variable<int>(
+        $SleepLogsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    return map;
+  }
+
+  SleepLogsCompanion toCompanion(bool nullToAbsent) {
+    return SleepLogsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      loggedDate: Value(loggedDate),
+      loggedTime: Value(loggedTime),
+      kind: Value(kind),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory SleepRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SleepRow(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      loggedDate: serializer.fromJson<String>(json['loggedDate']),
+      loggedTime: serializer.fromJson<String>(json['loggedTime']),
+      kind: serializer.fromJson<String>(json['kind']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'loggedDate': serializer.toJson<String>(loggedDate),
+      'loggedTime': serializer.toJson<String>(loggedTime),
+      'kind': serializer.toJson<String>(kind),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  SleepRow copyWith({
+    String? id,
+    String? userId,
+    String? loggedDate,
+    String? loggedTime,
+    String? kind,
+    DateTime? createdAt,
+  }) => SleepRow(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    loggedDate: loggedDate ?? this.loggedDate,
+    loggedTime: loggedTime ?? this.loggedTime,
+    kind: kind ?? this.kind,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  SleepRow copyWithCompanion(SleepLogsCompanion data) {
+    return SleepRow(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      loggedDate: data.loggedDate.present
+          ? data.loggedDate.value
+          : this.loggedDate,
+      loggedTime: data.loggedTime.present
+          ? data.loggedTime.value
+          : this.loggedTime,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepRow(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('loggedDate: $loggedDate, ')
+          ..write('loggedTime: $loggedTime, ')
+          ..write('kind: $kind, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, userId, loggedDate, loggedTime, kind, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SleepRow &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.loggedDate == this.loggedDate &&
+          other.loggedTime == this.loggedTime &&
+          other.kind == this.kind &&
+          other.createdAt == this.createdAt);
+}
+
+class SleepLogsCompanion extends UpdateCompanion<SleepRow> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> loggedDate;
+  final Value<String> loggedTime;
+  final Value<String> kind;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SleepLogsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.loggedDate = const Value.absent(),
+    this.loggedTime = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SleepLogsCompanion.insert({
+    required String id,
+    required String userId,
+    required String loggedDate,
+    required String loggedTime,
+    required String kind,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       loggedDate = Value(loggedDate),
+       loggedTime = Value(loggedTime),
+       kind = Value(kind),
+       createdAt = Value(createdAt);
+  static Insertable<SleepRow> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? loggedDate,
+    Expression<String>? loggedTime,
+    Expression<String>? kind,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (loggedDate != null) 'logged_date': loggedDate,
+      if (loggedTime != null) 'logged_time': loggedTime,
+      if (kind != null) 'kind': kind,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SleepLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? loggedDate,
+    Value<String>? loggedTime,
+    Value<String>? kind,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SleepLogsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      loggedDate: loggedDate ?? this.loggedDate,
+      loggedTime: loggedTime ?? this.loggedTime,
+      kind: kind ?? this.kind,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (loggedDate.present) {
+      map['logged_date'] = Variable<String>(loggedDate.value);
+    }
+    if (loggedTime.present) {
+      map['logged_time'] = Variable<String>(loggedTime.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(
+        $SleepLogsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SleepLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('loggedDate: $loggedDate, ')
+          ..write('loggedTime: $loggedTime, ')
+          ..write('kind: $kind, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -1404,6 +1815,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $FeedLogsTable feedLogs = $FeedLogsTable(this);
   late final $PumpLogsTable pumpLogs = $PumpLogsTable(this);
+  late final $SleepLogsTable sleepLogs = $SleepLogsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final Index feedLogsUserDate = Index(
     'feed_logs_user_date',
@@ -1413,6 +1825,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'pump_logs_user_date',
     'CREATE INDEX pump_logs_user_date ON pump_logs (user_id, logged_date, logged_time)',
   );
+  late final Index sleepLogsUserDate = Index(
+    'sleep_logs_user_date',
+    'CREATE INDEX sleep_logs_user_date ON sleep_logs (user_id, logged_date, logged_time)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1420,9 +1836,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     feedLogs,
     pumpLogs,
+    sleepLogs,
     outbox,
     feedLogsUserDate,
     pumpLogsUserDate,
+    sleepLogsUserDate,
   ];
 }
 
@@ -1935,6 +2353,231 @@ typedef $$PumpLogsTableProcessedTableManager =
       PumpRow,
       PrefetchHooks Function()
     >;
+typedef $$SleepLogsTableCreateCompanionBuilder = SleepLogsCompanion Function({
+  required String id,
+  required String userId,
+  required String loggedDate,
+  required String loggedTime,
+  required String kind,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$SleepLogsTableUpdateCompanionBuilder = SleepLogsCompanion Function({
+  Value<String> id,
+  Value<String> userId,
+  Value<String> loggedDate,
+  Value<String> loggedTime,
+  Value<String> kind,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+class $$SleepLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$SleepLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SleepLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SleepLogsTable> {
+  $$SleepLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$SleepLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SleepLogsTable,
+          SleepRow,
+          $$SleepLogsTableFilterComposer,
+          $$SleepLogsTableOrderingComposer,
+          $$SleepLogsTableAnnotationComposer,
+          $$SleepLogsTableCreateCompanionBuilder,
+          $$SleepLogsTableUpdateCompanionBuilder,
+          (SleepRow, BaseReferences<_$AppDatabase, $SleepLogsTable, SleepRow>),
+          SleepRow,
+          PrefetchHooks Function()
+        > {
+  $$SleepLogsTableTableManager(_$AppDatabase db, $SleepLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SleepLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SleepLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SleepLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> loggedDate = const Value.absent(),
+                Value<String> loggedTime = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SleepLogsCompanion(
+                id: id,
+                userId: userId,
+                loggedDate: loggedDate,
+                loggedTime: loggedTime,
+                kind: kind,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String loggedDate,
+                required String loggedTime,
+                required String kind,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SleepLogsCompanion.insert(
+                id: id,
+                userId: userId,
+                loggedDate: loggedDate,
+                loggedTime: loggedTime,
+                kind: kind,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SleepLogsTable, SleepRow>(table),
+                  BaseReferences<_$AppDatabase, $SleepLogsTable, SleepRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SleepLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SleepLogsTable,
+      SleepRow,
+      $$SleepLogsTableFilterComposer,
+      $$SleepLogsTableOrderingComposer,
+      $$SleepLogsTableAnnotationComposer,
+      $$SleepLogsTableCreateCompanionBuilder,
+      $$SleepLogsTableUpdateCompanionBuilder,
+      (SleepRow, BaseReferences<_$AppDatabase, $SleepLogsTable, SleepRow>),
+      SleepRow,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String userId,
@@ -2161,6 +2804,8 @@ class $AppDatabaseManager {
       $$FeedLogsTableTableManager(_db, _db.feedLogs);
   $$PumpLogsTableTableManager get pumpLogs =>
       $$PumpLogsTableTableManager(_db, _db.pumpLogs);
+  $$SleepLogsTableTableManager get sleepLogs =>
+      $$SleepLogsTableTableManager(_db, _db.sleepLogs);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
 }

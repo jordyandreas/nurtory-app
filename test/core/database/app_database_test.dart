@@ -143,4 +143,66 @@ void main() {
       contains('pump_logs_user_date'),
     );
   });
+
+  test('updating from version 3 adds sleep and keeps the pumps', () async {
+    await database.close();
+    final old = AppDatabase(
+      NativeDatabase.memory(
+        setup: (raw) => raw
+          ..execute('''
+            CREATE TABLE feed_logs (
+              id TEXT NOT NULL, user_id TEXT NOT NULL,
+              logged_date TEXT NOT NULL, logged_time TEXT NOT NULL,
+              kind TEXT NOT NULL, side TEXT, duration_min INTEGER,
+              amount_ml INTEGER, created_at INTEGER NOT NULL,
+              PRIMARY KEY (user_id, id)
+            )''')
+          ..execute('''
+            CREATE TABLE pump_logs (
+              id TEXT NOT NULL, user_id TEXT NOT NULL,
+              logged_date TEXT NOT NULL, logged_time TEXT NOT NULL,
+              amount_ml INTEGER NOT NULL, created_at INTEGER NOT NULL,
+              PRIMARY KEY (user_id, id)
+            )''')
+          ..execute('''
+            CREATE TABLE outbox (
+              sequence INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+              user_id TEXT NOT NULL, log_table TEXT NOT NULL,
+              log_id TEXT NOT NULL, "action" TEXT NOT NULL,
+              rejection TEXT, UNIQUE (user_id, log_table, log_id)
+            )''')
+          ..execute('''
+            INSERT INTO pump_logs (id, user_id, logged_date, logged_time,
+              amount_ml, created_at)
+            VALUES ('p', 'user-1', '2026-12-14', '08:00', 90, 0)''')
+          ..userVersion = 3,
+      ),
+    );
+    addTearDown(old.close);
+
+    expect((await old.select(old.pumpLogs).getSingle()).amountMl, 90);
+    await old
+        .into(old.sleepLogs)
+        .insert(
+          SleepLogsCompanion.insert(
+            id: 's',
+            userId: 'user-1',
+            loggedDate: '2026-12-14',
+            loggedTime: '21:00',
+            kind: 'sleep',
+            createdAt: DateTime.utc(2026, 12, 14),
+          ),
+        );
+    expect((await old.select(old.sleepLogs).getSingle()).kind, 'sleep');
+    final indexes = await old
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'index' "
+          "AND tbl_name = 'sleep_logs'",
+        )
+        .get();
+    expect(
+      indexes.map((row) => row.read<String>('name')),
+      contains('sleep_logs_user_date'),
+    );
+  });
 }

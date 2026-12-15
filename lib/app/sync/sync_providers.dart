@@ -11,6 +11,7 @@ import 'package:nurtory/core/sync/sync_worker.dart';
 import 'package:nurtory/features/auth/auth_providers.dart';
 import 'package:nurtory/features/feed/data/feed_sync_table.dart';
 import 'package:nurtory/features/pump/data/pump_sync_table.dart';
+import 'package:nurtory/features/sleep/data/sleep_sync_table.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'sync_providers.g.dart';
@@ -29,7 +30,11 @@ void sync(Ref ref) {
   final database = ref.watch(appDatabaseProvider);
   final server = ref.watch(syncServerProvider);
   // Every table that is synced. A new feature adds its own here.
-  final tables = <SyncTable>[FeedSyncTable(database), PumpSyncTable(database)];
+  final tables = <SyncTable>[
+    FeedSyncTable(database),
+    PumpSyncTable(database),
+    SleepSyncTable(database),
+  ];
   final worker = SyncWorker(
     OutboxSender(database, server, userId: user.id, tables: tables),
     ServerPuller(server, userId: user.id, tables: tables),

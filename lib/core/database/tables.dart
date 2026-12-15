@@ -46,6 +46,25 @@ class PumpLogs extends Table {
   Set<Column> get primaryKey => {userId, id};
 }
 
+/// A copy of the server's `sleep_logs`, kept like [FeedLogs]. Each row is a
+/// moment, `sleep` or `wake`, not a whole sleep.
+@DataClassName('SleepRow')
+@TableIndex(
+  name: 'sleep_logs_user_date',
+  columns: {#userId, #loggedDate, #loggedTime},
+)
+class SleepLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get userId => text()();
+  TextColumn get loggedDate => text()();
+  TextColumn get loggedTime => text()();
+  TextColumn get kind => text()();
+  IntColumn get createdAt => integer().map(const MicrosecondsConverter())();
+
+  @override
+  Set<Column> get primaryKey => {userId, id};
+}
+
 enum OutboxAction { save, delete }
 
 /// Changes the server doesn't have yet.

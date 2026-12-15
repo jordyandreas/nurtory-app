@@ -9,6 +9,8 @@ import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/auth/domain/auth_user.dart';
 import 'package:nurtory/features/pump/domain/pump_entry.dart';
 import 'package:nurtory/features/pump/pump_providers.dart';
+import 'package:nurtory/features/sleep/domain/sleep_entry.dart';
+import 'package:nurtory/features/sleep/sleep_providers.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_sync_server.dart';
@@ -89,6 +91,47 @@ void main() {
 
     expect(server.rowsOf('pump_logs')['phone']?['amount_ml'], 120);
     expect(server.rows, isEmpty);
+  });
+
+  testWidgets('sleep moments sync through their own table', (tester) async {
+    useTallPhone(tester);
+    server.rowsOf('sleep_logs')['web'] = {
+      'id': 'web',
+      'user_id': 'user-1',
+      'logged_date': '2026-12-14',
+      'logged_time': '13:00:00',
+      'kind': 'sleep',
+    };
+    await pumpApp(tester, clock: clock, server: server);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
+    final shown = container.listen(sleepEntriesProvider, (_, _) {});
+    addTearDown(shown.close);
+    await tester.pumpAndSettle();
+    expect(shown.read().value, [
+      SleepEntry(
+        id: 'web',
+        loggedAt: LogTime('2026-12-14', '13:00'),
+        kind: SleepKind.sleep,
+      ),
+    ]);
+
+    await tester.runAsync(
+      () => container
+          .read(sleepRepositoryProvider)!
+          .save(
+            SleepEntry(
+              id: 'phone',
+              loggedAt: LogTime('2026-12-14', '15:30'),
+              kind: SleepKind.wake,
+            ),
+          ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(server.rowsOf('sleep_logs')['phone']?['kind'], 'wake');
+    expect(server.rowsOf('pump_logs'), isEmpty);
   });
 
   testWidgets('shows the feeds that were saved in the web app', (tester) async {
