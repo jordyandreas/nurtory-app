@@ -8,6 +8,7 @@ import 'package:nurtory/app/app.dart';
 import 'package:nurtory/app/sync/sync_providers.dart';
 import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/preferences/preferences.dart';
+import 'package:nurtory/core/sync/online.dart';
 import 'package:nurtory/core/sync/sync_server.dart';
 import 'package:nurtory/core/time/clock.dart';
 import 'package:nurtory/features/auth/auth_providers.dart';
@@ -39,6 +40,7 @@ Future<void> pumpApp(
   Locale phoneLocale = const Locale('id'),
   FakeAuthRepository? auth,
   SyncServer? server,
+  Stream<bool>? online,
   Clock clock = DateTime.now,
   List<Override> overrides = const [],
 }) async {
@@ -68,6 +70,8 @@ Future<void> pumpApp(
         }),
         clockProvider.overrideWithValue(clock),
         syncServerProvider.overrideWithValue(server ?? FakeSyncServer()),
+        // The real one asks the phone, which a test can't.
+        onlineProvider.overrideWith((ref) => online ?? const Stream.empty()),
         authRepositoryProvider.overrideWithValue(
           auth ?? FakeAuthRepository(currentUser: testUser),
         ),

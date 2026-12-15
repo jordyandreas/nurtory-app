@@ -83,7 +83,7 @@ Sinkronisasi (latar belakang)
    - Antrean tidak menyimpan isi catatan. Yang dikirim adalah isi baris lokal saat itu.
    - Perubahan baru selalu mendapat nomor baru. Setelah kirim berhasil, yang dihapus hanya nomor yang tadi dikirim, jadi perubahan yang dibuat saat pengiriman berjalan tetap ada di antrean.
 2. Simpan memakai `upsert`, hapus memakai `delete` berdasarkan `id`.
-3. Gangguan jaringan atau server: coba lagi setelah 2 detik, lalu jedanya dilipatgandakan sampai paling lama 5 menit. Jeda ini hanya di memori, jadi membuka ulang app langsung mencoba lagi.
+3. Gangguan jaringan atau server: coba lagi setelah 2 detik, lalu jedanya dilipatgandakan sampai paling lama 5 menit. Jeda ini hanya di memori, jadi membuka ulang app langsung mencoba lagi. Begitu HP kembali punya jaringan, app juga langsung mencoba lagi tanpa menunggu jeda (`connectivity_plus`). Sinyal ini hanya pemicu: punya jaringan belum tentu server bisa dihubungi, jadi kalau gagal, jeda tetap berlaku.
 4. Ditolak server (misalnya melanggar aturan tabel): simpan alasannya, lanjutkan antrean, dan tampilkan ke pengguna. Catatan itu dikirim lagi setelah diubah.
 5. Sesi habis: hentikan antrean sampai pengguna login lagi. Sebelum setiap kiriman, app memastikan akun yang login adalah pemilik catatan.
 
