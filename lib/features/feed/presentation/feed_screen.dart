@@ -4,11 +4,13 @@ import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/app/theme/app_dimens.dart';
 import 'package:nurtory/core/format/app_formats.dart';
 import 'package:nurtory/core/logs/log_time.dart';
+import 'package:nurtory/core/share/whatsapp.dart';
 import 'package:nurtory/core/time/calendar.dart';
 import 'package:nurtory/core/time/current_minute.dart';
 import 'package:nurtory/core/widgets/app_icon.dart';
 import 'package:nurtory/core/widgets/day_strip.dart';
 import 'package:nurtory/core/widgets/empty_state.dart';
+import 'package:nurtory/core/widgets/log_actions.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_summary.dart';
@@ -35,10 +37,33 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     setState(() => _chosenDay = day == today ? null : day);
   }
 
-  Future<void> _add() async {
-    final saved = await showFeedForm(context);
+  Future<void> _open([FeedEntry? initial]) async {
+    final saved = await showFeedForm(context, initial: initial);
     // Show the new feed, also when it was logged for another day.
     if (saved != null && mounted) _choose(dayOf(saved.loggedAt.toDateTime()));
+  }
+
+  Future<void> _act(FeedEntry entry, LogAction action) async {
+    final l10n = context.l10n;
+    switch (action) {
+      case LogAction.edit:
+        await _open(entry);
+      case LogAction.share:
+        final opened = await ref.read(shareOnWhatsAppProvider)(
+          l10n.feedShareText(entry, context.formats),
+        );
+        if (!opened && mounted) showFeedMessage(context, l10n.shareFailed);
+      case LogAction.delete:
+        if (!await confirmDelete(context)) return;
+        final repository = ref.read(feedRepositoryProvider);
+        if (repository == null) return;
+        try {
+          await repository.delete(entry.id);
+          if (mounted) showFeedMessage(context, l10n.feedDeleted);
+        } on Exception {
+          if (mounted) showFeedMessage(context, l10n.logDeleteError);
+        }
+    }
   }
 
   @override
@@ -54,7 +79,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
       appBar: AppBar(title: Text(l10n.navFeed)),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.feedAdd,
-        onPressed: _add,
+        onPressed: _open,
         child: const Icon(Icons.add),
       ),
       body: switch (ref.watch(feedsByDateProvider)) {
@@ -65,6 +90,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           feeds,
           chosenDay: _chosenDay,
           onChosen: _choose,
+          onEdit: _open,
+          onAction: _act,
         ),
         AsyncError() => message(l10n.feedLoadError),
         // Reading from the phone takes a moment, too short for a spinner.
@@ -76,12 +103,20 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
 
 /// The last feed, then the summary and history of one day.
 class _FeedDay extends ConsumerWidget {
-  const new(this.feeds, {required this.chosenDay, required this.onChosen});
+  const new(
+    this.feeds, {
+    required this.chosenDay,
+    required this.onChosen,
+    required this.onEdit,
+    required this.onAction,
+  });
 
   /// By date, newest first, and never empty.
   final Map<String, List<FeedEntry>> feeds;
   final DateTime? chosenDay;
   final ValueChanged<DateTime> onChosen;
+  final ValueChanged<FeedEntry> onEdit;
+  final void Function(FeedEntry entry, LogAction action) onAction;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -181,6 +216,10 @@ class _FeedDay extends ConsumerWidget {
                   tone: tone,
                   title: l10n.feedKind(entry),
                   details: l10n.feedDetails(entry, formats),
+                  onTap: () => onEdit(entry),
+                  menu: LogMenu(
+                    onSelected: (action) => onAction(entry, action),
+                  ),
                 );
               },
             ),

@@ -4,42 +4,85 @@ import 'package:nurtory/app/theme/app_dimens.dart';
 import 'package:nurtory/core/format/app_formats.dart';
 import 'package:nurtory/core/logs/bottle_presets.dart';
 import 'package:nurtory/core/logs/log_time.dart';
+import 'package:nurtory/core/share/whatsapp.dart';
 import 'package:nurtory/core/time/clock.dart';
 import 'package:nurtory/core/widgets/form_fields.dart';
 import 'package:nurtory/core/widgets/large_text.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_rules.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
+import 'package:nurtory/features/feed/presentation/feed_texts.dart';
 import 'package:nurtory/l10n/l10n.dart';
 import 'package:uuid/uuid.dart';
 
-/// Opens the form as a sheet, and confirms once the feed is saved. Returns the
-/// saved feed, or null when the form was closed.
-Future<FeedEntry?> showFeedForm(BuildContext context) async {
-  final messenger = ScaffoldMessenger.of(context);
-  final savedText = context.l10n.feedSaved;
-
+/// Opens the form as a sheet, to add a feed or to change [initial]. Returns
+/// the saved feed, or null when the form was closed.
+Future<FeedEntry?> showFeedForm(
+  BuildContext context, {
+  FeedEntry? initial,
+}) async {
   final saved = await showModalBottomSheet<FeedEntry>(
     context: context,
     // Cover the bottom bar, so no tab can be tapped behind the sheet.
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (_) => const FeedForm(),
+    builder: (_) => FeedForm(initial: initial),
   );
-
-  if (saved != null) {
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(savedText)));
+  if (saved != null && context.mounted) {
+    final l10n = context.l10n;
+    showFeedMessage(
+      context,
+      initial == null ? l10n.feedSaved : l10n.feedUpdated,
+      share: saved,
+    );
   }
   return saved;
+}
+
+/// A short message at the bottom. With [share], it offers to send that feed
+/// to WhatsApp, like the web app does after saving.
+void showFeedMessage(BuildContext context, String text, {FeedEntry? share}) {
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.of(context);
+  final shareText = share == null
+      ? null
+      : l10n.feedShareText(share, context.formats);
+  final container = ProviderScope.containerOf(context, listen: false);
+
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(text),
+        // Time to read the message and decide on the button.
+        duration: Duration(seconds: shareText == null ? 4 : 8),
+        action: shareText == null
+            ? null
+            : SnackBarAction(
+                label: l10n.shareWhatsApp,
+                onPressed: () async {
+                  final opened = await container.read(shareOnWhatsAppProvider)(
+                    shareText,
+                  );
+                  if (!opened) {
+                    messenger.showSnackBar(
+                      SnackBar(content: Text(l10n.shareFailed)),
+                    );
+                  }
+                },
+              ),
+      ),
+    );
 }
 
 enum _Kind { breastMilk, nursing, formula }
 
 class FeedForm extends ConsumerStatefulWidget {
-  const new({super.key});
+  const new({this.initial, super.key});
+
+  /// The feed to change. Null for a new one.
+  final FeedEntry? initial;
 
   @override
   ConsumerState<FeedForm> createState() => _FeedFormState();
@@ -50,9 +93,29 @@ class _FeedFormState extends ConsumerState<FeedForm> {
   final _amount = TextEditingController();
   final _minutes = TextEditingController();
 
-  late DateTime _loggedAt = ref.read(clockProvider)();
+  late DateTime _loggedAt;
   _Kind _kind = _Kind.breastMilk;
   FeedSide _side = FeedSide.left;
+
+  @override
+  void initState() {
+    super.initState();
+    switch (widget.initial) {
+      case null:
+        _loggedAt = ref.read(clockProvider)();
+      case Nursing(:final loggedAt, :final side, :final minutes):
+        _loggedAt = loggedAt.toDateTime();
+        _kind = _Kind.nursing;
+        // The web app allows nursing without a side. Left, as in a new feed.
+        _side = side ?? FeedSide.left;
+        _minutes.text = minutes?.toString() ?? '';
+      case BottleFeed(:final loggedAt, :final milk, :final amountMl):
+        _loggedAt = loggedAt.toDateTime();
+        _kind = milk == BottleMilk.formula ? _Kind.formula : _Kind.breastMilk;
+        _amount.text = amountMl?.toString() ?? '';
+    }
+  }
+
   bool _busy = false;
   bool _failed = false;
 
@@ -87,7 +150,8 @@ class _FeedFormState extends ConsumerState<FeedForm> {
   }
 
   Future<void> _save() async {
-    final entry = _entry(const Uuid().v4());
+    // An edit keeps the id, so the server changes the same row.
+    final entry = _entry(widget.initial?.id ?? const Uuid().v4());
     final repository = ref.read(feedRepositoryProvider);
     if (_busy || entry == null || repository == null) return;
     setState(() {
@@ -180,7 +244,10 @@ class _FeedFormState extends ConsumerState<FeedForm> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: Gap.lg,
                   children: [
-                    Text(l10n.feedAdd, style: theme.textTheme.titleLarge),
+                    Text(
+                      widget.initial == null ? l10n.feedAdd : l10n.feedEdit,
+                      style: theme.textTheme.titleLarge,
+                    ),
                     if (context.isLargeText) ...[
                       date,
                       time,
@@ -260,7 +327,11 @@ class _FeedFormState extends ConsumerState<FeedForm> {
                     listenable: Listenable.merge([_amount, _minutes]),
                     builder: (_, _) => FilledButton(
                       onPressed: _busy || _entry('') == null ? null : _save,
-                      child: Text(l10n.feedAdd),
+                      child: Text(
+                        widget.initial == null
+                            ? l10n.feedAdd
+                            : l10n.logSaveChanges,
+                      ),
                     ),
                   ),
                 ],

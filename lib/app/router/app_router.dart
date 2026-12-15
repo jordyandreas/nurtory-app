@@ -58,8 +58,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
       // Every branch has its own navigator, and all of them stay mounted. That
       // is how a tab keeps its scroll position and open pages.
-      StatefulShellRoute.indexedStack(
+      StatefulShellRoute(
         builder: (_, _, shell) => TabShell(shell: shell),
+        navigatorContainerBuilder: (_, shell, tabs) =>
+            TabStack(index: shell.currentIndex, tabs: tabs),
         // The order must match the destinations in TabShell.
         branches: [
           StatefulShellBranch(

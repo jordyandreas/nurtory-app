@@ -362,6 +362,108 @@ abstract class AppLocalizations {
   /// **'Jarak antar minum'**
   String get feedIntervalTitle;
 
+  /// No description provided for @cancel.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get cancel;
+
+  /// No description provided for @logActions.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilihan'**
+  String get logActions;
+
+  /// No description provided for @logShare.
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim ke WhatsApp'**
+  String get logShare;
+
+  /// No description provided for @logEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah'**
+  String get logEdit;
+
+  /// No description provided for @logDelete.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus'**
+  String get logDelete;
+
+  /// No description provided for @logDeleteTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus catatan ini?'**
+  String get logDeleteTitle;
+
+  /// No description provided for @logDeleteBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan yang dihapus tidak bisa dikembalikan.'**
+  String get logDeleteBody;
+
+  /// No description provided for @logDeleteError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan tidak terhapus. Coba lagi.'**
+  String get logDeleteError;
+
+  /// No description provided for @logSaveChanges.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan perubahan'**
+  String get logSaveChanges;
+
+  /// No description provided for @shareWhatsApp.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp'**
+  String get shareWhatsApp;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'WhatsApp tidak bisa dibuka.'**
+  String get shareFailed;
+
+  /// No description provided for @feedEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah susu'**
+  String get feedEdit;
+
+  /// No description provided for @feedUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Susu diperbarui'**
+  String get feedUpdated;
+
+  /// No description provided for @feedDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Susu dihapus'**
+  String get feedDeleted;
+
+  /// No description provided for @signOutUnsentTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} catatan belum terkirim'**
+  String signOutUnsentTitle(int count);
+
+  /// No description provided for @signOutUnsentBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalau keluar sekarang, {count} catatan itu terhapus dari HP ini dan tidak bisa dikembalikan.'**
+  String signOutUnsentBody(int count);
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In id, this message translates to:
+  /// **'Tetap keluar'**
+  String get signOutAnyway;
+
   /// No description provided for @diaperEmpty.
   ///
   /// In id, this message translates to:
