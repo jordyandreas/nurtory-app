@@ -89,15 +89,75 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedMinutesHint => 'cth. 15';
 
   @override
-  String feedMinutesShort(String minutes) {
-    return '${minutes}m';
-  }
-
-  @override
   String get feedAmountLabel => 'Jumlah (ml)';
 
   @override
   String get feedAmountHint => 'cth. 90';
+
+  @override
+  String get logLast => 'Terakhir';
+
+  @override
+  String logAgo(String duration) {
+    return '$duration lalu';
+  }
+
+  @override
+  String logYesterday(String time) {
+    return 'Kemarin $time';
+  }
+
+  @override
+  String logDaysAgo(String days, String time) {
+    return '$days hari lalu · $time';
+  }
+
+  @override
+  String logCount(int count) {
+    return '$count catatan';
+  }
+
+  @override
+  String get logEmptyDay => 'Belum ada catatan pada tanggal ini.';
+
+  @override
+  String durationMinutes(String minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '${hours}j';
+  }
+
+  @override
+  String durationHoursMinutes(String hours, String minutes) {
+    return '${hours}j ${minutes}m';
+  }
+
+  @override
+  String get intervalAverage => 'Rata-rata';
+
+  @override
+  String get intervalShortest => 'Terpendek';
+
+  @override
+  String get intervalLongest => 'Terpanjang';
+
+  @override
+  String get feedSummaryTitle => 'Ringkasan susu';
+
+  @override
+  String get feedSummaryCount => 'Minum';
+
+  @override
+  String get feedSummaryTotal => 'Total botol';
+
+  @override
+  String get feedSummaryAverage => 'Rata-rata botol';
+
+  @override
+  String get feedIntervalTitle => 'Jarak antar minum';
 
   @override
   String get diaperEmpty => 'Belum ada catatan popok.';

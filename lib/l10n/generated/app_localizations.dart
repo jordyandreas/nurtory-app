@@ -248,12 +248,6 @@ abstract class AppLocalizations {
   /// **'cth. 15'**
   String get feedMinutesHint;
 
-  /// No description provided for @feedMinutesShort.
-  ///
-  /// In id, this message translates to:
-  /// **'{minutes}m'**
-  String feedMinutesShort(String minutes);
-
   /// No description provided for @feedAmountLabel.
   ///
   /// In id, this message translates to:
@@ -265,6 +259,108 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'cth. 90'**
   String get feedAmountHint;
+
+  /// No description provided for @logLast.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir'**
+  String get logLast;
+
+  /// No description provided for @logAgo.
+  ///
+  /// In id, this message translates to:
+  /// **'{duration} lalu'**
+  String logAgo(String duration);
+
+  /// No description provided for @logYesterday.
+  ///
+  /// In id, this message translates to:
+  /// **'Kemarin {time}'**
+  String logYesterday(String time);
+
+  /// No description provided for @logDaysAgo.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hari lalu · {time}'**
+  String logDaysAgo(String days, String time);
+
+  /// No description provided for @logCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} catatan'**
+  String logCount(int count);
+
+  /// No description provided for @logEmptyDay.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada catatan pada tanggal ini.'**
+  String get logEmptyDay;
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'{minutes}m'**
+  String durationMinutes(String minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In id, this message translates to:
+  /// **'{hours}j'**
+  String durationHours(String hours);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'{hours}j {minutes}m'**
+  String durationHoursMinutes(String hours, String minutes);
+
+  /// No description provided for @intervalAverage.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata'**
+  String get intervalAverage;
+
+  /// No description provided for @intervalShortest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terpendek'**
+  String get intervalShortest;
+
+  /// No description provided for @intervalLongest.
+  ///
+  /// In id, this message translates to:
+  /// **'Terpanjang'**
+  String get intervalLongest;
+
+  /// No description provided for @feedSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan susu'**
+  String get feedSummaryTitle;
+
+  /// No description provided for @feedSummaryCount.
+  ///
+  /// In id, this message translates to:
+  /// **'Minum'**
+  String get feedSummaryCount;
+
+  /// No description provided for @feedSummaryTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Total botol'**
+  String get feedSummaryTotal;
+
+  /// No description provided for @feedSummaryAverage.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata botol'**
+  String get feedSummaryAverage;
+
+  /// No description provided for @feedIntervalTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jarak antar minum'**
+  String get feedIntervalTitle;
 
   /// No description provided for @diaperEmpty.
   ///
