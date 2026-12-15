@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:nurtory/app/sync/read_only_sync_server.dart';
 import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/supabase/supabase.dart';
 import 'package:nurtory/core/sync/outbox_sender.dart';
@@ -16,7 +15,7 @@ part 'sync_providers.g.dart';
 
 @Riverpod(keepAlive: true)
 SyncServer syncServer(Ref ref) =>
-    ReadOnlySyncServer(SupabaseSyncServer(ref.watch(supabaseClientProvider)));
+    SupabaseSyncServer(ref.watch(supabaseClientProvider));
 
 /// Syncs the signed-in account while the app is open, and again each time the
 /// user comes back to it. Another account gets another worker.

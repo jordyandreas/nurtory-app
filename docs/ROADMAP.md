@@ -32,7 +32,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [x] Drift: tabel Susu dan antrean
 - [x] Sinkronisasi: kirim, beserta test
 - [x] Sinkronisasi: tarik, beserta test
-- [ ] Sinkronisasi diaktifkan dan dicoba dengan akun contoh
+- [x] Sinkronisasi diaktifkan dan dicoba dengan akun contoh
 - [x] Form catat susu, beserta test widget
 - [x] Layar: catatan terakhir, ringkasan, dan riwayat per hari
 - [x] Ubah, hapus, dan bagikan ke WhatsApp
