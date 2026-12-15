@@ -257,9 +257,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sleepEmpty => 'No sleep logged yet.';
 
   @override
-  String get homeEmpty => 'Nothing logged yet.';
-
-  @override
   String get authSignIn => 'Log in';
 
   @override
@@ -577,5 +574,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sleepChartPoint(String duration, String date) {
     return '$duration on $date';
+  }
+
+  @override
+  String get homeGreetingMorning => 'Good Morning';
+
+  @override
+  String get homeGreetingAfternoon => 'Good Afternoon';
+
+  @override
+  String get homeGreetingEvening => 'Good Evening';
+
+  @override
+  String get homeGreetingNight => 'Good Night';
+
+  @override
+  String get homeActivityTitle => 'Today\'s activity';
+
+  @override
+  String get homeActivityHint => 'A quick summary of today\'s logs.';
+
+  @override
+  String homeActivityCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activities',
+      one: '1 activity',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeFeedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count feeds',
+      one: '1 feed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homePumpCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pumps',
+      one: '1 pump',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeMlTotal(String ml) {
+    return '$ml ml total';
+  }
+
+  @override
+  String get sleepAsleepNow => 'Asleep now';
+
+  @override
+  String sleepForDuration(String duration) {
+    return 'for $duration';
   }
 }

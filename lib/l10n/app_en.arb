@@ -69,7 +69,6 @@
   "pumpAmountLabel": "Amount (ml)",
   "pumpAmountHint": "e.g. 90",
   "sleepEmpty": "No sleep logged yet.",
-  "homeEmpty": "Nothing logged yet.",
   "authSignIn": "Log in",
   "authSignUp": "Sign up",
   "authCreateAccount": "Create account",
@@ -153,5 +152,17 @@
   "sleepCountSpan": "sessions {from} – {to}",
   "sleepChartTitle": "Daily sleep",
   "sleepChartHint": "Each point is one day. A higher point means more sleep logged that day.",
-  "sleepChartPoint": "{duration} on {date}"
+  "sleepChartPoint": "{duration} on {date}",
+  "homeGreetingMorning": "Good Morning",
+  "homeGreetingAfternoon": "Good Afternoon",
+  "homeGreetingEvening": "Good Evening",
+  "homeGreetingNight": "Good Night",
+  "homeActivityTitle": "Today's activity",
+  "homeActivityHint": "A quick summary of today's logs.",
+  "homeActivityCount": "{count, plural, =1{1 activity} other{{count} activities}}",
+  "homeFeedCount": "{count, plural, =1{1 feed} other{{count} feeds}}",
+  "homePumpCount": "{count, plural, =1{1 pump} other{{count} pumps}}",
+  "homeMlTotal": "{ml} ml total",
+  "sleepAsleepNow": "Asleep now",
+  "sleepForDuration": "for {duration}"
 }

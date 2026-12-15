@@ -56,6 +56,8 @@ Login
 
 Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" pindah ke Home.
 
+Home dibangun bertahap. Kartu "Aktivitas hari ini" hanya berisi jenis catatan yang sudah ada di app (Susu, Pompa, Tidur). Popok, profil, pertumbuhan, dan jadwal ditambahkan setelah fiturnya ada, supaya Home tidak menampilkan angka yang belum bisa dicatat.
+
 ## 5. Pola layar
 
 **Layar fitur** (Susu, Popok, Pompa, Tidur), dari atas ke bawah:

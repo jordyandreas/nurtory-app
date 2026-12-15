@@ -16,29 +16,29 @@ void main() {
   testWidgets('follows an Indonesian phone', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Belum ada catatan.'), findsOneWidget);
+    expect(find.text('Aktivitas hari ini'), findsOneWidget);
   });
 
   testWidgets('follows an English phone', (tester) async {
     await pumpApp(tester, phoneLocale: const Locale('en', 'US'));
 
-    expect(find.text('Nothing logged yet.'), findsOneWidget);
+    expect(find.text("Today's activity"), findsOneWidget);
   });
 
   testWidgets('falls back to Indonesian for other languages', (tester) async {
     await pumpApp(tester, phoneLocale: const Locale('de'));
 
-    expect(find.text('Belum ada catatan.'), findsOneWidget);
+    expect(find.text('Aktivitas hari ini'), findsOneWidget);
   });
 
   testWidgets('a chosen language survives a restart', (tester) async {
     await pumpApp(tester);
     await choose(tester, 'English');
-    expect(find.text('Nothing logged yet.'), findsOneWidget);
+    expect(find.text("Today's activity"), findsOneWidget);
 
     await pumpApp(tester);
 
-    expect(find.text('Nothing logged yet.'), findsOneWidget);
+    expect(find.text("Today's activity"), findsOneWidget);
   });
 
   testWidgets('can go back to following the phone', (tester) async {
@@ -46,13 +46,13 @@ void main() {
     await choose(tester, 'English');
     await choose(tester, 'Use phone language');
 
-    expect(find.text('Belum ada catatan.'), findsOneWidget);
+    expect(find.text('Aktivitas hari ini'), findsOneWidget);
   });
 
   testWidgets('built-in Material text is translated too', (tester) async {
     await pumpApp(tester);
 
-    final context = tester.element(find.text('Belum ada catatan.'));
+    final context = tester.element(find.text('Aktivitas hari ini'));
     expect(MaterialLocalizations.of(context).cancelButtonLabel, 'Batal');
   });
 

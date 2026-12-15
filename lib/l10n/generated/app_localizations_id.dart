@@ -239,9 +239,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get sleepEmpty => 'Belum ada catatan tidur.';
 
   @override
-  String get homeEmpty => 'Belum ada catatan.';
-
-  @override
   String get authSignIn => 'Masuk';
 
   @override
@@ -540,5 +537,51 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String sleepChartPoint(String duration, String date) {
     return '$duration pada $date';
+  }
+
+  @override
+  String get homeGreetingMorning => 'Selamat pagi';
+
+  @override
+  String get homeGreetingAfternoon => 'Selamat siang';
+
+  @override
+  String get homeGreetingEvening => 'Selamat sore';
+
+  @override
+  String get homeGreetingNight => 'Selamat malam';
+
+  @override
+  String get homeActivityTitle => 'Aktivitas hari ini';
+
+  @override
+  String get homeActivityHint => 'Ringkasan singkat catatan hari ini.';
+
+  @override
+  String homeActivityCount(int count) {
+    return '$count aktivitas';
+  }
+
+  @override
+  String homeFeedCount(int count) {
+    return '$count minum';
+  }
+
+  @override
+  String homePumpCount(int count) {
+    return '$count pompa';
+  }
+
+  @override
+  String homeMlTotal(String ml) {
+    return 'total $ml ml';
+  }
+
+  @override
+  String get sleepAsleepNow => 'Sedang tidur';
+
+  @override
+  String sleepForDuration(String duration) {
+    return 'selama $duration';
   }
 }

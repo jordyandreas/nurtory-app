@@ -512,12 +512,6 @@ abstract class AppLocalizations {
   /// **'Belum ada catatan tidur.'**
   String get sleepEmpty;
 
-  /// No description provided for @homeEmpty.
-  ///
-  /// In id, this message translates to:
-  /// **'Belum ada catatan.'**
-  String get homeEmpty;
-
   /// No description provided for @authSignIn.
   ///
   /// In id, this message translates to:
@@ -1021,6 +1015,78 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'{duration} pada {date}'**
   String sleepChartPoint(String duration, String date);
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat pagi'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat siang'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat sore'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeGreetingNight.
+  ///
+  /// In id, this message translates to:
+  /// **'Selamat malam'**
+  String get homeGreetingNight;
+
+  /// No description provided for @homeActivityTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktivitas hari ini'**
+  String get homeActivityTitle;
+
+  /// No description provided for @homeActivityHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan singkat catatan hari ini.'**
+  String get homeActivityHint;
+
+  /// No description provided for @homeActivityCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} aktivitas'**
+  String homeActivityCount(int count);
+
+  /// No description provided for @homeFeedCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} minum'**
+  String homeFeedCount(int count);
+
+  /// No description provided for @homePumpCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} pompa'**
+  String homePumpCount(int count);
+
+  /// No description provided for @homeMlTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'total {ml} ml'**
+  String homeMlTotal(String ml);
+
+  /// No description provided for @sleepAsleepNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang tidur'**
+  String get sleepAsleepNow;
+
+  /// No description provided for @sleepForDuration.
+  ///
+  /// In id, this message translates to:
+  /// **'selama {duration}'**
+  String sleepForDuration(String duration);
 }
 
 class _AppLocalizationsDelegate
