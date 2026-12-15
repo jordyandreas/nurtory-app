@@ -34,6 +34,72 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedEmpty => 'No milk logged yet.';
 
   @override
+  String get feedLoadError => 'Couldn\'t load the milk log.';
+
+  @override
+  String get feedNursing => 'Nursing';
+
+  @override
+  String get feedBreastMilk => 'Bottled breast milk';
+
+  @override
+  String get feedFormula => 'Formula';
+
+  @override
+  String get feedSideLeft => 'Left';
+
+  @override
+  String get feedSideRight => 'Right';
+
+  @override
+  String get feedSideBoth => 'Both';
+
+  @override
+  String feedMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String feedAmount(String amount) {
+    return '$amount ml';
+  }
+
+  @override
+  String get logDate => 'Date';
+
+  @override
+  String get logTime => 'Time';
+
+  @override
+  String get logSaveError => 'Not saved. Try again.';
+
+  @override
+  String get feedAdd => 'Log milk';
+
+  @override
+  String get feedSaved => 'Milk logged';
+
+  @override
+  String get feedSideLabel => 'Side';
+
+  @override
+  String get feedMinutesLabel => 'Minutes';
+
+  @override
+  String get feedMinutesHint => 'e.g. 15';
+
+  @override
+  String feedMinutesShort(String minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get feedAmountLabel => 'Amount (ml)';
+
+  @override
+  String get feedAmountHint => 'e.g. 90';
+
+  @override
   String get diaperEmpty => 'No diapers logged yet.';
 
   @override

@@ -33,8 +33,8 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [x] Sinkronisasi: kirim, beserta test
 - [x] Sinkronisasi: tarik, beserta test
 - [ ] Sinkronisasi diaktifkan dan dicoba dengan akun contoh
-- [ ] Layar: form, riwayat, ringkasan, ubah, hapus
-- [ ] Test widget untuk form
+- [x] Form catat susu, beserta test widget
+- [ ] Layar: riwayat per hari, ringkasan, ubah, hapus
 
 **Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web dengan akun contoh.
 

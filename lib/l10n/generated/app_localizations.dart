@@ -146,6 +146,126 @@ abstract class AppLocalizations {
   /// **'Belum ada catatan susu.'**
   String get feedEmpty;
 
+  /// No description provided for @feedLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan susu tidak bisa dimuat.'**
+  String get feedLoadError;
+
+  /// No description provided for @feedNursing.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyusui'**
+  String get feedNursing;
+
+  /// No description provided for @feedBreastMilk.
+  ///
+  /// In id, this message translates to:
+  /// **'ASI botol'**
+  String get feedBreastMilk;
+
+  /// No description provided for @feedFormula.
+  ///
+  /// In id, this message translates to:
+  /// **'Sufor'**
+  String get feedFormula;
+
+  /// No description provided for @feedSideLeft.
+  ///
+  /// In id, this message translates to:
+  /// **'Kiri'**
+  String get feedSideLeft;
+
+  /// No description provided for @feedSideRight.
+  ///
+  /// In id, this message translates to:
+  /// **'Kanan'**
+  String get feedSideRight;
+
+  /// No description provided for @feedSideBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'Keduanya'**
+  String get feedSideBoth;
+
+  /// No description provided for @feedMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'{minutes} menit'**
+  String feedMinutes(String minutes);
+
+  /// No description provided for @feedAmount.
+  ///
+  /// In id, this message translates to:
+  /// **'{amount} ml'**
+  String feedAmount(String amount);
+
+  /// No description provided for @logDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal'**
+  String get logDate;
+
+  /// No description provided for @logTime.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam'**
+  String get logTime;
+
+  /// No description provided for @logSaveError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan tidak tersimpan. Coba lagi.'**
+  String get logSaveError;
+
+  /// No description provided for @feedAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat susu'**
+  String get feedAdd;
+
+  /// No description provided for @feedSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Susu tercatat'**
+  String get feedSaved;
+
+  /// No description provided for @feedSideLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisi'**
+  String get feedSideLabel;
+
+  /// No description provided for @feedMinutesLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Menit'**
+  String get feedMinutesLabel;
+
+  /// No description provided for @feedMinutesHint.
+  ///
+  /// In id, this message translates to:
+  /// **'cth. 15'**
+  String get feedMinutesHint;
+
+  /// No description provided for @feedMinutesShort.
+  ///
+  /// In id, this message translates to:
+  /// **'{minutes}m'**
+  String feedMinutesShort(String minutes);
+
+  /// No description provided for @feedAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah (ml)'**
+  String get feedAmountLabel;
+
+  /// No description provided for @feedAmountHint.
+  ///
+  /// In id, this message translates to:
+  /// **'cth. 90'**
+  String get feedAmountHint;
+
   /// No description provided for @diaperEmpty.
   ///
   /// In id, this message translates to:

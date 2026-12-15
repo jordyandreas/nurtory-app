@@ -21,7 +21,9 @@ class TabShell extends StatelessWidget {
         if (!didPop) shell.goBranch(0);
       },
       child: Scaffold(
-        body: shell,
+        // Messages belong to the screen, not to this scaffold. Otherwise they
+        // would cover the screen's floating button.
+        body: ScaffoldMessenger(child: shell),
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (index) => shell.goBranch(

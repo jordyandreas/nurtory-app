@@ -33,7 +33,7 @@ Warna per jenis catatan: susu lilac, pompa ungu, popok kuning, tidur indigo. Jen
 
 - Font Nunito, dibundel di app supaya tersedia offline. Teks biasa memakai bobot 500, karena 400 terlalu tipis di layar HP. Judul memakai 600 dan 700.
 - Angka durasi dan jam memakai angka selebar sama (`tabularFigures`).
-- Sudut: kartu 16, tombol dan isian 12, chip bulat penuh.
+- Sudut: kartu 24, panel 28. Tombol, isian, dan chip bulat penuh, seperti di web.
 - Jarak memakai kelipatan 4. Tepi layar 16.
 - Target sentuh minimal 48 dp.
 
@@ -66,7 +66,9 @@ Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" p
 
 **Form catat**
 - Tanggal dan jam sudah terisi waktu sekarang.
-- Chip preset di atas isian angka.
+- Dibuka lewat tombol +, dalam panel putih dari bawah. Di web form selalu tampil di halaman, sehingga ringkasan dan riwayat terdorong jauh ke bawah.
+- Chip preset di bawah isian angka.
+- Tombol simpan redup sampai isian lengkap.
 - Tombol simpan tetap terlihat di atas keyboard.
 - Setelah simpan: sheet tertutup, lalu snackbar dengan aksi WhatsApp.
 
