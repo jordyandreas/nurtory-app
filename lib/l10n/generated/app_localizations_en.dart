@@ -438,4 +438,67 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 on $date';
   }
+
+  @override
+  String get sleepAdd => 'Log sleep';
+
+  @override
+  String get sleepEdit => 'Edit sleep';
+
+  @override
+  String get sleepMomentLabel => 'Log time';
+
+  @override
+  String get sleepMomentSleep => 'Fell asleep';
+
+  @override
+  String get sleepMomentWake => 'Woke up';
+
+  @override
+  String get sleepSaveSleep => 'Log sleep';
+
+  @override
+  String get sleepSaveWake => 'Log wake-up';
+
+  @override
+  String get sleepInFuture => 'The time cannot be later than now.';
+
+  @override
+  String get sleepStartDate => 'Sleep date';
+
+  @override
+  String get sleepStart => 'Fell asleep';
+
+  @override
+  String get sleepEndDate => 'Wake date';
+
+  @override
+  String get sleepEnd => 'Woke up';
+
+  @override
+  String sleepDurationPreview(String duration) {
+    return 'Slept for $duration';
+  }
+
+  @override
+  String sleepAsleepSince(String time) {
+    return 'Asleep since $time';
+  }
+
+  @override
+  String get sleepForgotWake =>
+      'Over 14 hours. Forgot to log the wake-up? Choose Woke up and set the time.';
+
+  @override
+  String sleepStarted(String time) {
+    return 'Sleep started at $time';
+  }
+
+  @override
+  String sleepWoke(String time) {
+    return 'Wake-up logged at $time';
+  }
+
+  @override
+  String get sleepUpdated => 'Sleep updated';
 }

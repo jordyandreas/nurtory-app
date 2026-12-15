@@ -401,4 +401,67 @@ class AppLocalizationsId extends AppLocalizations {
   String pumpChartPoint(int count, String date) {
     return '$count pompa pada $date';
   }
+
+  @override
+  String get sleepAdd => 'Catat tidur';
+
+  @override
+  String get sleepEdit => 'Ubah tidur';
+
+  @override
+  String get sleepMomentLabel => 'Catat waktu';
+
+  @override
+  String get sleepMomentSleep => 'Tidur';
+
+  @override
+  String get sleepMomentWake => 'Bangun';
+
+  @override
+  String get sleepSaveSleep => 'Catat tidur';
+
+  @override
+  String get sleepSaveWake => 'Catat bangun';
+
+  @override
+  String get sleepInFuture => 'Waktu tidak boleh melewati jam sekarang.';
+
+  @override
+  String get sleepStartDate => 'Tanggal tidur';
+
+  @override
+  String get sleepStart => 'Jam tidur';
+
+  @override
+  String get sleepEndDate => 'Tanggal bangun';
+
+  @override
+  String get sleepEnd => 'Jam bangun';
+
+  @override
+  String sleepDurationPreview(String duration) {
+    return 'Durasi tidur: $duration';
+  }
+
+  @override
+  String sleepAsleepSince(String time) {
+    return 'Sedang tidur sejak $time';
+  }
+
+  @override
+  String get sleepForgotWake =>
+      'Sudah lebih dari 14 jam. Lupa catat bangun? Pilih Bangun, lalu isi jamnya.';
+
+  @override
+  String sleepStarted(String time) {
+    return 'Tidur dimulai $time';
+  }
+
+  @override
+  String sleepWoke(String time) {
+    return 'Bangun tercatat $time';
+  }
+
+  @override
+  String get sleepUpdated => 'Tidur diperbarui';
 }

@@ -79,7 +79,7 @@ Urutan ini dibangun sekali di `LogDayView` (dan aksinya di `LogScreenState`). Se
 - Tombol simpan redup sampai isian lengkap.
 - Tombol simpan tetap terlihat di atas keyboard.
 - Setelah simpan: sheet tertutup, lalu snackbar dengan aksi WhatsApp.
-- Semua form memakai kerangka yang sama (`LogFormFrame`): judul, tanggal dan jam, isian khas fitur, lalu tombol simpan. Fitur baru hanya menulis isiannya sendiri.
+- Semua form memakai kerangka yang sama (`LogFormFrame`): judul, tanggal dan jam, isian khas fitur, lalu tombol simpan. Fitur baru hanya menulis isiannya sendiri. Bagian yang menentukan isi form, seperti pilihan Tidur atau Bangun, boleh diletakkan di atas tanggal (`leading`), dan label tanggal serta jam boleh diganti.
 - Pompa memakai chip ml yang sama dengan botol, seperti di web, dan boleh 0 ml.
 
 **Riwayat**

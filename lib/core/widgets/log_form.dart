@@ -94,6 +94,9 @@ class LogFormFrame extends ConsumerWidget {
     this.busy = false,
     this.failed = false,
     this.fieldChanges,
+    this.leading = const [],
+    this.dateLabel,
+    this.timeLabel,
     super.key,
   });
 
@@ -110,6 +113,13 @@ class LogFormFrame extends ConsumerWidget {
   /// Typing in a field changes [canSave] without a rebuild of the form, so
   /// the button listens to the fields itself.
   final Listenable? fieldChanges;
+
+  /// Shown between the title and the date, for what decides the rest.
+  final List<Widget> leading;
+
+  /// Instead of the general "Tanggal" and "Jam".
+  final String? dateLabel;
+  final String? timeLabel;
 
   Future<void> _pickDate(BuildContext context, WidgetRef ref) async {
     final now = ref.read(clockProvider)();
@@ -149,13 +159,13 @@ class LogFormFrame extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final date = PickerField(
-      label: l10n.logDate,
+      label: dateLabel ?? l10n.logDate,
       value: formats.shortDate(loggedAt),
       icon: Icons.calendar_today_outlined,
       onTap: () => _pickDate(context, ref),
     );
     final time = PickerField(
-      label: l10n.logTime,
+      label: timeLabel ?? l10n.logTime,
       value: formats.time(loggedAt),
       icon: Icons.schedule,
       onTap: () => _pickTime(context),
@@ -177,6 +187,7 @@ class LogFormFrame extends ConsumerWidget {
                   spacing: Gap.lg,
                   children: [
                     Text(title, style: theme.textTheme.titleLarge),
+                    ...leading,
                     if (context.isLargeText) ...[
                       date,
                       time,

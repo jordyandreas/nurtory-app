@@ -793,6 +793,114 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'{count} pompa pada {date}'**
   String pumpChartPoint(int count, String date);
+
+  /// No description provided for @sleepAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat tidur'**
+  String get sleepAdd;
+
+  /// No description provided for @sleepEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah tidur'**
+  String get sleepEdit;
+
+  /// No description provided for @sleepMomentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat waktu'**
+  String get sleepMomentLabel;
+
+  /// No description provided for @sleepMomentSleep.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur'**
+  String get sleepMomentSleep;
+
+  /// No description provided for @sleepMomentWake.
+  ///
+  /// In id, this message translates to:
+  /// **'Bangun'**
+  String get sleepMomentWake;
+
+  /// No description provided for @sleepSaveSleep.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat tidur'**
+  String get sleepSaveSleep;
+
+  /// No description provided for @sleepSaveWake.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat bangun'**
+  String get sleepSaveWake;
+
+  /// No description provided for @sleepInFuture.
+  ///
+  /// In id, this message translates to:
+  /// **'Waktu tidak boleh melewati jam sekarang.'**
+  String get sleepInFuture;
+
+  /// No description provided for @sleepStartDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal tidur'**
+  String get sleepStartDate;
+
+  /// No description provided for @sleepStart.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam tidur'**
+  String get sleepStart;
+
+  /// No description provided for @sleepEndDate.
+  ///
+  /// In id, this message translates to:
+  /// **'Tanggal bangun'**
+  String get sleepEndDate;
+
+  /// No description provided for @sleepEnd.
+  ///
+  /// In id, this message translates to:
+  /// **'Jam bangun'**
+  String get sleepEnd;
+
+  /// No description provided for @sleepDurationPreview.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi tidur: {duration}'**
+  String sleepDurationPreview(String duration);
+
+  /// No description provided for @sleepAsleepSince.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang tidur sejak {time}'**
+  String sleepAsleepSince(String time);
+
+  /// No description provided for @sleepForgotWake.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah lebih dari 14 jam. Lupa catat bangun? Pilih Bangun, lalu isi jamnya.'**
+  String get sleepForgotWake;
+
+  /// No description provided for @sleepStarted.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur dimulai {time}'**
+  String sleepStarted(String time);
+
+  /// No description provided for @sleepWoke.
+  ///
+  /// In id, this message translates to:
+  /// **'Bangun tercatat {time}'**
+  String sleepWoke(String time);
+
+  /// No description provided for @sleepUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur diperbarui'**
+  String get sleepUpdated;
 }
 
 class _AppLocalizationsDelegate
