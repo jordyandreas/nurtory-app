@@ -77,6 +77,8 @@ Periode lebih dari satu hari menampilkan grafik "Minum harian", seperti di web: 
 - Tombol simpan redup sampai isian lengkap.
 - Tombol simpan tetap terlihat di atas keyboard.
 - Setelah simpan: sheet tertutup, lalu snackbar dengan aksi WhatsApp.
+- Semua form memakai kerangka yang sama (`LogFormFrame`): judul, tanggal dan jam, isian khas fitur, lalu tombol simpan. Fitur baru hanya menulis isiannya sendiri.
+- Pompa memakai chip ml yang sama dengan botol, seperti di web, dan boleh 0 ml.
 
 **Riwayat**
 - Ketuk baris untuk mengubah. Menu ⋮ di ujung baris berisi kirim ke WhatsApp, ubah, dan hapus. Hapus selalu dikonfirmasi.

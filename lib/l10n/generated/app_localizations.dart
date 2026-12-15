@@ -470,6 +470,42 @@ abstract class AppLocalizations {
   /// **'Belum ada catatan pompa.'**
   String get pumpEmpty;
 
+  /// No description provided for @pumpAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Catat pompa'**
+  String get pumpAdd;
+
+  /// No description provided for @pumpEdit.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah pompa'**
+  String get pumpEdit;
+
+  /// No description provided for @pumpSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Pompa tercatat'**
+  String get pumpSaved;
+
+  /// No description provided for @pumpUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Pompa diperbarui'**
+  String get pumpUpdated;
+
+  /// No description provided for @pumpAmountLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jumlah (ml)'**
+  String get pumpAmountLabel;
+
+  /// No description provided for @pumpAmountHint.
+  ///
+  /// In id, this message translates to:
+  /// **'cth. 90'**
+  String get pumpAmountHint;
+
   /// No description provided for @sleepEmpty.
   ///
   /// In id, this message translates to:

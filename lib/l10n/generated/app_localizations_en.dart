@@ -236,6 +236,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pumpEmpty => 'No pumps logged yet.';
 
   @override
+  String get pumpAdd => 'Log pump';
+
+  @override
+  String get pumpEdit => 'Edit pump';
+
+  @override
+  String get pumpSaved => 'Pump logged';
+
+  @override
+  String get pumpUpdated => 'Pump updated';
+
+  @override
+  String get pumpAmountLabel => 'Amount (ml)';
+
+  @override
+  String get pumpAmountHint => 'e.g. 90';
+
+  @override
   String get sleepEmpty => 'No sleep logged yet.';
 
   @override

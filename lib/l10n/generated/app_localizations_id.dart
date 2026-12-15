@@ -218,6 +218,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get pumpEmpty => 'Belum ada catatan pompa.';
 
   @override
+  String get pumpAdd => 'Catat pompa';
+
+  @override
+  String get pumpEdit => 'Ubah pompa';
+
+  @override
+  String get pumpSaved => 'Pompa tercatat';
+
+  @override
+  String get pumpUpdated => 'Pompa diperbarui';
+
+  @override
+  String get pumpAmountLabel => 'Jumlah (ml)';
+
+  @override
+  String get pumpAmountHint => 'cth. 90';
+
+  @override
   String get sleepEmpty => 'Belum ada catatan tidur.';
 
   @override
