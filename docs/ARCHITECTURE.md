@@ -88,11 +88,13 @@ Sinkronisasi (latar belakang)
 5. Sesi habis: hentikan antrean sampai pengguna login lagi. Sebelum setiap kiriman, app memastikan akun yang login adalah pemilik catatan.
 
 **Tarik (pull)**
-1. Ambil semua baris per halaman, urut tanggal, jam, `created_at`, lalu `id`, semuanya menurun.
-2. Lanjutkan sampai jumlah baris lengkap. Jangan anggap satu respons berisi semuanya, karena Supabase membatasi jumlah baris per respons (bawaan 1000).
+1. Ambil semua baris per halaman, urut `id`. Halaman berikutnya dimulai setelah `id` terakhir, bukan dengan melewati sejumlah baris. Jadi baris yang dihapus di tengah proses tidak membuat baris lain terlewat, lalu salah dianggap terhapus. Urutan tampilan diatur oleh query lokal.
+2. Lanjutkan sampai mendapat halaman kosong. Halaman yang tidak penuh belum tentu yang terakhir, karena Supabase membatasi jumlah baris per respons (bawaan 1000).
 3. Setelah **semua** halaman berhasil, cocokkan dalam satu transaksi: tambah atau ubah baris dari server, dan hapus baris lokal yang tidak ada lagi di server.
 4. Baris yang masih ada di antrean tidak disentuh.
 5. Jika satu halaman gagal, tidak ada baris lokal yang dihapus.
+6. Sesi dicek lagi setelah setiap respons. Tanpa sesi, RLS menjawab dengan nol baris, bukan error, dan itu akan terlihat seperti semua catatan terhapus.
+7. Kirim dan tarik tidak pernah berjalan bersamaan, dan kirim selalu lebih dulu. Catatan yang disimpan dan terkirim saat tarikan berjalan tidak akan ada di halaman yang sudah diambil, lalu salah dianggap terhapus.
 
 **Kapan berjalan:** saat app dibuka atau kembali aktif, setelah menyimpan, saat koneksi kembali, dan saat layar ditarik ke bawah.
 
