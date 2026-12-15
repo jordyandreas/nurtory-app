@@ -13,11 +13,14 @@ import 'package:nurtory/core/widgets/app_icon.dart';
 import 'package:nurtory/core/widgets/large_text.dart';
 import 'package:nurtory/features/auth/presentation/account_button.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
+import 'package:nurtory/features/feed/presentation/feed_form.dart';
 import 'package:nurtory/features/feed/presentation/feed_texts.dart';
 import 'package:nurtory/features/home/domain/today_activity.dart';
+import 'package:nurtory/features/pump/presentation/pump_form.dart';
 import 'package:nurtory/features/pump/presentation/pump_texts.dart';
 import 'package:nurtory/features/pump/pump_providers.dart';
 import 'package:nurtory/features/sleep/domain/sleep_timeline.dart';
+import 'package:nurtory/features/sleep/presentation/sleep_form.dart';
 import 'package:nurtory/features/sleep/sleep_providers.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
@@ -36,6 +39,8 @@ class HomeScreen extends StatelessWidget {
         _Greeting(),
         SizedBox(height: Gap.lg),
         _TodayCard(),
+        SizedBox(height: Gap.lg),
+        _QuickLog(),
       ],
     ),
   );
@@ -319,4 +324,81 @@ class _KindRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Opens the form of a kind right from Home, like the web app's shortcuts.
+/// The sleep form already suggests a wake while the baby sleeps.
+class _QuickLog extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.appColors;
+    final buttons = [
+      _QuickButton(
+        icon: AppIcons.feed,
+        tone: colors.feed,
+        label: l10n.feedAdd,
+        onPressed: () => showFeedForm(context),
+      ),
+      _QuickButton(
+        icon: AppIcons.pump,
+        tone: colors.pump,
+        label: l10n.pumpAdd,
+        onPressed: () => showPumpForm(context),
+      ),
+      _QuickButton(
+        icon: AppIcons.sleep,
+        tone: colors.sleep,
+        label: l10n.sleepAdd,
+        onPressed: () => showSleepForm(context),
+      ),
+    ];
+
+    // Two per row like the web, or one per row when the text is large.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final perRow = context.isLargeText ? 1 : 2;
+        final width = (constraints.maxWidth - Gap.sm * (perRow - 1)) / perRow;
+        return Wrap(
+          spacing: Gap.sm,
+          runSpacing: Gap.sm,
+          children: [
+            for (final button in buttons) SizedBox(width: width, child: button),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _QuickButton extends StatelessWidget {
+  const new({
+    required this.icon,
+    required this.tone,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final AppIcons icon;
+  final Tone tone;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => FilledButton.icon(
+    style: FilledButton.styleFrom(
+      backgroundColor: tone.background,
+      foregroundColor: tone.foreground,
+      minimumSize: const Size.fromHeight(52),
+      padding: const EdgeInsets.symmetric(horizontal: Gap.md),
+    ),
+    onPressed: onPressed,
+    icon: IconTheme.merge(
+      data: IconThemeData(color: tone.foreground, size: 20),
+      child: AppIcon(icon),
+    ),
+    label: Text(label, textAlign: TextAlign.center),
+  );
 }

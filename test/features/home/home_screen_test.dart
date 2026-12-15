@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/features/feed/presentation/feed_form.dart';
+import 'package:nurtory/features/pump/presentation/pump_form.dart';
 import 'package:nurtory/features/pump/presentation/pump_screen.dart';
+import 'package:nurtory/features/sleep/presentation/sleep_form.dart';
 import 'package:nurtory/features/sleep/presentation/sleep_screen.dart';
 
 import '../../helpers/fake_sync_server.dart';
@@ -122,6 +125,57 @@ void main() {
     expect(find.byType(SleepScreen), findsOneWidget);
   });
 
+  Future<void> tapButton(WidgetTester tester, String label) async {
+    final target = find.widgetWithText(FilledButton, label).hitTestable();
+    await tester.ensureVisible(target);
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a feed logged from Home shows up in its totals', (tester) async {
+    await openHome(tester);
+
+    await tapButton(tester, 'Catat susu');
+    expect(find.byType(FeedForm), findsOneWidget);
+    await tester.tap(find.text('90 ml').hitTestable());
+    await tester.pumpAndSettle();
+    await tapButton(tester, 'Catat susu');
+
+    expect(find.byType(FeedForm), findsNothing);
+    expect(find.text('Susu tercatat'), findsOneWidget);
+    expect(find.text('1 minum'), findsOneWidget);
+    expect(find.text('total 90 ml'), findsOneWidget);
+    expect(server.rowsOf('feed_logs'), hasLength(1));
+  });
+
+  testWidgets('a pump logged from Home shows up in its totals', (tester) async {
+    await openHome(tester);
+
+    await tapButton(tester, 'Catat pompa');
+    expect(find.byType(PumpForm), findsOneWidget);
+    await tester.tap(find.text('120 ml').hitTestable());
+    await tester.pumpAndSettle();
+    await tapButton(tester, 'Catat pompa');
+
+    expect(find.text('1 pompa'), findsOneWidget);
+    expect(find.text('total 120 ml'), findsOneWidget);
+  });
+
+  testWidgets('the sleep button logs the wake while the baby sleeps', (
+    tester,
+  ) async {
+    sleep('2026-12-14', '15:30', 'sleep');
+    await openHome(tester);
+
+    await tapButton(tester, 'Catat tidur');
+    expect(find.byType(SleepForm), findsOneWidget);
+    await tapButton(tester, 'Catat bangun');
+
+    expect(find.text('Sedang tidur'), findsNothing);
+    expect(find.text('1j'), findsOneWidget);
+    expect(server.rowsOf('sleep_logs').values.last['kind'], 'wake');
+  });
+
   testWidgets('reads well in English', (tester) async {
     feed('2026-12-14', '08:00', 90);
     await openHome(
@@ -171,6 +225,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+      // Half a phone is too narrow for the labels, so each gets a row.
+      final button = find.byType(FilledButton).last;
+      expect(tester.getSize(button).width, 320 - 2 * 16);
     });
   }
 }
