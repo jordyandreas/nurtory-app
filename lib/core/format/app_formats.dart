@@ -21,6 +21,10 @@ class AppFormats {
         languageCode,
       ),
       _weekday = DateFormat('EEE', languageCode),
+      _dayMonth = DateFormat(
+        languageCode == 'en' ? 'MMM d' : 'd MMM',
+        languageCode,
+      ),
       _number = NumberFormat.decimalPattern(languageCode);
 
   final DateFormat _time;
@@ -28,6 +32,7 @@ class AppFormats {
   final DateFormat _shortDate;
   final DateFormat _fullDate;
   final DateFormat _weekday;
+  final DateFormat _dayMonth;
   final NumberFormat _number;
 
   /// `16:23` in Indonesian, `4:23 PM` in English.
@@ -44,6 +49,17 @@ class AppFormats {
 
   /// `Kam` in Indonesian, `Thu` in English.
   String weekday(DateTime value) => _weekday.format(value);
+
+  /// `15 Jan` in Indonesian, `Jan 15` in English.
+  String dayMonth(DateTime value) => _dayMonth.format(value);
+
+  /// `Sel, 15 Des 2026` in Indonesian, `Tue, Dec 15, 2026` in English.
+  String weekdayDate(DateTime value) =>
+      '${weekday(value)}, ${shortDate(value)}';
+
+  /// `8 Des – 15 Des 2026` in Indonesian, `Dec 8 – Dec 15, 2026` in English.
+  String span(DateTime from, DateTime to) =>
+      '${dayMonth(from)} – ${shortDate(to)}';
 
   /// `4,5` in Indonesian, `4.5` in English.
   String number(num value) => _number.format(value);

@@ -7,11 +7,14 @@ import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/core/share/whatsapp.dart';
 import 'package:nurtory/core/time/calendar.dart';
 import 'package:nurtory/core/time/current_minute.dart';
+import 'package:nurtory/core/time/summary_period.dart';
 import 'package:nurtory/core/widgets/app_icon.dart';
+import 'package:nurtory/core/widgets/daily_chart.dart';
 import 'package:nurtory/core/widgets/day_strip.dart';
 import 'package:nurtory/core/widgets/empty_state.dart';
 import 'package:nurtory/core/widgets/log_actions.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
+import 'package:nurtory/core/widgets/period_picker.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_summary.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
@@ -32,9 +35,16 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   /// moves on to the new day.
   DateTime? _chosenDay;
 
+  /// The days that the summary covers.
+  SummaryPeriod _period = const ChosenDay();
+
+  /// Like the web app, choosing a day also shows the summary of that day.
   void _choose(DateTime day) {
     final today = dayOf(ref.read(currentMinuteProvider));
-    setState(() => _chosenDay = day == today ? null : day);
+    setState(() {
+      _chosenDay = day == today ? null : day;
+      _period = const ChosenDay();
+    });
   }
 
   Future<void> _open([FeedEntry? initial]) async {
@@ -90,6 +100,8 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
           feeds,
           chosenDay: _chosenDay,
           onChosen: _choose,
+          period: _period,
+          onPeriodChanged: (period) => setState(() => _period = period),
           onEdit: _open,
           onAction: _act,
         ),
@@ -107,6 +119,8 @@ class _FeedDay extends ConsumerWidget {
     this.feeds, {
     required this.chosenDay,
     required this.onChosen,
+    required this.period,
+    required this.onPeriodChanged,
     required this.onEdit,
     required this.onAction,
   });
@@ -115,6 +129,8 @@ class _FeedDay extends ConsumerWidget {
   final Map<String, List<FeedEntry>> feeds;
   final DateTime? chosenDay;
   final ValueChanged<DateTime> onChosen;
+  final SummaryPeriod period;
+  final ValueChanged<SummaryPeriod> onPeriodChanged;
   final ValueChanged<FeedEntry> onEdit;
   final void Function(FeedEntry entry, LogAction action) onAction;
 
@@ -132,6 +148,11 @@ class _FeedDay extends ConsumerWidget {
     final newest = latestDay.isAfter(today) ? latestDay : today;
     final day = chosenDay ?? today;
     final entries = feeds[LogTime.from(day).date] ?? const [];
+    final periodDays = period.days(chosenDay: day, today: today);
+    final inPeriod = [
+      for (final periodDay in periodDays)
+        ...?feeds[LogTime.from(periodDay).date],
+    ];
 
     return CustomScrollView(
       slivers: [
@@ -189,6 +210,44 @@ class _FeedDay extends ConsumerWidget {
             ),
           ),
         ),
+        // Shown on an empty day too, so another period can still be chosen.
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+          sliver: SliverToBoxAdapter(
+            child: FeedSummaryCard(
+              inPeriod,
+              countLabel: l10n.feedCount(
+                period,
+                chosenDay: day,
+                today: today,
+                formats: formats,
+              ),
+              picker: PeriodPicker(
+                period: period,
+                chosenDay: day,
+                today: today,
+                onChanged: onPeriodChanged,
+              ),
+              chart: periodDays.length < 2
+                  ? null
+                  : DailyChart(
+                      days: [
+                        for (final periodDay in periodDays)
+                          (
+                            day: periodDay,
+                            value:
+                                feeds[LogTime.from(periodDay).date]?.length ??
+                                0,
+                          ),
+                      ],
+                      today: today,
+                      title: l10n.feedChartTitle,
+                      hint: l10n.feedChartHint,
+                      pointLabel: l10n.feedChartPoint,
+                    ),
+            ),
+          ),
+        ),
         if (entries.isEmpty)
           SliverToBoxAdapter(
             child: EmptyState(
@@ -197,11 +256,7 @@ class _FeedDay extends ConsumerWidget {
               message: l10n.logEmptyDay,
             ),
           )
-        else ...[
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
-            sliver: SliverToBoxAdapter(child: FeedSummaryCard(entries)),
-          ),
+        else
           SliverPadding(
             // Keeps the last feed clear of the button.
             padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, 88),
@@ -224,7 +279,6 @@ class _FeedDay extends ConsumerWidget {
               },
             ),
           ),
-        ],
       ],
     );
   }

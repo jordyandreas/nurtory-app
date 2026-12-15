@@ -1,4 +1,5 @@
 import 'package:nurtory/core/format/app_formats.dart';
+import 'package:nurtory/core/time/summary_period.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
@@ -33,5 +34,22 @@ extension FeedTexts on AppLocalizations {
     FeedSide.left => feedSideLeft,
     FeedSide.right => feedSideRight,
     FeedSide.both => feedSideBoth,
+  };
+
+  /// What the number of feeds in a summary counts, the same as in the web app:
+  /// `minum hari ini` or `minum dalam 7 hari terakhir`.
+  String feedCount(
+    SummaryPeriod period, {
+    required DateTime chosenDay,
+    required DateTime today,
+    required AppFormats formats,
+  }) => switch (period) {
+    ChosenDay() when chosenDay == today => feedCountToday,
+    ChosenDay() => feedCountOnDay(formats.shortDate(chosenDay)),
+    LastDays(:final count) => feedCountLastDays(count),
+    DateSpan(:final from, :final to) => feedCountSpan(
+      formats.dayMonth(from),
+      formats.shortDate(to),
+    ),
   };
 }

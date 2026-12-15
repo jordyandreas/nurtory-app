@@ -32,10 +32,18 @@ class StatTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                value,
-                style: text.titleLarge!.tabular.copyWith(
-                  color: tone.foreground,
+              // A number split over two lines reads as two numbers, so a
+              // long one shrinks instead. Large text stacks the tiles, which
+              // gives them the whole width.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  value,
+                  maxLines: 1,
+                  style: text.titleLarge!.tabular.copyWith(
+                    color: tone.foreground,
+                  ),
                 ),
               ),
               Text(

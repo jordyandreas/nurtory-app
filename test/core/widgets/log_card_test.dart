@@ -1,6 +1,4 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/app/theme/app_theme.dart';
@@ -8,15 +6,10 @@ import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/core/widgets/app_icon.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
 
+import '../../helpers/real_font.dart';
+
 void main() {
-  // The font that tests use by default is much wider than the real one.
-  setUpAll(() async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    await initializeDateFormatting();
-    final nunito = FontLoader('Nunito')
-      ..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'));
-    await nunito.load();
-  });
+  setUpAll(loadRealFont);
 
   testWidgets('the icons line up, however long the time is', (tester) async {
     // AM and PM are written in English, which is the default here.

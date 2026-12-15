@@ -338,12 +338,6 @@ abstract class AppLocalizations {
   /// **'Ringkasan susu'**
   String get feedSummaryTitle;
 
-  /// No description provided for @feedSummaryCount.
-  ///
-  /// In id, this message translates to:
-  /// **'Minum'**
-  String get feedSummaryCount;
-
   /// No description provided for @feedSummaryTotal.
   ///
   /// In id, this message translates to:
@@ -601,6 +595,90 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Keluar'**
   String get accountSignOut;
+
+  /// No description provided for @today.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini'**
+  String get today;
+
+  /// No description provided for @periodLastDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} hari'**
+  String periodLastDays(int count);
+
+  /// No description provided for @periodSpan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rentang tanggal'**
+  String get periodSpan;
+
+  /// No description provided for @periodChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih periode ringkasan'**
+  String get periodChange;
+
+  /// No description provided for @periodHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Total di bawah memakai periode ini.'**
+  String get periodHint;
+
+  /// No description provided for @feedCountToday.
+  ///
+  /// In id, this message translates to:
+  /// **'minum hari ini'**
+  String get feedCountToday;
+
+  /// No description provided for @feedCountOnDay.
+  ///
+  /// In id, this message translates to:
+  /// **'minum {date}'**
+  String feedCountOnDay(String date);
+
+  /// No description provided for @feedCountLastDays.
+  ///
+  /// In id, this message translates to:
+  /// **'minum dalam {count} hari terakhir'**
+  String feedCountLastDays(int count);
+
+  /// No description provided for @feedCountSpan.
+  ///
+  /// In id, this message translates to:
+  /// **'minum {from} – {to}'**
+  String feedCountSpan(String from, String to);
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada catatan pada periode ini.'**
+  String get chartEmpty;
+
+  /// No description provided for @chartTapHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk titik untuk melihat nilai hari itu.'**
+  String get chartTapHint;
+
+  /// No description provided for @feedChartTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Minum harian'**
+  String get feedChartTitle;
+
+  /// No description provided for @feedChartHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak catatan susu hari itu.'**
+  String get feedChartHint;
+
+  /// No description provided for @feedChartPoint.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} minum pada {date}'**
+  String feedChartPoint(int count, String date);
 }
 
 class _AppLocalizationsDelegate

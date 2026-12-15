@@ -154,9 +154,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedSummaryTitle => 'Milk summary';
 
   @override
-  String get feedSummaryCount => 'Feeds';
-
-  @override
   String get feedSummaryTotal => 'Bottle total';
 
   @override
@@ -304,4 +301,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountSignOut => 'Log out';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String periodLastDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodSpan => 'Date range';
+
+  @override
+  String get periodChange => 'Choose summary period';
+
+  @override
+  String get periodHint => 'The totals below use this period.';
+
+  @override
+  String get feedCountToday => 'feeds today';
+
+  @override
+  String feedCountOnDay(String date) {
+    return 'feeds on $date';
+  }
+
+  @override
+  String feedCountLastDays(int count) {
+    return 'feeds in the last $count days';
+  }
+
+  @override
+  String feedCountSpan(String from, String to) {
+    return 'feeds $from – $to';
+  }
+
+  @override
+  String get chartEmpty => 'Nothing logged in this period yet.';
+
+  @override
+  String get chartTapHint => 'Tap a point to see that day\'s value.';
+
+  @override
+  String get feedChartTitle => 'Daily feeds';
+
+  @override
+  String get feedChartHint =>
+      'Each point is one day. A higher point means more feeds logged that day.';
+
+  @override
+  String feedChartPoint(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count feeds',
+      one: '1 feed',
+    );
+    return '$_temp0 on $date';
+  }
 }

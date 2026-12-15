@@ -9,10 +9,25 @@ import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_summary.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
+/// Totals for the feeds of a period, with [picker] to choose the period.
 class FeedSummaryCard extends StatelessWidget {
-  const new(this.entries, {super.key});
+  const new(
+    this.entries, {
+    required this.countLabel,
+    required this.picker,
+    this.chart,
+    super.key,
+  });
 
+  /// The feeds in the period.
   final List<FeedEntry> entries;
+
+  /// Says what was counted, for example "minum hari ini".
+  final String countLabel;
+  final Widget picker;
+
+  /// Only for a period of more than one day.
+  final Widget? chart;
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +50,11 @@ class FeedSummaryCard extends StatelessWidget {
           spacing: Gap.sm,
           children: [
             Text(l10n.feedSummaryTitle, style: text.titleMedium),
+            picker,
             StatRow([
               StatTile(
                 value: formats.number(summary.count),
-                label: l10n.feedSummaryCount,
+                label: countLabel,
                 tone: colors.feed,
               ),
               StatTile(
@@ -83,6 +99,10 @@ class FeedSummaryCard extends StatelessWidget {
                   tone: colors.mint,
                 ),
               ]),
+            ],
+            if (chart case final chart?) ...[
+              const SizedBox(height: Gap.xs),
+              chart,
             ],
           ],
         ),

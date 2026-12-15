@@ -148,9 +148,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedSummaryTitle => 'Ringkasan susu';
 
   @override
-  String get feedSummaryCount => 'Minum';
-
-  @override
   String get feedSummaryTotal => 'Total botol';
 
   @override
@@ -285,4 +282,57 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get accountSignOut => 'Keluar';
+
+  @override
+  String get today => 'Hari ini';
+
+  @override
+  String periodLastDays(int count) {
+    return '$count hari';
+  }
+
+  @override
+  String get periodSpan => 'Rentang tanggal';
+
+  @override
+  String get periodChange => 'Pilih periode ringkasan';
+
+  @override
+  String get periodHint => 'Total di bawah memakai periode ini.';
+
+  @override
+  String get feedCountToday => 'minum hari ini';
+
+  @override
+  String feedCountOnDay(String date) {
+    return 'minum $date';
+  }
+
+  @override
+  String feedCountLastDays(int count) {
+    return 'minum dalam $count hari terakhir';
+  }
+
+  @override
+  String feedCountSpan(String from, String to) {
+    return 'minum $from – $to';
+  }
+
+  @override
+  String get chartEmpty => 'Belum ada catatan pada periode ini.';
+
+  @override
+  String get chartTapHint => 'Ketuk titik untuk melihat nilai hari itu.';
+
+  @override
+  String get feedChartTitle => 'Minum harian';
+
+  @override
+  String get feedChartHint =>
+      'Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak catatan susu hari itu.';
+
+  @override
+  String feedChartPoint(int count, String date) {
+    return '$count minum pada $date';
+  }
 }

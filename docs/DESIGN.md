@@ -61,10 +61,14 @@ Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" p
 **Layar fitur** (Susu, Popok, Pompa, Tidur), dari atas ke bawah:
 1. Catatan terakhir dan jadwal berikutnya
 2. Pilihan hari
-3. Ringkasan hari itu. Jarak antar catatan muncul kalau ada minimal dua catatan
+3. Ringkasan dengan pilihan periode: hari yang dipilih, 7 hari, 30 hari, atau rentang tanggal. Jarak antar catatan muncul kalau ada minimal dua catatan
 4. Riwayat hari itu
 
-Pilihan hari ada di atas ringkasan karena mengubah keduanya. Di web letaknya di antara ringkasan dan riwayat. Rentang 7 hari, 30 hari, dan grafik menyusul.
+Pilihan hari ada di atas ringkasan karena mengubah keduanya. Di web letaknya di antara ringkasan dan riwayat. Seperti di web, memilih hari mengembalikan periode ke hari itu, dan label jumlah mengikuti periode ("minum dalam 7 hari terakhir").
+
+Ringkasan tetap tampil di hari kosong, supaya periode lain tetap bisa dipilih. Rentang tanggal memakai pemilih rentang bawaan Flutter, satu layar untuk mulai dan selesai. Di web ada dua kolom tanggal, dan namanya "Kostum tanggal"; di app namanya "Rentang tanggal".
+
+Periode lebih dari satu hari menampilkan grafik "Minum harian", seperti di web: satu titik per hari, garis dengan area di bawahnya, dan angka di atas titik untuk 7 hari atau kurang. Untuk 30 hari hanya lima tanggal yang ditulis, dan angkanya muncul saat titik diketuk. Ketukan memilih titik terdekat, karena di HP 30 titik hanya berjarak sekitar 10 dp. Pembaca layar membacakan setiap hari beserta jumlahnya.
 
 **Form catat**
 - Tanggal dan jam sudah terisi waktu sekarang.
