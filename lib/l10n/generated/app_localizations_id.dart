@@ -353,4 +353,52 @@ class AppLocalizationsId extends AppLocalizations {
   String feedChartPoint(int count, String date) {
     return '$count minum pada $date';
   }
+
+  @override
+  String get pumpLoadError => 'Catatan pompa tidak bisa dimuat.';
+
+  @override
+  String get pumpDeleted => 'Pompa dihapus';
+
+  @override
+  String get pumpSummaryTitle => 'Ringkasan pompa';
+
+  @override
+  String get pumpSummaryTotal => 'Total';
+
+  @override
+  String get pumpSummaryAverage => 'Rata-rata';
+
+  @override
+  String get pumpIntervalTitle => 'Jarak antar pompa';
+
+  @override
+  String get pumpCountToday => 'sesi hari ini';
+
+  @override
+  String pumpCountOnDay(String date) {
+    return 'sesi $date';
+  }
+
+  @override
+  String pumpCountLastDays(int count) {
+    return 'sesi dalam $count hari terakhir';
+  }
+
+  @override
+  String pumpCountSpan(String from, String to) {
+    return 'sesi $from – $to';
+  }
+
+  @override
+  String get pumpChartTitle => 'Pompa harian';
+
+  @override
+  String get pumpChartHint =>
+      'Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak sesi pompa hari itu.';
+
+  @override
+  String pumpChartPoint(int count, String date) {
+    return '$count pompa pada $date';
+  }
 }

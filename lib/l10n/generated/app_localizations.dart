@@ -715,6 +715,84 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'{count} minum pada {date}'**
   String feedChartPoint(int count, String date);
+
+  /// No description provided for @pumpLoadError.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan pompa tidak bisa dimuat.'**
+  String get pumpLoadError;
+
+  /// No description provided for @pumpDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Pompa dihapus'**
+  String get pumpDeleted;
+
+  /// No description provided for @pumpSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan pompa'**
+  String get pumpSummaryTitle;
+
+  /// No description provided for @pumpSummaryTotal.
+  ///
+  /// In id, this message translates to:
+  /// **'Total'**
+  String get pumpSummaryTotal;
+
+  /// No description provided for @pumpSummaryAverage.
+  ///
+  /// In id, this message translates to:
+  /// **'Rata-rata'**
+  String get pumpSummaryAverage;
+
+  /// No description provided for @pumpIntervalTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jarak antar pompa'**
+  String get pumpIntervalTitle;
+
+  /// No description provided for @pumpCountToday.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi hari ini'**
+  String get pumpCountToday;
+
+  /// No description provided for @pumpCountOnDay.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi {date}'**
+  String pumpCountOnDay(String date);
+
+  /// No description provided for @pumpCountLastDays.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi dalam {count} hari terakhir'**
+  String pumpCountLastDays(int count);
+
+  /// No description provided for @pumpCountSpan.
+  ///
+  /// In id, this message translates to:
+  /// **'sesi {from} – {to}'**
+  String pumpCountSpan(String from, String to);
+
+  /// No description provided for @pumpChartTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pompa harian'**
+  String get pumpChartTitle;
+
+  /// No description provided for @pumpChartHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak sesi pompa hari itu.'**
+  String get pumpChartHint;
+
+  /// No description provided for @pumpChartPoint.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} pompa pada {date}'**
+  String pumpChartPoint(int count, String date);
 }
 
 class _AppLocalizationsDelegate

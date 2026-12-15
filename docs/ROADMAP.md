@@ -44,7 +44,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 ## Fase 3: Fitur inti
 
 - [ ] Popok (**dikerjakan sendiri oleh pemilik project**, mengikuti pola Susu)
-- [ ] Pompa
+- [x] Pompa
 - [ ] Tidur, termasuk lewat tengah malam dan lupa mencatat bangun
 - [ ] Profil anak
 - [ ] Home: ringkasan, catat cepat, linimasa

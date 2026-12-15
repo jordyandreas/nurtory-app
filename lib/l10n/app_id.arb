@@ -118,5 +118,22 @@
   "feedChartTitle": "Minum harian",
   "feedChartHint": "Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak catatan susu hari itu.",
   "feedChartPoint": "{count} minum pada {date}",
-  "@feedChartPoint": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}}
+  "@feedChartPoint": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}},
+  "pumpLoadError": "Catatan pompa tidak bisa dimuat.",
+  "pumpDeleted": "Pompa dihapus",
+  "pumpSummaryTitle": "Ringkasan pompa",
+  "pumpSummaryTotal": "Total",
+  "pumpSummaryAverage": "Rata-rata",
+  "pumpIntervalTitle": "Jarak antar pompa",
+  "pumpCountToday": "sesi hari ini",
+  "pumpCountOnDay": "sesi {date}",
+  "pumpCountLastDays": "sesi dalam {count} hari terakhir",
+  "pumpCountSpan": "sesi {from} – {to}",
+  "@pumpCountOnDay": {"placeholders": {"date": {"type": "String"}}},
+  "@pumpCountLastDays": {"placeholders": {"count": {"type": "int"}}},
+  "@pumpCountSpan": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+  "pumpChartTitle": "Pompa harian",
+  "pumpChartHint": "Setiap titik adalah satu hari. Titik lebih tinggi berarti lebih banyak sesi pompa hari itu.",
+  "pumpChartPoint": "{count} pompa pada {date}",
+  "@pumpChartPoint": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}}
 }

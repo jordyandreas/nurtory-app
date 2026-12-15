@@ -384,4 +384,58 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0 on $date';
   }
+
+  @override
+  String get pumpLoadError => 'Couldn\'t load the pump log.';
+
+  @override
+  String get pumpDeleted => 'Pump removed';
+
+  @override
+  String get pumpSummaryTitle => 'Pumping summary';
+
+  @override
+  String get pumpSummaryTotal => 'Total';
+
+  @override
+  String get pumpSummaryAverage => 'Average';
+
+  @override
+  String get pumpIntervalTitle => 'Time between pumps';
+
+  @override
+  String get pumpCountToday => 'sessions today';
+
+  @override
+  String pumpCountOnDay(String date) {
+    return 'sessions on $date';
+  }
+
+  @override
+  String pumpCountLastDays(int count) {
+    return 'sessions in the last $count days';
+  }
+
+  @override
+  String pumpCountSpan(String from, String to) {
+    return 'sessions $from – $to';
+  }
+
+  @override
+  String get pumpChartTitle => 'Daily pumps';
+
+  @override
+  String get pumpChartHint =>
+      'Each point is one day. A higher point means more pumps logged that day.';
+
+  @override
+  String pumpChartPoint(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pumps',
+      one: '1 pump',
+    );
+    return '$_temp0 on $date';
+  }
 }

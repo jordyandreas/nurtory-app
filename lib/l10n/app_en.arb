@@ -102,5 +102,18 @@
   "chartTapHint": "Tap a point to see that day's value.",
   "feedChartTitle": "Daily feeds",
   "feedChartHint": "Each point is one day. A higher point means more feeds logged that day.",
-  "feedChartPoint": "{count, plural, =1{1 feed} other{{count} feeds}} on {date}"
+  "feedChartPoint": "{count, plural, =1{1 feed} other{{count} feeds}} on {date}",
+  "pumpLoadError": "Couldn't load the pump log.",
+  "pumpDeleted": "Pump removed",
+  "pumpSummaryTitle": "Pumping summary",
+  "pumpSummaryTotal": "Total",
+  "pumpSummaryAverage": "Average",
+  "pumpIntervalTitle": "Time between pumps",
+  "pumpCountToday": "sessions today",
+  "pumpCountOnDay": "sessions on {date}",
+  "pumpCountLastDays": "sessions in the last {count} days",
+  "pumpCountSpan": "sessions {from} – {to}",
+  "pumpChartTitle": "Daily pumps",
+  "pumpChartHint": "Each point is one day. A higher point means more pumps logged that day.",
+  "pumpChartPoint": "{count, plural, =1{1 pump} other{{count} pumps}} on {date}"
 }

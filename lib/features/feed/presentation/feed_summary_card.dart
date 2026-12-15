@@ -3,7 +3,7 @@ import 'package:nurtory/app/theme/app_colors.dart';
 import 'package:nurtory/app/theme/app_dimens.dart';
 import 'package:nurtory/core/format/app_formats.dart';
 import 'package:nurtory/core/format/log_texts.dart';
-import 'package:nurtory/core/logs/session_intervals.dart';
+import 'package:nurtory/core/widgets/log_screen.dart';
 import 'package:nurtory/core/widgets/stat_tile.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_summary.dart';
@@ -37,9 +37,6 @@ class FeedSummaryCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     final summary = FeedSummary.of(entries);
-    final intervals = SessionIntervals.between(
-      entries.map((entry) => entry.loggedAt),
-    );
     String amount(int ml) => l10n.feedAmount(formats.number(ml));
 
     return Card(
@@ -78,28 +75,10 @@ class FeedSummaryCard extends StatelessWidget {
                 tone: colors.feed,
               ),
             ]),
-            // Nothing to show until there are two feeds.
-            if (intervals != null) ...[
-              const SizedBox(height: Gap.xs),
-              Text(l10n.feedIntervalTitle, style: text.titleSmall),
-              StatRow([
-                StatTile(
-                  value: l10n.duration(intervals.average),
-                  label: l10n.intervalAverage,
-                  tone: colors.lilac,
-                ),
-                StatTile(
-                  value: l10n.duration(intervals.shortest),
-                  label: l10n.intervalShortest,
-                  tone: colors.sky,
-                ),
-                StatTile(
-                  value: l10n.duration(intervals.longest),
-                  label: l10n.intervalLongest,
-                  tone: colors.mint,
-                ),
-              ]),
-            ],
+            ?IntervalBand.maybe(
+              entries.map((entry) => entry.loggedAt),
+              title: l10n.feedIntervalTitle,
+            ),
             if (chart case final chart?) ...[
               const SizedBox(height: Gap.xs),
               chart,
