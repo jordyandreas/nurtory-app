@@ -1,0 +1,55 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:nurtory/core/database/tables.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'app_database.g.dart';
+
+@Riverpod(keepAlive: true)
+AppDatabase appDatabase(Ref ref) {
+  final database = AppDatabase(driftDatabase(name: 'nurtory'));
+  ref.onDispose(database.close);
+  return database;
+}
+
+/// What the screens read. It holds the logs of every account used on this
+/// phone, so each query has to filter by user.
+@DriftDatabase(tables: [FeedLogs, Outbox])
+class AppDatabase extends _$AppDatabase {
+  new(super.e);
+
+  @override
+  int get schemaVersion => 1;
+
+  /// Queues a change for the server, replacing an older one to the same log.
+  ///
+  /// Call it in the transaction that changes the log. Otherwise a crash in
+  /// between could leave a log that is never sent.
+  Future<void> enqueue(
+    TableInfo<Table, Object?> table, {
+    required String userId,
+    required String logId,
+    required OutboxAction action,
+  }) => into(outbox).insert(
+    OutboxCompanion.insert(
+      userId: userId,
+      logTable: table.actualTableName,
+      logId: logId,
+      action: action,
+    ),
+    mode: InsertMode.insertOrReplace,
+  );
+
+  /// Removes everything of one account from this phone, unsent changes
+  /// included. It covers new tables too, so each one needs a `user_id`.
+  Future<void> deleteUserData(String userId) => transaction(() async {
+    for (final table in allTables) {
+      await customUpdate(
+        'DELETE FROM ${table.actualTableName} WHERE user_id = ?',
+        variables: [Variable(userId)],
+        updates: {table},
+        updateKind: UpdateKind.delete,
+      );
+    }
+  });
+}

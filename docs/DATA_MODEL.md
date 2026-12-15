@@ -99,11 +99,13 @@ Baris `profiles` dan `user_settings` dibuat otomatis oleh trigger server saat pe
 
 ## Tabel khusus lokal (Drift)
 
+Setiap tabel lokal wajib punya `user_id`, termasuk yang baru, supaya datanya ikut terhapus saat keluar.
+
 Selain salinan tabel di atas:
 
 | Tabel | Isi |
 |---|---|
-| `outbox` | Urutan, akun, tabel, id baris, aksi, isi, jumlah percobaan, error terakhir |
+| `outbox` | Urutan, akun, tabel, id baris, aksi. Satu catatan paling banyak punya satu antrean. Jumlah percobaan dan error terakhir ditambahkan bersama sinkronisasi |
 | `sync_state` | Akun, tabel, waktu sinkronisasi terakhir yang lengkap |
 
 ## Project Supabase

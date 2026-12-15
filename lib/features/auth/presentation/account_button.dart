@@ -58,9 +58,9 @@ class _AccountSheet extends ConsumerWidget {
               leading: const Icon(Icons.logout),
               title: Text(l10n.accountSignOut),
               onTap: () async {
-                final repository = ref.read(authRepositoryProvider);
+                final currentUser = ref.read(currentUserProvider.notifier);
                 Navigator.pop(context);
-                await repository.signOut();
+                await currentUser.signOut();
               },
             ),
           ],

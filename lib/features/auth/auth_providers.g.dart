@@ -89,7 +89,7 @@ final class CurrentUserProvider
   }
 }
 
-String _$currentUserHash() => r'e093380600412891f69507d615000a70ddb77ca5';
+String _$currentUserHash() => r'26238085226ba1a7048c6b0dab056c34255f3a2d';
 
 /// The signed-in user, or null. Available right away, so the first screen is
 /// already the right one.

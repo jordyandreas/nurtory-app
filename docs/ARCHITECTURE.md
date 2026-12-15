@@ -80,6 +80,8 @@ Sinkronisasi (latar belakang)
 
 **Kirim (push)**
 1. Antrean dikirim berurutan. Beberapa perubahan pada catatan yang sama digabung jadi yang terakhir.
+   - Antrean tidak menyimpan isi catatan. Yang dikirim adalah isi baris lokal saat itu.
+   - Perubahan baru selalu mendapat nomor baru. Setelah kirim berhasil, yang dihapus hanya nomor yang tadi dikirim, jadi perubahan yang dibuat saat pengiriman berjalan tetap ada di antrean.
 2. Simpan memakai `upsert`, hapus memakai `delete` berdasarkan `id`.
 3. Gangguan jaringan: coba lagi dengan jeda yang makin panjang.
 4. Ditolak server (misalnya melanggar aturan tabel): tandai gagal, lanjutkan antrean, dan tampilkan ke pengguna.
@@ -103,7 +105,9 @@ Sinkronisasi (latar belakang)
 
 ### Ganti akun
 
-Data lokal dipisah per `user_id` dan dihapus saat keluar. Data satu akun tidak boleh terlihat di akun lain.
+Data lokal dipisah per `user_id` dan dihapus saat pengguna memilih keluar. Data satu akun tidak boleh terlihat di akun lain.
+
+Jika sesi diakhiri oleh server, data lokal disembunyikan tetapi tidak dihapus, karena mungkin ada catatan yang belum terkirim.
 
 ## 6. State
 

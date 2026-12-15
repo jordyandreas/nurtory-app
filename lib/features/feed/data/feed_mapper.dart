@@ -1,0 +1,52 @@
+import 'package:drift/drift.dart';
+import 'package:nurtory/core/database/app_database.dart';
+import 'package:nurtory/core/logs/log_time.dart';
+import 'package:nurtory/features/feed/domain/feed_entry.dart';
+
+const _nursing = 'breast';
+const _breastMilk = 'bottle-breast';
+const _formula = 'formula';
+
+extension FeedRowToEntry on FeedRow {
+  /// Values this version doesn't know must not crash the app. The fallbacks
+  /// are the same as in the web app.
+  FeedEntry toEntry() {
+    final loggedAt = LogTime(loggedDate, loggedTime);
+    if (kind == _nursing) {
+      return FeedEntry.nursing(
+        id: id,
+        loggedAt: loggedAt,
+        side: FeedSide.values.asNameMap()[side],
+        minutes: durationMin,
+      );
+    }
+    return FeedEntry.bottle(
+      id: id,
+      loggedAt: loggedAt,
+      milk: kind == _formula ? BottleMilk.formula : BottleMilk.breastMilk,
+      amountMl: amountMl,
+    );
+  }
+}
+
+extension FeedEntryToRow on FeedEntry {
+  /// Columns that don't belong to this kind of feed are set to null, not left
+  /// out. Otherwise nursing changed into a bottle would keep its side.
+  FeedLogsCompanion toCompanion(String userId) {
+    final entry = this;
+    return FeedLogsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      loggedDate: Value(loggedAt.date),
+      loggedTime: Value(loggedAt.time),
+      kind: Value(switch (entry) {
+        Nursing() => _nursing,
+        BottleFeed(milk: BottleMilk.breastMilk) => _breastMilk,
+        BottleFeed(milk: BottleMilk.formula) => _formula,
+      }),
+      side: Value(entry is Nursing ? entry.side?.name : null),
+      durationMin: Value(entry is Nursing ? entry.minutes : null),
+      amountMl: Value(entry is BottleFeed ? entry.amountMl : null),
+    );
+  }
+}
