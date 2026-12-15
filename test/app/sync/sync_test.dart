@@ -1,10 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/core/sync/sync_server.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/auth/domain/auth_user.dart';
+import 'package:nurtory/features/pump/domain/pump_entry.dart';
+import 'package:nurtory/features/pump/pump_providers.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_sync_server.dart';
@@ -43,6 +47,49 @@ void main() {
     await tester.tap(find.text(tab).last);
     await tester.pumpAndSettle();
   }
+
+  testWidgets('pumping sessions sync through their own table', (tester) async {
+    useTallPhone(tester);
+    server.rowsOf('pump_logs')['web'] = {
+      'id': 'web',
+      'user_id': 'user-1',
+      'logged_date': '2026-12-14',
+      'logged_time': '07:00:00',
+      'amount_ml': 0,
+    };
+    await pumpApp(tester, clock: clock, server: server);
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(Scaffold).first),
+    );
+
+    final shown = container.listen(pumpEntriesProvider, (_, _) {});
+    addTearDown(shown.close);
+    await tester.pumpAndSettle();
+    expect(shown.read().value, [
+      PumpEntry(
+        id: 'web',
+        loggedAt: LogTime('2026-12-14', '07:00'),
+        amountMl: 0,
+      ),
+    ]);
+
+    // Drift needs real time, which a widget test only gives in runAsync.
+    await tester.runAsync(
+      () => container
+          .read(pumpRepositoryProvider)!
+          .save(
+            PumpEntry(
+              id: 'phone',
+              loggedAt: LogTime('2026-12-14', '16:00'),
+              amountMl: 120,
+            ),
+          ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(server.rowsOf('pump_logs')['phone']?['amount_ml'], 120);
+    expect(server.rows, isEmpty);
+  });
 
   testWidgets('shows the feeds that were saved in the web app', (tester) async {
     useTallPhone(tester);

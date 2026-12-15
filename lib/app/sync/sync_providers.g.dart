@@ -96,4 +96,4 @@ final class SyncProvider extends $FunctionalProvider<void, void, void>
   }
 }
 
-String _$syncHash() => r'3a2c37f13da0d918f80c5bb1b3716eb006a48fe6';
+String _$syncHash() => r'7203eed7a187027ddb40e31ee338b32c66057aa0';

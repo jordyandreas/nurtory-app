@@ -4,8 +4,15 @@ import 'package:nurtory/core/sync/sync_server.dart';
 
 /// Keeps rows in memory, like the server would.
 class FakeSyncServer implements SyncServer {
-  /// The rows by id.
-  final rows = <String, Map<String, Object?>>{};
+  /// The rows of each table, by id.
+  final tables = <String, Map<String, Map<String, Object?>>>{};
+
+  /// The rows of [table] by id.
+  Map<String, Map<String, Object?>> rowsOf(String table) =>
+      tables.putIfAbsent(table, () => {});
+
+  /// The feeds, which most tests are about.
+  Map<String, Map<String, Object?>> get rows => rowsOf('feed_logs');
 
   /// Every request that was tried, such as `save a`.
   final requests = <String>[];
@@ -29,7 +36,7 @@ class FakeSyncServer implements SyncServer {
   Future<void> save(String table, Map<String, Object?> row) async {
     final id = row['id']! as String;
     await _request('save $id', id);
-    rows[id] = row;
+    rowsOf(table)[id] = row;
   }
 
   @override
@@ -39,7 +46,7 @@ class FakeSyncServer implements SyncServer {
     required String id,
   }) async {
     await _request('delete $id', id);
-    rows.remove(id);
+    rowsOf(table).remove(id);
   }
 
   /// How many rows the server gives at once, whatever was asked for.
@@ -52,6 +59,7 @@ class FakeSyncServer implements SyncServer {
     String? afterId,
   }) async {
     await _request('fetch after $afterId', '');
+    final rows = rowsOf(table);
     final ids = [
       for (final MapEntry(:key, :value) in rows.entries)
         if (value['user_id'] == userId &&

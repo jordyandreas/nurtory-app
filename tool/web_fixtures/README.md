@@ -7,4 +7,5 @@ Run a script again after the rules change in the web app. It needs the web repo 
 ```bash
 WEB=../monitoring-baby-dashboard
 "$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/feed.ts > test/fixtures/feed.json
+"$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/pump.ts > test/fixtures/pump.json
 ```

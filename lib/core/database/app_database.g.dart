@@ -572,6 +572,418 @@ class FeedLogsCompanion extends UpdateCompanion<FeedRow> {
   }
 }
 
+class $PumpLogsTable extends PumpLogs with TableInfo<$PumpLogsTable, PumpRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PumpLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loggedDateMeta = const VerificationMeta(
+    'loggedDate',
+  );
+  @override
+  late final GeneratedColumn<String> loggedDate = GeneratedColumn<String>(
+    'logged_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _loggedTimeMeta = const VerificationMeta(
+    'loggedTime',
+  );
+  @override
+  late final GeneratedColumn<String> loggedTime = GeneratedColumn<String>(
+    'logged_time',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMlMeta = const VerificationMeta(
+    'amountMl',
+  );
+  @override
+  late final GeneratedColumn<int> amountMl = GeneratedColumn<int>(
+    'amount_ml',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> createdAt =
+      GeneratedColumn<int>(
+        'created_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($PumpLogsTable.$convertercreatedAt);
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    userId,
+    loggedDate,
+    loggedTime,
+    amountMl,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pump_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PumpRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('logged_date')) {
+      context.handle(
+        _loggedDateMeta,
+        loggedDate.isAcceptableOrUnknown(data['logged_date']!, _loggedDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedDateMeta);
+    }
+    if (data.containsKey('logged_time')) {
+      context.handle(
+        _loggedTimeMeta,
+        loggedTime.isAcceptableOrUnknown(data['logged_time']!, _loggedTimeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_loggedTimeMeta);
+    }
+    if (data.containsKey('amount_ml')) {
+      context.handle(
+        _amountMlMeta,
+        amountMl.isAcceptableOrUnknown(data['amount_ml']!, _amountMlMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMlMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, id};
+  @override
+  PumpRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PumpRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      loggedDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}logged_date'],
+      )!,
+      loggedTime: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}logged_time'],
+      )!,
+      amountMl: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_ml'],
+      )!,
+      createdAt: $PumpLogsTable.$convertercreatedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}created_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $PumpLogsTable createAlias(String alias) {
+    return $PumpLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<DateTime, int> $convertercreatedAt =
+      const MicrosecondsConverter();
+}
+
+class PumpRow extends DataClass implements Insertable<PumpRow> {
+  final String id;
+  final String userId;
+  final String loggedDate;
+  final String loggedTime;
+  final int amountMl;
+  final DateTime createdAt;
+  const PumpRow({
+    required this.id,
+    required this.userId,
+    required this.loggedDate,
+    required this.loggedTime,
+    required this.amountMl,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['user_id'] = Variable<String>(userId);
+    map['logged_date'] = Variable<String>(loggedDate);
+    map['logged_time'] = Variable<String>(loggedTime);
+    map['amount_ml'] = Variable<int>(amountMl);
+    {
+      map['created_at'] = Variable<int>(
+        $PumpLogsTable.$convertercreatedAt.toSql(createdAt),
+      );
+    }
+    return map;
+  }
+
+  PumpLogsCompanion toCompanion(bool nullToAbsent) {
+    return PumpLogsCompanion(
+      id: Value(id),
+      userId: Value(userId),
+      loggedDate: Value(loggedDate),
+      loggedTime: Value(loggedTime),
+      amountMl: Value(amountMl),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory PumpRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PumpRow(
+      id: serializer.fromJson<String>(json['id']),
+      userId: serializer.fromJson<String>(json['userId']),
+      loggedDate: serializer.fromJson<String>(json['loggedDate']),
+      loggedTime: serializer.fromJson<String>(json['loggedTime']),
+      amountMl: serializer.fromJson<int>(json['amountMl']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'userId': serializer.toJson<String>(userId),
+      'loggedDate': serializer.toJson<String>(loggedDate),
+      'loggedTime': serializer.toJson<String>(loggedTime),
+      'amountMl': serializer.toJson<int>(amountMl),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  PumpRow copyWith({
+    String? id,
+    String? userId,
+    String? loggedDate,
+    String? loggedTime,
+    int? amountMl,
+    DateTime? createdAt,
+  }) => PumpRow(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    loggedDate: loggedDate ?? this.loggedDate,
+    loggedTime: loggedTime ?? this.loggedTime,
+    amountMl: amountMl ?? this.amountMl,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  PumpRow copyWithCompanion(PumpLogsCompanion data) {
+    return PumpRow(
+      id: data.id.present ? data.id.value : this.id,
+      userId: data.userId.present ? data.userId.value : this.userId,
+      loggedDate: data.loggedDate.present
+          ? data.loggedDate.value
+          : this.loggedDate,
+      loggedTime: data.loggedTime.present
+          ? data.loggedTime.value
+          : this.loggedTime,
+      amountMl: data.amountMl.present ? data.amountMl.value : this.amountMl,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PumpRow(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('loggedDate: $loggedDate, ')
+          ..write('loggedTime: $loggedTime, ')
+          ..write('amountMl: $amountMl, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, userId, loggedDate, loggedTime, amountMl, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PumpRow &&
+          other.id == this.id &&
+          other.userId == this.userId &&
+          other.loggedDate == this.loggedDate &&
+          other.loggedTime == this.loggedTime &&
+          other.amountMl == this.amountMl &&
+          other.createdAt == this.createdAt);
+}
+
+class PumpLogsCompanion extends UpdateCompanion<PumpRow> {
+  final Value<String> id;
+  final Value<String> userId;
+  final Value<String> loggedDate;
+  final Value<String> loggedTime;
+  final Value<int> amountMl;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PumpLogsCompanion({
+    this.id = const Value.absent(),
+    this.userId = const Value.absent(),
+    this.loggedDate = const Value.absent(),
+    this.loggedTime = const Value.absent(),
+    this.amountMl = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PumpLogsCompanion.insert({
+    required String id,
+    required String userId,
+    required String loggedDate,
+    required String loggedTime,
+    required int amountMl,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       userId = Value(userId),
+       loggedDate = Value(loggedDate),
+       loggedTime = Value(loggedTime),
+       amountMl = Value(amountMl),
+       createdAt = Value(createdAt);
+  static Insertable<PumpRow> custom({
+    Expression<String>? id,
+    Expression<String>? userId,
+    Expression<String>? loggedDate,
+    Expression<String>? loggedTime,
+    Expression<int>? amountMl,
+    Expression<int>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (userId != null) 'user_id': userId,
+      if (loggedDate != null) 'logged_date': loggedDate,
+      if (loggedTime != null) 'logged_time': loggedTime,
+      if (amountMl != null) 'amount_ml': amountMl,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PumpLogsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? userId,
+    Value<String>? loggedDate,
+    Value<String>? loggedTime,
+    Value<int>? amountMl,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PumpLogsCompanion(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      loggedDate: loggedDate ?? this.loggedDate,
+      loggedTime: loggedTime ?? this.loggedTime,
+      amountMl: amountMl ?? this.amountMl,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (loggedDate.present) {
+      map['logged_date'] = Variable<String>(loggedDate.value);
+    }
+    if (loggedTime.present) {
+      map['logged_time'] = Variable<String>(loggedTime.value);
+    }
+    if (amountMl.present) {
+      map['amount_ml'] = Variable<int>(amountMl.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<int>(
+        $PumpLogsTable.$convertercreatedAt.toSql(createdAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PumpLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('userId: $userId, ')
+          ..write('loggedDate: $loggedDate, ')
+          ..write('loggedTime: $loggedTime, ')
+          ..write('amountMl: $amountMl, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -991,10 +1403,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $FeedLogsTable feedLogs = $FeedLogsTable(this);
+  late final $PumpLogsTable pumpLogs = $PumpLogsTable(this);
   late final $OutboxTable outbox = $OutboxTable(this);
   late final Index feedLogsUserDate = Index(
     'feed_logs_user_date',
     'CREATE INDEX feed_logs_user_date ON feed_logs (user_id, logged_date, logged_time)',
+  );
+  late final Index pumpLogsUserDate = Index(
+    'pump_logs_user_date',
+    'CREATE INDEX pump_logs_user_date ON pump_logs (user_id, logged_date, logged_time)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -1002,8 +1419,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     feedLogs,
+    pumpLogs,
     outbox,
     feedLogsUserDate,
+    pumpLogsUserDate,
   ];
 }
 
@@ -1291,6 +1710,231 @@ typedef $$FeedLogsTableProcessedTableManager =
       FeedRow,
       PrefetchHooks Function()
     >;
+typedef $$PumpLogsTableCreateCompanionBuilder = PumpLogsCompanion Function({
+  required String id,
+  required String userId,
+  required String loggedDate,
+  required String loggedTime,
+  required int amountMl,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$PumpLogsTableUpdateCompanionBuilder = PumpLogsCompanion Function({
+  Value<String> id,
+  Value<String> userId,
+  Value<String> loggedDate,
+  Value<String> loggedTime,
+  Value<int> amountMl,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+class $$PumpLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $PumpLogsTable> {
+  $$PumpLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMl => $composableBuilder(
+    column: $table.amountMl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get createdAt =>
+      $composableBuilder(
+        column: $table.createdAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$PumpLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PumpLogsTable> {
+  $$PumpLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMl => $composableBuilder(
+    column: $table.amountMl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PumpLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PumpLogsTable> {
+  $$PumpLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get loggedDate => $composableBuilder(
+    column: $table.loggedDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get loggedTime => $composableBuilder(
+    column: $table.loggedTime,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get amountMl =>
+      $composableBuilder(column: $table.amountMl, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$PumpLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PumpLogsTable,
+          PumpRow,
+          $$PumpLogsTableFilterComposer,
+          $$PumpLogsTableOrderingComposer,
+          $$PumpLogsTableAnnotationComposer,
+          $$PumpLogsTableCreateCompanionBuilder,
+          $$PumpLogsTableUpdateCompanionBuilder,
+          (PumpRow, BaseReferences<_$AppDatabase, $PumpLogsTable, PumpRow>),
+          PumpRow,
+          PrefetchHooks Function()
+        > {
+  $$PumpLogsTableTableManager(_$AppDatabase db, $PumpLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PumpLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PumpLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PumpLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> userId = const Value.absent(),
+                Value<String> loggedDate = const Value.absent(),
+                Value<String> loggedTime = const Value.absent(),
+                Value<int> amountMl = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PumpLogsCompanion(
+                id: id,
+                userId: userId,
+                loggedDate: loggedDate,
+                loggedTime: loggedTime,
+                amountMl: amountMl,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String userId,
+                required String loggedDate,
+                required String loggedTime,
+                required int amountMl,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PumpLogsCompanion.insert(
+                id: id,
+                userId: userId,
+                loggedDate: loggedDate,
+                loggedTime: loggedTime,
+                amountMl: amountMl,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PumpLogsTable, PumpRow>(table),
+                  BaseReferences<_$AppDatabase, $PumpLogsTable, PumpRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PumpLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PumpLogsTable,
+      PumpRow,
+      $$PumpLogsTableFilterComposer,
+      $$PumpLogsTableOrderingComposer,
+      $$PumpLogsTableAnnotationComposer,
+      $$PumpLogsTableCreateCompanionBuilder,
+      $$PumpLogsTableUpdateCompanionBuilder,
+      (PumpRow, BaseReferences<_$AppDatabase, $PumpLogsTable, PumpRow>),
+      PumpRow,
+      PrefetchHooks Function()
+    >;
 typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
   required String userId,
@@ -1515,6 +2159,8 @@ class $AppDatabaseManager {
   $AppDatabaseManager(this._db);
   $$FeedLogsTableTableManager get feedLogs =>
       $$FeedLogsTableTableManager(_db, _db.feedLogs);
+  $$PumpLogsTableTableManager get pumpLogs =>
+      $$PumpLogsTableTableManager(_db, _db.pumpLogs);
   $$OutboxTableTableManager get outbox =>
       $$OutboxTableTableManager(_db, _db.outbox);
 }

@@ -14,17 +14,21 @@ AppDatabase appDatabase(Ref ref) {
 
 /// What the screens read. It holds the logs of every account used on this
 /// phone, so each query has to filter by user.
-@DriftDatabase(tables: [FeedLogs, Outbox])
+@DriftDatabase(tables: [FeedLogs, PumpLogs, Outbox])
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (migrator, from, to) async {
       if (from < 2) await migrator.addColumn(outbox, outbox.rejection);
+      if (from < 3) {
+        await migrator.createTable(pumpLogs);
+        await migrator.createIndex(pumpLogsUserDate);
+      }
     },
   );
 

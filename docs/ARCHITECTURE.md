@@ -96,6 +96,8 @@ Sinkronisasi (latar belakang)
 6. Sesi dicek lagi setelah setiap respons. Tanpa sesi, RLS menjawab dengan nol baris, bukan error, dan itu akan terlihat seperti semua catatan terhapus.
 7. Kirim dan tarik tidak pernah berjalan bersamaan, dan kirim selalu lebih dulu. Catatan yang disimpan dan terkirim saat tarikan berjalan tidak akan ada di halaman yang sudah diambil, lalu salah dianggap terhapus.
 
+**Menambah tabel:** setiap fitur punya `SyncTable` sendiri, yang hanya berisi cara baris itu terlihat di server. Kirim, tarik, antrean, dan percobaan ulang dipakai bersama. Tabel Drift baru masuk lewat migrasi lokal (Pompa di versi 3), lalu didaftarkan di `sync_providers.dart`. Ini hanya database di HP; tabel di Supabase tidak berubah.
+
 **Kapan berjalan:** saat app dibuka atau kembali aktif, setelah menyimpan, saat koneksi kembali, dan saat layar ditarik ke bawah.
 
 **Konflik:** perubahan yang terakhir sampai di server yang menang. Ini batasan yang disengaja, karena deteksi konflik yang lebih baik butuh kolom baru di backend.

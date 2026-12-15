@@ -62,3 +62,18 @@ class LogTime implements Comparable<LogTime> {
   @override
   String toString() => '$date $time';
 }
+
+/// The newest of [entries]. When two share a minute, the one that comes first
+/// wins, because lists are ordered with the last saved log first.
+T? latestLog<T>(Iterable<T> entries, LogTime Function(T entry) loggedAt) {
+  T? latest;
+  LogTime? latestAt;
+  for (final entry in entries) {
+    final at = loggedAt(entry);
+    if (latestAt == null || at.compareTo(latestAt) > 0) {
+      latest = entry;
+      latestAt = at;
+    }
+  }
+  return latest;
+}

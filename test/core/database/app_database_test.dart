@@ -88,4 +88,59 @@ void main() {
         .write(const OutboxCompanion(rejection: Value('refused')));
     expect((await old.select(old.outbox).getSingle()).rejection, 'refused');
   });
+
+  test('updating from version 2 adds pumps and keeps the feeds', () async {
+    await database.close();
+    final old = AppDatabase(
+      NativeDatabase.memory(
+        setup: (raw) => raw
+          ..execute('''
+            CREATE TABLE feed_logs (
+              id TEXT NOT NULL, user_id TEXT NOT NULL,
+              logged_date TEXT NOT NULL, logged_time TEXT NOT NULL,
+              kind TEXT NOT NULL, side TEXT, duration_min INTEGER,
+              amount_ml INTEGER, created_at INTEGER NOT NULL,
+              PRIMARY KEY (user_id, id)
+            )''')
+          ..execute('''
+            CREATE TABLE outbox (
+              sequence INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+              user_id TEXT NOT NULL, log_table TEXT NOT NULL,
+              log_id TEXT NOT NULL, "action" TEXT NOT NULL,
+              rejection TEXT, UNIQUE (user_id, log_table, log_id)
+            )''')
+          ..execute('''
+            INSERT INTO feed_logs (id, user_id, logged_date, logged_time,
+              kind, created_at)
+            VALUES ('a', 'user-1', '2026-12-14', '08:00', 'formula', 0)''')
+          ..userVersion = 2,
+      ),
+    );
+    addTearDown(old.close);
+
+    expect((await old.select(old.feedLogs).getSingle()).id, 'a');
+    await old
+        .into(old.pumpLogs)
+        .insert(
+          PumpLogsCompanion.insert(
+            id: 'p',
+            userId: 'user-1',
+            loggedDate: '2026-12-14',
+            loggedTime: '09:00',
+            amountMl: 0,
+            createdAt: DateTime.utc(2026, 12, 14),
+          ),
+        );
+    expect((await old.select(old.pumpLogs).getSingle()).amountMl, 0);
+    final indexes = await old
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'index' "
+          "AND tbl_name = 'pump_logs'",
+        )
+        .get();
+    expect(
+      indexes.map((row) => row.read<String>('name')),
+      contains('pump_logs_user_date'),
+    );
+  });
 }

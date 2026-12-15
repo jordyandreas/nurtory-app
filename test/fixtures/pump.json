@@ -1,0 +1,3443 @@
+{
+ "pumps": [
+  {
+   "name": "no pumps",
+   "entries": [],
+   "summary": {
+    "count": 0,
+    "ml": 0,
+    "avgMl": null
+   },
+   "intervals": null,
+   "latestId": null
+  },
+  {
+   "name": "one pump",
+   "entries": [
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "amountMl": 120
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 120,
+    "avgMl": 120
+   },
+   "intervals": null,
+   "latestId": "a"
+  },
+  {
+   "name": "a pump that gave nothing",
+   "entries": [
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 0,
+    "avgMl": 0
+   },
+   "intervals": null,
+   "latestId": "a"
+  },
+  {
+   "name": "two pumps in the same minute",
+   "entries": [
+    {
+     "id": "new",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "amountMl": 60
+    },
+    {
+     "id": "old",
+     "date": "2026-01-01",
+     "time": "08:00",
+     "amountMl": 90
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 150,
+    "avgMl": 75
+   },
+   "intervals": {
+    "average": 0,
+    "shortest": 0,
+    "longest": 0
+   },
+   "latestId": "new"
+  },
+  {
+   "name": "averages that end in a half",
+   "entries": [
+    {
+     "id": "b",
+     "date": "2026-01-02",
+     "time": "05:30",
+     "amountMl": 0
+    },
+    {
+     "id": "a",
+     "date": "2026-01-01",
+     "time": "23:15",
+     "amountMl": 91
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 91,
+    "avgMl": 46
+   },
+   "intervals": {
+    "average": 375,
+    "shortest": 375,
+    "longest": 375
+   },
+   "latestId": "b"
+  },
+  {
+   "name": "random 1",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "00:46",
+     "amountMl": 31
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "04:19",
+     "amountMl": 104
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "06:47",
+     "amountMl": 140
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "19:41",
+     "amountMl": 290
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "08:16",
+     "amountMl": 258
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "13:01",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "06:09",
+     "amountMl": 152
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-03",
+     "time": "21:39",
+     "amountMl": 191
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-05",
+     "time": "09:26",
+     "amountMl": 355
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 1521,
+    "avgMl": 169
+   },
+   "intervals": {
+    "average": 785,
+    "shortest": 127,
+    "longest": 2147
+   },
+   "latestId": "pump-8"
+  },
+  {
+   "name": "random 2",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "07:32",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "21:12",
+     "amountMl": 217
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "09:29",
+     "amountMl": 198
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "02:20",
+     "amountMl": 239
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "19:50",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "05:23",
+     "amountMl": 232
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "00:16",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-05",
+     "time": "03:24",
+     "amountMl": 68
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-04",
+     "time": "07:07",
+     "amountMl": 101
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-03",
+     "time": "19:59",
+     "amountMl": 84
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1139,
+    "avgMl": 114
+   },
+   "intervals": {
+    "average": 770,
+    "shortest": 104,
+    "longest": 1752
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 3",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "04:37",
+     "amountMl": 189
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "19:55",
+     "amountMl": 214
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "17:48",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "06:01",
+     "amountMl": 109
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "17:10",
+     "amountMl": 88
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 600,
+    "avgMl": 120
+   },
+   "intervals": {
+    "average": 1257,
+    "shortest": 165,
+    "longest": 2109
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 4",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "21:02",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "23:54",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "23:38",
+     "amountMl": 358
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "11:42",
+     "amountMl": 312
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 670,
+    "avgMl": 168
+   },
+   "intervals": {
+    "average": 1435,
+    "shortest": 560,
+    "longest": 3036
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 5",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "17:14",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "08:14",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "08:44",
+     "amountMl": 104
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "20:38",
+     "amountMl": 169
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "20:45",
+     "amountMl": 193
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "19:05",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "18:02",
+     "amountMl": 38
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 504,
+    "avgMl": 72
+   },
+   "intervals": {
+    "average": 875,
+    "shortest": 93,
+    "longest": 2129
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 6",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "15:34",
+     "amountMl": 210
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "20:10",
+     "amountMl": 341
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "15:18",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "20:55",
+     "amountMl": 276
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "21:50",
+     "amountMl": 183
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "06:38",
+     "amountMl": 203
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-03",
+     "time": "19:31",
+     "amountMl": 344
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-05",
+     "time": "20:16",
+     "amountMl": 248
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 1805,
+    "avgMl": 226
+   },
+   "intervals": {
+    "average": 824,
+    "shortest": 84,
+    "longest": 2488
+   },
+   "latestId": "pump-7"
+  },
+  {
+   "name": "random 7",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "02:10",
+     "amountMl": 95
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "16:52",
+     "amountMl": 263
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "03:22",
+     "amountMl": 169
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "03:44",
+     "amountMl": 379
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "03:27",
+     "amountMl": 18
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "02:43",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "16:59",
+     "amountMl": 342
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-03",
+     "time": "20:40",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-03",
+     "time": "21:02",
+     "amountMl": 231
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-01",
+     "time": "15:14",
+     "amountMl": 382
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1879,
+    "avgMl": 188
+   },
+   "intervals": {
+    "average": 575,
+    "shortest": 17,
+    "longest": 1445
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 8",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "23:48",
+     "amountMl": 316
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "18:51",
+     "amountMl": 168
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "21:11",
+     "amountMl": 155
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "16:26",
+     "amountMl": 201
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "06:28",
+     "amountMl": 105
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-02",
+     "time": "20:23",
+     "amountMl": 153
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "08:39",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "19:20",
+     "amountMl": 207
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-01",
+     "time": "06:33",
+     "amountMl": 172
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "20:52",
+     "amountMl": 47
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-04",
+     "time": "12:08",
+     "amountMl": 107
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 1631,
+    "avgMl": 148
+   },
+   "intervals": {
+    "average": 589,
+    "shortest": 48,
+    "longest": 1182
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 9",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "23:03",
+     "amountMl": 281
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "04:39",
+     "amountMl": 97
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "09:38",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "22:41",
+     "amountMl": 395
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 773,
+    "avgMl": 193
+   },
+   "intervals": {
+    "average": 1708,
+    "shortest": 1104,
+    "longest": 2223
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 10",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "03:04",
+     "amountMl": 30
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "01:51",
+     "amountMl": 286
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "15:50",
+     "amountMl": 338
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "00:11",
+     "amountMl": 48
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "11:32",
+     "amountMl": 182
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "10:58",
+     "amountMl": 277
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "08:07",
+     "amountMl": 342
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-02",
+     "time": "18:53",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-02",
+     "time": "20:58",
+     "amountMl": 91
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "05:22",
+     "amountMl": 364
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-04",
+     "time": "19:46",
+     "amountMl": 203
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 2161,
+    "avgMl": 196
+   },
+   "intervals": {
+    "average": 540,
+    "shortest": 125,
+    "longest": 1816
+   },
+   "latestId": "pump-10"
+  },
+  {
+   "name": "random 11",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "17:35",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "23:49",
+     "amountMl": 331
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "05:21",
+     "amountMl": 47
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "15:09",
+     "amountMl": 158
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "01:25",
+     "amountMl": 260
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "19:17",
+     "amountMl": 345
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "06:32",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "15:09",
+     "amountMl": 78
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 1219,
+    "avgMl": 152
+   },
+   "intervals": {
+    "average": 739,
+    "shortest": 236,
+    "longest": 1960
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 12",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "00:18",
+     "amountMl": 370
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "15:05",
+     "amountMl": 367
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "17:27",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "09:59",
+     "amountMl": 298
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "23:04",
+     "amountMl": 170
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "23:23",
+     "amountMl": 286
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "17:43",
+     "amountMl": 270
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1761,
+    "avgMl": 252
+   },
+   "intervals": {
+    "average": 812,
+    "shortest": 158,
+    "longest": 2861
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 13",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "19:35",
+     "amountMl": 306
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "20:22",
+     "amountMl": 209
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 515,
+    "avgMl": 258
+   },
+   "intervals": {
+    "average": 1393,
+    "shortest": 1393,
+    "longest": 1393
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 14",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "01:22",
+     "amountMl": 183
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "05:55",
+     "amountMl": 82
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "11:50",
+     "amountMl": 283
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "01:06",
+     "amountMl": 60
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "09:28",
+     "amountMl": 332
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "08:27",
+     "amountMl": 13
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-03",
+     "time": "00:04",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-02",
+     "time": "08:58",
+     "amountMl": 47
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-01",
+     "time": "16:18",
+     "amountMl": 191
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "07:41",
+     "amountMl": 336
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1527,
+    "avgMl": 153
+   },
+   "intervals": {
+    "average": 624,
+    "shortest": 61,
+    "longest": 1502
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 15",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "19:59",
+     "amountMl": 199
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "16:14",
+     "amountMl": 68
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "06:07",
+     "amountMl": 331
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "01:35",
+     "amountMl": 173
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "16:53",
+     "amountMl": 132
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "07:54",
+     "amountMl": 93
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-03",
+     "time": "06:23",
+     "amountMl": 48
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1044,
+    "avgMl": 149
+   },
+   "intervals": {
+    "average": 758,
+    "shortest": 107,
+    "longest": 1712
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 16",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "14:35",
+     "amountMl": 312
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "16:55",
+     "amountMl": 303
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "12:07",
+     "amountMl": 363
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 978,
+    "avgMl": 326
+   },
+   "intervals": {
+    "average": 1370,
+    "shortest": 148,
+    "longest": 2592
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 17",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "02:12",
+     "amountMl": 272
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "14:55",
+     "amountMl": 379
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "21:21",
+     "amountMl": 166
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "12:33",
+     "amountMl": 170
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "04:33",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "15:40",
+     "amountMl": 65
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 1052,
+    "avgMl": 175
+   },
+   "intervals": {
+    "average": 1354,
+    "shortest": 187,
+    "longest": 3501
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 18",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "14:17",
+     "amountMl": 296
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "20:34",
+     "amountMl": 374
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "17:19",
+     "amountMl": 235
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "02:48",
+     "amountMl": 368
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "14:19",
+     "amountMl": 70
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "09:27",
+     "amountMl": 221
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "05:29",
+     "amountMl": 294
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "15:17",
+     "amountMl": 336
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-02",
+     "time": "19:16",
+     "amountMl": 168
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "12:24",
+     "amountMl": 100
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 2462,
+    "avgMl": 246
+   },
+   "intervals": {
+    "average": 699,
+    "shortest": 117,
+    "longest": 1730
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 19",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "04:19",
+     "amountMl": 347
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "01:08",
+     "amountMl": 224
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "22:33",
+     "amountMl": 342
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "08:02",
+     "amountMl": 277
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "02:19",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 1190,
+    "avgMl": 238
+   },
+   "intervals": {
+    "average": 1422,
+    "shortest": 343,
+    "longest": 2311
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 20",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "23:00",
+     "amountMl": 201
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "02:35",
+     "amountMl": 214
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "11:40",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "04:52",
+     "amountMl": 187
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "05:55",
+     "amountMl": 394
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "21:42",
+     "amountMl": 164
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "01:41",
+     "amountMl": 59
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "12:29",
+     "amountMl": 53
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-01",
+     "time": "02:54",
+     "amountMl": 9
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-02",
+     "time": "15:26",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-04",
+     "time": "07:48",
+     "amountMl": 78
+    },
+    {
+     "id": "pump-11",
+     "date": "2026-01-03",
+     "time": "18:06",
+     "amountMl": 100
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1459,
+    "avgMl": 122
+   },
+   "intervals": {
+    "average": 635,
+    "shortest": 19,
+    "longest": 1518
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 21",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "00:47",
+     "amountMl": 304
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "13:18",
+     "amountMl": 250
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 554,
+    "avgMl": 277
+   },
+   "intervals": {
+    "average": 689,
+    "shortest": 689,
+    "longest": 689
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 22",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "00:01",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "13:57",
+     "amountMl": 76
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "22:38",
+     "amountMl": 365
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "13:49",
+     "amountMl": 209
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "11:47",
+     "amountMl": 154
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "01:34",
+     "amountMl": 85
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "17:41",
+     "amountMl": 198
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "17:03",
+     "amountMl": 96
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-03",
+     "time": "19:35",
+     "amountMl": 78
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "20:05",
+     "amountMl": 362
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1623,
+    "avgMl": 162
+   },
+   "intervals": {
+    "average": 626,
+    "shortest": 38,
+    "longest": 1820
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 23",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "20:38",
+     "amountMl": 237
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "12:48",
+     "amountMl": 52
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "21:44",
+     "amountMl": 131
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "17:08",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "19:32",
+     "amountMl": 165
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 585,
+    "avgMl": 117
+   },
+   "intervals": {
+    "average": 1457,
+    "shortest": 536,
+    "longest": 2620
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 24",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "07:58",
+     "amountMl": 395
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "17:43",
+     "amountMl": 241
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "01:05",
+     "amountMl": 339
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "02:34",
+     "amountMl": 400
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "09:06",
+     "amountMl": 23
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "10:46",
+     "amountMl": 42
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "17:08",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "00:47",
+     "amountMl": 70
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-05",
+     "time": "13:35",
+     "amountMl": 266
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-03",
+     "time": "05:50",
+     "amountMl": 262
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-05",
+     "time": "01:37",
+     "amountMl": 151
+    },
+    {
+     "id": "pump-11",
+     "date": "2026-01-03",
+     "time": "14:36",
+     "amountMl": 184
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 2373,
+    "avgMl": 198
+   },
+   "intervals": {
+    "average": 613,
+    "shortest": 68,
+    "longest": 1636
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 25",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "16:28",
+     "amountMl": 250
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "02:48",
+     "amountMl": 253
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "02:11",
+     "amountMl": 249
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "01:53",
+     "amountMl": 59
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "13:18",
+     "amountMl": 147
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-02",
+     "time": "10:52",
+     "amountMl": 29
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "22:53",
+     "amountMl": 349
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-03",
+     "time": "06:08",
+     "amountMl": 54
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-02",
+     "time": "22:17",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-01",
+     "time": "14:09",
+     "amountMl": 160
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1550,
+    "avgMl": 155
+   },
+   "intervals": {
+    "average": 570,
+    "shortest": 37,
+    "longest": 2060
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 26",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "11:40",
+     "amountMl": 30
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "23:27",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "21:58",
+     "amountMl": 302
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "21:27",
+     "amountMl": 11
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "13:31",
+     "amountMl": 349
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "20:20",
+     "amountMl": 114
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "22:38",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-02",
+     "time": "19:00",
+     "amountMl": 40
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-03",
+     "time": "18:15",
+     "amountMl": 283
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "01:06",
+     "amountMl": 261
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-01",
+     "time": "03:35",
+     "amountMl": 93
+    },
+    {
+     "id": "pump-11",
+     "date": "2026-01-03",
+     "time": "01:59",
+     "amountMl": 384
+    }
+   ],
+   "summary": {
+    "count": 12,
+    "ml": 1867,
+    "avgMl": 156
+   },
+   "intervals": {
+    "average": 621,
+    "shortest": 99,
+    "longest": 1262
+   },
+   "latestId": "pump-3"
+  },
+  {
+   "name": "random 27",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "04:41",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "18:46",
+     "amountMl": 137
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "07:39",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "02:57",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "13:30",
+     "amountMl": 313
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 450,
+    "avgMl": 90
+   },
+   "intervals": {
+    "average": 1317,
+    "shortest": 282,
+    "longest": 3231
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 28",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "17:04",
+     "amountMl": 33
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "03:43",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "03:41",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "18:49",
+     "amountMl": 64
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "23:26",
+     "amountMl": 136
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "20:01",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-03",
+     "time": "09:54",
+     "amountMl": 79
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 312,
+    "avgMl": 45
+   },
+   "intervals": {
+    "average": 918,
+    "shortest": 277,
+    "longest": 2047
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 29",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "13:08",
+     "amountMl": 162
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "01:27",
+     "amountMl": 128
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "19:11",
+     "amountMl": 93
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "04:31",
+     "amountMl": 311
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "09:14",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "02:24",
+     "amountMl": 6
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "15:11",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 700,
+    "avgMl": 100
+   },
+   "intervals": {
+    "average": 981,
+    "shortest": 410,
+    "longest": 1313
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 30",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "09:40",
+     "amountMl": 182
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "17:51",
+     "amountMl": 289
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "01:35",
+     "amountMl": 95
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "21:38",
+     "amountMl": 90
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "07:16",
+     "amountMl": 197
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "09:35",
+     "amountMl": 301
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "05:40",
+     "amountMl": 347
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "06:47",
+     "amountMl": 282
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-03",
+     "time": "21:54",
+     "amountMl": 295
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "22:13",
+     "amountMl": 221
+    },
+    {
+     "id": "pump-10",
+     "date": "2026-01-01",
+     "time": "09:24",
+     "amountMl": 281
+    }
+   ],
+   "summary": {
+    "count": 11,
+    "ml": 2580,
+    "avgMl": 235
+   },
+   "intervals": {
+    "average": 662,
+    "shortest": 128,
+    "longest": 1947
+   },
+   "latestId": "pump-3"
+  },
+  {
+   "name": "random 31",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "19:43",
+     "amountMl": 222
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "14:18",
+     "amountMl": 70
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "05:13",
+     "amountMl": 128
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "16:24",
+     "amountMl": 161
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "02:56",
+     "amountMl": 191
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "04:37",
+     "amountMl": 356
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "00:36",
+     "amountMl": 166
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "02:22",
+     "amountMl": 40
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 1334,
+    "avgMl": 167
+   },
+   "intervals": {
+    "average": 842,
+    "shortest": 101,
+    "longest": 3051
+   },
+   "latestId": "pump-5"
+  },
+  {
+   "name": "random 32",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "01:19",
+     "amountMl": 51
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "23:11",
+     "amountMl": 93
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "02:58",
+     "amountMl": 201
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "22:10",
+     "amountMl": 5
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "10:07",
+     "amountMl": 312
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "05:04",
+     "amountMl": 321
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 983,
+    "avgMl": 164
+   },
+   "intervals": {
+    "average": 778,
+    "shortest": 99,
+    "longest": 2466
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 33",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "14:07",
+     "amountMl": 242
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "03:17",
+     "amountMl": 160
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "15:33",
+     "amountMl": 372
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "11:21",
+     "amountMl": 80
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "15:21",
+     "amountMl": 143
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "09:00",
+     "amountMl": 38
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "08:31",
+     "amountMl": 399
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "19:50",
+     "amountMl": 98
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 1532,
+    "avgMl": 192
+   },
+   "intervals": {
+    "average": 750,
+    "shortest": 141,
+    "longest": 1354
+   },
+   "latestId": "pump-3"
+  },
+  {
+   "name": "random 34",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "02:10",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "06:24",
+     "amountMl": 151
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "12:30",
+     "amountMl": 13
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "08:15",
+     "amountMl": 350
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "03:32",
+     "amountMl": 369
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "16:20",
+     "amountMl": 53
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "17:33",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-05",
+     "time": "03:36",
+     "amountMl": 374
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-03",
+     "time": "04:16",
+     "amountMl": 216
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "17:13",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1526,
+    "avgMl": 153
+   },
+   "intervals": {
+    "average": 621,
+    "shortest": 239,
+    "longest": 923
+   },
+   "latestId": "pump-7"
+  },
+  {
+   "name": "random 35",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "19:06",
+     "amountMl": 301
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "05:51",
+     "amountMl": 106
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "06:24",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-02",
+     "time": "14:51",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "02:55",
+     "amountMl": 141
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-04",
+     "time": "00:33",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-02",
+     "time": "04:02",
+     "amountMl": 383
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-03",
+     "time": "01:10",
+     "amountMl": 113
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-01",
+     "time": "04:13",
+     "amountMl": 110
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-01",
+     "time": "11:28",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1154,
+    "avgMl": 115
+   },
+   "intervals": {
+    "average": 631,
+    "shortest": 131,
+    "longest": 1403
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 36",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "16:37",
+     "amountMl": 55
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "14:59",
+     "amountMl": 337
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "07:22",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "01:24",
+     "amountMl": 198
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "09:46",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "07:13",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "15:15",
+     "amountMl": 9
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 599,
+    "avgMl": 86
+   },
+   "intervals": {
+    "average": 946,
+    "shortest": 153,
+    "longest": 2423
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 37",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "22:06",
+     "amountMl": 340
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "12:50",
+     "amountMl": 235
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 575,
+    "avgMl": 288
+   },
+   "intervals": {
+    "average": 556,
+    "shortest": 556,
+    "longest": 556
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 38",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "19:31",
+     "amountMl": 268
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "12:19",
+     "amountMl": 331
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-05",
+     "time": "09:12",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "18:01",
+     "amountMl": 11
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "05:47",
+     "amountMl": 247
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "16:29",
+     "amountMl": 344
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-04",
+     "time": "10:13",
+     "amountMl": 216
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "16:06",
+     "amountMl": 34
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-01",
+     "time": "07:43",
+     "amountMl": 210
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-02",
+     "time": "19:24",
+     "amountMl": 265
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1926,
+    "avgMl": 193
+   },
+   "intervals": {
+    "average": 698,
+    "shortest": 205,
+    "longest": 2329
+   },
+   "latestId": "pump-5"
+  },
+  {
+   "name": "random 39",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "00:26",
+     "amountMl": 141
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "23:25",
+     "amountMl": 159
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "10:38",
+     "amountMl": 121
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "16:02",
+     "amountMl": 67
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "16:19",
+     "amountMl": 7
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-05",
+     "time": "10:17",
+     "amountMl": 176
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "21:06",
+     "amountMl": 44
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "06:18",
+     "amountMl": 357
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-05",
+     "time": "08:46",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 1072,
+    "avgMl": 119
+   },
+   "intervals": {
+    "average": 523,
+    "shortest": 17,
+    "longest": 1792
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 40",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "16:10",
+     "amountMl": 295
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "16:43",
+     "amountMl": 35
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "07:51",
+     "amountMl": 251
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "10:14",
+     "amountMl": 6
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "23:17",
+     "amountMl": 136
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "14:19",
+     "amountMl": 160
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "11:23",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-02",
+     "time": "10:09",
+     "amountMl": 154
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-04",
+     "time": "04:48",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-9",
+     "date": "2026-01-04",
+     "time": "16:06",
+     "amountMl": 99
+    }
+   ],
+   "summary": {
+    "count": 10,
+    "ml": 1136,
+    "avgMl": 114
+   },
+   "intervals": {
+    "average": 488,
+    "shortest": 37,
+    "longest": 1051
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 41",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "02:29",
+     "amountMl": 173
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "01:35",
+     "amountMl": 277
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "09:14",
+     "amountMl": 179
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "06:11",
+     "amountMl": 382
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "14:53",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-02",
+     "time": "07:44",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-05",
+     "time": "05:14",
+     "amountMl": 379
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-01",
+     "time": "17:57",
+     "amountMl": 49
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-04",
+     "time": "19:55",
+     "amountMl": 203
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 1642,
+    "avgMl": 182
+   },
+   "intervals": {
+    "average": 625,
+    "shortest": 183,
+    "longest": 2136
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 42",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "11:56",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 0,
+    "avgMl": 0
+   },
+   "intervals": null,
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 43",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "23:28",
+     "amountMl": 301
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "07:43",
+     "amountMl": 49
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "11:18",
+     "amountMl": 372
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "16:39",
+     "amountMl": 261
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-05",
+     "time": "12:26",
+     "amountMl": 31
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "07:05",
+     "amountMl": 370
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "13:48",
+     "amountMl": 284
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-04",
+     "time": "04:35",
+     "amountMl": 223
+    },
+    {
+     "id": "pump-8",
+     "date": "2026-01-04",
+     "time": "23:30",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 9,
+    "ml": 1891,
+    "avgMl": 210
+   },
+   "intervals": {
+    "average": 760,
+    "shortest": 150,
+    "longest": 2020
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 44",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "15:32",
+     "amountMl": 157
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "05:41",
+     "amountMl": 95
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "01:46",
+     "amountMl": 185
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-05",
+     "time": "17:07",
+     "amountMl": 19
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "08:55",
+     "amountMl": 95
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 551,
+    "avgMl": 110
+   },
+   "intervals": {
+    "average": 1563,
+    "shortest": 95,
+    "longest": 3471
+   },
+   "latestId": "pump-3"
+  },
+  {
+   "name": "random 45",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "04:44",
+     "amountMl": 331
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 331,
+    "avgMl": 331
+   },
+   "intervals": null,
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 46",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "22:50",
+     "amountMl": 387
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "06:47",
+     "amountMl": 213
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "11:26",
+     "amountMl": 373
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 973,
+    "avgMl": 324
+   },
+   "intervals": {
+    "average": 2399,
+    "shortest": 756,
+    "longest": 4041
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 47",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "20:05",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "23:49",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 0,
+    "avgMl": 0
+   },
+   "intervals": {
+    "average": 2656,
+    "shortest": 2656,
+    "longest": 2656
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 48",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "21:34",
+     "amountMl": 227
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "03:52",
+     "amountMl": 288
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "16:49",
+     "amountMl": 197
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "03:58",
+     "amountMl": 202
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "06:05",
+     "amountMl": 45
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 959,
+    "avgMl": 192
+   },
+   "intervals": {
+    "average": 1048,
+    "shortest": 663,
+    "longest": 1446
+   },
+   "latestId": "pump-3"
+  },
+  {
+   "name": "random 49",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "00:12",
+     "amountMl": 301
+    }
+   ],
+   "summary": {
+    "count": 1,
+    "ml": 301,
+    "avgMl": 301
+   },
+   "intervals": null,
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 50",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-05",
+     "time": "11:15",
+     "amountMl": 160
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "01:15",
+     "amountMl": 376
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "12:04",
+     "amountMl": 70
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-04",
+     "time": "19:43",
+     "amountMl": 156
+    }
+   ],
+   "summary": {
+    "count": 4,
+    "ml": 762,
+    "avgMl": 191
+   },
+   "intervals": {
+    "average": 1904,
+    "shortest": 791,
+    "longest": 3988
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 51",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "15:51",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "11:58",
+     "amountMl": 79
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "07:31",
+     "amountMl": 20
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "13:34",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "06:18",
+     "amountMl": 338
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-03",
+     "time": "08:36",
+     "amountMl": 52
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "06:26",
+     "amountMl": 267
+    },
+    {
+     "id": "pump-7",
+     "date": "2026-01-03",
+     "time": "06:33",
+     "amountMl": 105
+    }
+   ],
+   "summary": {
+    "count": 8,
+    "ml": 861,
+    "avgMl": 108
+   },
+   "intervals": {
+    "average": 492,
+    "shortest": 65,
+    "longest": 1455
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 52",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-04",
+     "time": "03:41",
+     "amountMl": 233
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-05",
+     "time": "15:37",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "15:22",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "08:22",
+     "amountMl": 103
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "01:21",
+     "amountMl": 95
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "02:37",
+     "amountMl": 318
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-01",
+     "time": "04:02",
+     "amountMl": 80
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 829,
+    "avgMl": 118
+   },
+   "intervals": {
+    "average": 1103,
+    "shortest": 76,
+    "longest": 3300
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 53",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "08:04",
+     "amountMl": 184
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-02",
+     "time": "15:24",
+     "amountMl": 217
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "05:18",
+     "amountMl": 222
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-01",
+     "time": "00:45",
+     "amountMl": 347
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-01",
+     "time": "23:16",
+     "amountMl": 275
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 1245,
+    "avgMl": 249
+   },
+   "intervals": {
+    "average": 580,
+    "shortest": 166,
+    "longest": 968
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 54",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "05:53",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "09:10",
+     "amountMl": 218
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 218,
+    "avgMl": 109
+   },
+   "intervals": {
+    "average": 4517,
+    "shortest": 4517,
+    "longest": 4517
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 55",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "09:58",
+     "amountMl": 151
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "09:08",
+     "amountMl": 155
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-04",
+     "time": "06:04",
+     "amountMl": 277
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "12:49",
+     "amountMl": 317
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-04",
+     "time": "09:23",
+     "amountMl": 351
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "05:47",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 6,
+    "ml": 1251,
+    "avgMl": 209
+   },
+   "intervals": {
+    "average": 907,
+    "shortest": 15,
+    "longest": 3131
+   },
+   "latestId": "pump-4"
+  },
+  {
+   "name": "random 56",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "12:43",
+     "amountMl": 361
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-03",
+     "time": "15:06",
+     "amountMl": 325
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "18:47",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "09:54",
+     "amountMl": 168
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-03",
+     "time": "16:23",
+     "amountMl": 134
+    },
+    {
+     "id": "pump-5",
+     "date": "2026-01-01",
+     "time": "20:22",
+     "amountMl": 28
+    },
+    {
+     "id": "pump-6",
+     "date": "2026-01-03",
+     "time": "20:34",
+     "amountMl": 35
+    }
+   ],
+   "summary": {
+    "count": 7,
+    "ml": 1051,
+    "avgMl": 150
+   },
+   "intervals": {
+    "average": 482,
+    "shortest": 77,
+    "longest": 2252
+   },
+   "latestId": "pump-6"
+  },
+  {
+   "name": "random 57",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "06:25",
+     "amountMl": 304
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-04",
+     "time": "09:16",
+     "amountMl": 352
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-02",
+     "time": "00:46",
+     "amountMl": 0
+    },
+    {
+     "id": "pump-3",
+     "date": "2026-01-03",
+     "time": "06:11",
+     "amountMl": 42
+    },
+    {
+     "id": "pump-4",
+     "date": "2026-01-02",
+     "time": "11:30",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 5,
+    "ml": 698,
+    "avgMl": 140
+   },
+   "intervals": {
+    "average": 1123,
+    "shortest": 644,
+    "longest": 1625
+   },
+   "latestId": "pump-1"
+  },
+  {
+   "name": "random 58",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-01",
+     "time": "00:44",
+     "amountMl": 38
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "09:51",
+     "amountMl": 125
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-03",
+     "time": "23:19",
+     "amountMl": 0
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 163,
+    "avgMl": 54
+   },
+   "intervals": {
+    "average": 2118,
+    "shortest": 547,
+    "longest": 3688
+   },
+   "latestId": "pump-2"
+  },
+  {
+   "name": "random 59",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-03",
+     "time": "17:07",
+     "amountMl": 326
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "13:14",
+     "amountMl": 71
+    },
+    {
+     "id": "pump-2",
+     "date": "2026-01-01",
+     "time": "20:05",
+     "amountMl": 338
+    }
+   ],
+   "summary": {
+    "count": 3,
+    "ml": 735,
+    "avgMl": 245
+   },
+   "intervals": {
+    "average": 1557,
+    "shortest": 411,
+    "longest": 2702
+   },
+   "latestId": "pump-0"
+  },
+  {
+   "name": "random 60",
+   "entries": [
+    {
+     "id": "pump-0",
+     "date": "2026-01-02",
+     "time": "14:56",
+     "amountMl": 273
+    },
+    {
+     "id": "pump-1",
+     "date": "2026-01-01",
+     "time": "13:35",
+     "amountMl": 210
+    }
+   ],
+   "summary": {
+    "count": 2,
+    "ml": 483,
+    "avgMl": 242
+   },
+   "intervals": {
+    "average": 1521,
+    "shortest": 1521,
+    "longest": 1521
+   },
+   "latestId": "pump-0"
+  }
+ ]
+}

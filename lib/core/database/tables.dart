@@ -28,6 +28,24 @@ class FeedLogs extends Table {
   Set<Column> get primaryKey => {userId, id};
 }
 
+/// A copy of the server's `pump_logs`, kept like [FeedLogs].
+@DataClassName('PumpRow')
+@TableIndex(
+  name: 'pump_logs_user_date',
+  columns: {#userId, #loggedDate, #loggedTime},
+)
+class PumpLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get userId => text()();
+  TextColumn get loggedDate => text()();
+  TextColumn get loggedTime => text()();
+  IntColumn get amountMl => integer()();
+  IntColumn get createdAt => integer().map(const MicrosecondsConverter())();
+
+  @override
+  Set<Column> get primaryKey => {userId, id};
+}
+
 enum OutboxAction { save, delete }
 
 /// Changes the server doesn't have yet.

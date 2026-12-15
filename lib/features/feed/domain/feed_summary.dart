@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 
 part 'feed_summary.freezed.dart';
@@ -43,12 +44,5 @@ abstract class FeedSummary with _$FeedSummary {
 
 /// The newest feed. When two share a minute, the one that comes first wins,
 /// because lists are ordered with the last saved feed first.
-FeedEntry? latestFeed(Iterable<FeedEntry> entries) {
-  FeedEntry? latest;
-  for (final entry in entries) {
-    if (latest == null || entry.loggedAt.compareTo(latest.loggedAt) > 0) {
-      latest = entry;
-    }
-  }
-  return latest;
-}
+FeedEntry? latestFeed(Iterable<FeedEntry> entries) =>
+    latestLog(entries, (entry) => entry.loggedAt);
