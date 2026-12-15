@@ -40,7 +40,6 @@
   "intervalShortest": "Shortest",
   "intervalLongest": "Longest",
   "feedSummaryTitle": "Milk summary",
-  "feedSummaryCount": "Feeds",
   "feedSummaryTotal": "Bottle total",
   "feedSummaryAverage": "Bottle average",
   "feedIntervalTitle": "Time between feeds",
@@ -83,5 +82,19 @@
   "authErrorNetwork": "Can't connect. Check your internet, then try again.",
   "authErrorUnknown": "Something went wrong. Try again.",
   "accountTitle": "Account",
-  "accountSignOut": "Log out"
+  "accountSignOut": "Log out",
+  "today": "Today",
+  "periodLastDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "periodSpan": "Date range",
+  "periodChange": "Choose summary period",
+  "periodHint": "The totals below use this period.",
+  "feedCountToday": "feeds today",
+  "feedCountOnDay": "feeds on {date}",
+  "feedCountLastDays": "feeds in the last {count} days",
+  "feedCountSpan": "feeds {from} – {to}",
+  "chartEmpty": "Nothing logged in this period yet.",
+  "chartTapHint": "Tap a point to see that day's value.",
+  "feedChartTitle": "Daily feeds",
+  "feedChartHint": "Each point is one day. A higher point means more feeds logged that day.",
+  "feedChartPoint": "{count, plural, =1{1 feed} other{{count} feeds}} on {date}"
 }

@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/core/widgets/daily_chart.dart';
 import 'package:nurtory/core/widgets/day_strip.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
+import 'package:nurtory/core/widgets/period_picker.dart';
 import 'package:nurtory/core/widgets/stat_tile.dart';
 
 import '../../helpers/fake_sync_server.dart';
@@ -77,7 +79,7 @@ void main() {
     expect(find.text('Senin, 14 Desember 2026'), findsOneWidget);
     expect(find.text('3 catatan'), findsOneWidget);
     // Yesterday's 500 ml is not part of it.
-    expect(stat('3', 'Minum'), findsOneWidget);
+    expect(stat('3', 'minum hari ini'), findsOneWidget);
     expect(stat('240 ml', 'Total botol'), findsOneWidget);
     expect(stat('80 ml', 'Rata-rata botol'), findsOneWidget);
     expect(stat('0m', 'Menyusui'), findsOneWidget);
@@ -112,7 +114,147 @@ void main() {
     expect(inLastCard('Kemarin 08:00'), findsOneWidget);
     expect(find.text('0 catatan'), findsOneWidget);
     expect(find.text('Belum ada catatan pada tanggal ini.'), findsOneWidget);
-    expect(find.byType(StatTile), findsNothing);
+    // Still there, so a longer period can be chosen.
+    expect(stat('0', 'minum hari ini'), findsOneWidget);
+    expect(stat('–', 'Rata-rata botol'), findsOneWidget);
+    expect(find.text('Jarak antar minum'), findsNothing);
+  });
+
+  group('the summary period', () {
+    Future<void> choosePeriod(WidgetTester tester, String label) async {
+      await tester.tap(find.byType(PeriodPicker));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.ancestor(
+          of: find.text(label).last,
+          matching: find.byWidgetPredicate(
+            (widget) => widget is CheckedPopupMenuItem,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    void logWeek() {
+      bottle('2026-12-14', '08:00', 60);
+      bottle('2026-12-13', '20:00', 90);
+      // The first of the last 7 days.
+      bottle('2026-12-08', '07:00', 120);
+      // One day too early.
+      bottle('2026-12-07', '23:00', 500);
+    }
+
+    testWidgets('starts with the chosen day', (tester) async {
+      logWeek();
+      await openFeeds(tester);
+
+      expect(find.byTooltip('Pilih periode ringkasan'), findsOneWidget);
+      expect(find.text('Hari ini'), findsOneWidget);
+      expect(stat('1', 'minum hari ini'), findsOneWidget);
+      expect(find.text('Total di bawah memakai periode ini.'), findsNothing);
+    });
+
+    testWidgets('the last 7 days add up every feed in them', (tester) async {
+      logWeek();
+      await openFeeds(tester);
+
+      await choosePeriod(tester, '7 hari');
+
+      expect(stat('3', 'minum dalam 7 hari terakhir'), findsOneWidget);
+      expect(stat('270 ml', 'Total botol'), findsOneWidget);
+      expect(stat('90 ml', 'Rata-rata botol'), findsOneWidget);
+      // From 8 Dec 07:00 to 13 Dec 20:00, then to 14 Dec 08:00.
+      expect(stat('133j', 'Terpanjang'), findsOneWidget);
+      expect(stat('12j', 'Terpendek'), findsOneWidget);
+      expect(find.text('Total di bawah memakai periode ini.'), findsOneWidget);
+      // The history still shows the chosen day.
+      expect(find.text('1 catatan'), findsOneWidget);
+      expect(findLog('Sufor', '90 ml'), findsNothing);
+    });
+
+    testWidgets('one day has no chart', (tester) async {
+      logWeek();
+      await openFeeds(tester);
+
+      expect(find.byType(DailyChart), findsNothing);
+    });
+
+    testWidgets('a longer period counts the feeds of each day', (tester) async {
+      final semantics = tester.ensureSemantics();
+      logWeek();
+      await openFeeds(tester);
+
+      await choosePeriod(tester, '7 hari');
+
+      expect(find.text('Minum harian'), findsOneWidget);
+      final chart = tester.widget<DailyChart>(find.byType(DailyChart));
+      expect([for (final day in chart.days) day.value], [1, 0, 0, 0, 0, 1, 1]);
+      expect(chart.days.first.day, DateTime(2026, 12, 8));
+      expect(find.semantics.byLabel('1 minum pada Sen, 14 Des 2026'), findsOne);
+      semantics.dispose();
+    });
+
+    testWidgets('the last 30 days reach further back', (tester) async {
+      logWeek();
+      bottle('2026-11-15', '08:00', 40);
+      bottle('2026-11-14', '08:00', 40);
+      await openFeeds(tester);
+
+      await choosePeriod(tester, '30 hari');
+
+      expect(stat('5', 'minum dalam 30 hari terakhir'), findsOneWidget);
+      expect(stat('810 ml', 'Total botol'), findsOneWidget);
+    });
+
+    testWidgets('an empty day can still show a longer period', (tester) async {
+      bottle('2026-12-10', '08:00', 60);
+      await openFeeds(tester);
+
+      await choosePeriod(tester, '7 hari');
+
+      expect(stat('1', 'minum dalam 7 hari terakhir'), findsOneWidget);
+      expect(find.text('Belum ada catatan pada tanggal ini.'), findsOneWidget);
+    });
+
+    testWidgets('choosing a day goes back to that day', (tester) async {
+      logWeek();
+      await openFeeds(tester);
+      await choosePeriod(tester, '7 hari');
+
+      await tapDay(tester, 13);
+
+      expect(find.text('13 Des 2026'), findsOneWidget);
+      expect(stat('1', 'minum 13 Des 2026'), findsOneWidget);
+      expect(stat('90 ml', 'Total botol'), findsOneWidget);
+    });
+
+    testWidgets('a date range starts from the last week', (tester) async {
+      logWeek();
+      await openFeeds(tester);
+
+      await choosePeriod(tester, 'Rentang tanggal');
+      await tester.tap(find.text('Simpan'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.byType(PeriodPicker),
+          matching: find.text('8 Des – 14 Des 2026'),
+        ),
+        findsOneWidget,
+      );
+      expect(stat('3', 'minum 8 Des – 14 Des 2026'), findsOneWidget);
+    });
+
+    testWidgets('says the period in English', (tester) async {
+      logWeek();
+      await openFeeds(tester, phoneLocale: const Locale('en'));
+
+      await choosePeriod(tester, '7 days');
+
+      expect(stat('3', 'feeds in the last 7 days'), findsOneWidget);
+      expect(find.text('The totals below use this period.'), findsOneWidget);
+    });
   });
 
   testWidgets('only days with feeds have a dot', (tester) async {

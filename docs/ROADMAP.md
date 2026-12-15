@@ -37,7 +37,7 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [x] Layar: catatan terakhir, ringkasan, dan riwayat per hari
 - [x] Ubah, hapus, dan bagikan ke WhatsApp
 - [x] Peringatan keluar akun saat masih ada catatan yang belum terkirim
-- [ ] Ringkasan 7 hari, 30 hari, dan tanggal bebas, beserta grafik
+- [x] Ringkasan 7 hari, 30 hari, dan tanggal bebas, beserta grafik
 
 **Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web dengan akun contoh.
 
