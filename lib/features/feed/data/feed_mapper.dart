@@ -27,6 +27,18 @@ extension FeedRowToEntry on FeedRow {
       amountMl: amountMl,
     );
   }
+
+  /// Without `created_at`, which the server sets itself.
+  Map<String, Object?> toServer() => {
+    'id': id,
+    'user_id': userId,
+    'logged_date': loggedDate,
+    'logged_time': '$loggedTime:00',
+    'kind': kind,
+    'side': side,
+    'duration_min': durationMin,
+    'amount_ml': amountMl,
+  };
 }
 
 extension FeedEntryToRow on FeedEntry {

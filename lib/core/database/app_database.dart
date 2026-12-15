@@ -19,7 +19,14 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) await migrator.addColumn(outbox, outbox.rejection);
+    },
+  );
 
   /// Queues a change for the server, replacing an older one to the same log.
   ///

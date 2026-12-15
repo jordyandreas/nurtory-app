@@ -45,6 +45,10 @@ class Outbox extends Table {
   TextColumn get logId => text()();
   TextColumn get action => textEnum<OutboxAction>()();
 
+  /// Why the server refused this change, or null while it waits to be sent.
+  /// Changing the log again puts it back in the queue.
+  TextColumn get rejection => text().nullable()();
+
   @override
   List<Set<Column>> get uniqueKeys => [
     {userId, logTable, logId},

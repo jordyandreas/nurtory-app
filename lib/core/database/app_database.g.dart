@@ -630,6 +630,17 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
         type: DriftSqlType.string,
         requiredDuringInsert: true,
       ).withConverter<OutboxAction>($OutboxTable.$converteraction);
+  static const VerificationMeta _rejectionMeta = const VerificationMeta(
+    'rejection',
+  );
+  @override
+  late final GeneratedColumn<String> rejection = GeneratedColumn<String>(
+    'rejection',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     sequence,
@@ -637,6 +648,7 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
     logTable,
     logId,
     action,
+    rejection,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -680,6 +692,12 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
     } else if (isInserting) {
       context.missing(_logIdMeta);
     }
+    if (data.containsKey('rejection')) {
+      context.handle(
+        _rejectionMeta,
+        rejection.isAcceptableOrUnknown(data['rejection']!, _rejectionMeta),
+      );
+    }
     return context;
   }
 
@@ -715,6 +733,10 @@ class $OutboxTable extends Outbox with TableInfo<$OutboxTable, OutboxEntry> {
           data['${effectivePrefix}action'],
         )!,
       ),
+      rejection: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}rejection'],
+      ),
     );
   }
 
@@ -735,12 +757,17 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
   final String logTable;
   final String logId;
   final OutboxAction action;
+
+  /// Why the server refused this change, or null while it waits to be sent.
+  /// Changing the log again puts it back in the queue.
+  final String? rejection;
   const OutboxEntry({
     required this.sequence,
     required this.userId,
     required this.logTable,
     required this.logId,
     required this.action,
+    this.rejection,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -754,6 +781,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
         $OutboxTable.$converteraction.toSql(action),
       );
     }
+    if (!nullToAbsent || rejection != null) {
+      map['rejection'] = Variable<String>(rejection);
+    }
     return map;
   }
 
@@ -764,6 +794,9 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       logTable: Value(logTable),
       logId: Value(logId),
       action: Value(action),
+      rejection: rejection == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rejection),
     );
   }
 
@@ -780,6 +813,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       action: $OutboxTable.$converteraction.fromJson(
         serializer.fromJson<String>(json['action']),
       ),
+      rejection: serializer.fromJson<String?>(json['rejection']),
     );
   }
   @override
@@ -793,6 +827,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       'action': serializer.toJson<String>(
         $OutboxTable.$converteraction.toJson(action),
       ),
+      'rejection': serializer.toJson<String?>(rejection),
     };
   }
 
@@ -802,12 +837,14 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
     String? logTable,
     String? logId,
     OutboxAction? action,
+    Value<String?> rejection = const Value.absent(),
   }) => OutboxEntry(
     sequence: sequence ?? this.sequence,
     userId: userId ?? this.userId,
     logTable: logTable ?? this.logTable,
     logId: logId ?? this.logId,
     action: action ?? this.action,
+    rejection: rejection.present ? rejection.value : this.rejection,
   );
   OutboxEntry copyWithCompanion(OutboxCompanion data) {
     return OutboxEntry(
@@ -816,6 +853,7 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
       logTable: data.logTable.present ? data.logTable.value : this.logTable,
       logId: data.logId.present ? data.logId.value : this.logId,
       action: data.action.present ? data.action.value : this.action,
+      rejection: data.rejection.present ? data.rejection.value : this.rejection,
     );
   }
 
@@ -826,13 +864,15 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           ..write('userId: $userId, ')
           ..write('logTable: $logTable, ')
           ..write('logId: $logId, ')
-          ..write('action: $action')
+          ..write('action: $action, ')
+          ..write('rejection: $rejection')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(sequence, userId, logTable, logId, action);
+  int get hashCode =>
+      Object.hash(sequence, userId, logTable, logId, action, rejection);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -841,7 +881,8 @@ class OutboxEntry extends DataClass implements Insertable<OutboxEntry> {
           other.userId == this.userId &&
           other.logTable == this.logTable &&
           other.logId == this.logId &&
-          other.action == this.action);
+          other.action == this.action &&
+          other.rejection == this.rejection);
 }
 
 class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
@@ -850,12 +891,14 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
   final Value<String> logTable;
   final Value<String> logId;
   final Value<OutboxAction> action;
+  final Value<String?> rejection;
   const OutboxCompanion({
     this.sequence = const Value.absent(),
     this.userId = const Value.absent(),
     this.logTable = const Value.absent(),
     this.logId = const Value.absent(),
     this.action = const Value.absent(),
+    this.rejection = const Value.absent(),
   });
   OutboxCompanion.insert({
     this.sequence = const Value.absent(),
@@ -863,6 +906,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
     required String logTable,
     required String logId,
     required OutboxAction action,
+    this.rejection = const Value.absent(),
   }) : userId = Value(userId),
        logTable = Value(logTable),
        logId = Value(logId),
@@ -873,6 +917,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
     Expression<String>? logTable,
     Expression<String>? logId,
     Expression<String>? action,
+    Expression<String>? rejection,
   }) {
     return RawValuesInsertable({
       if (sequence != null) 'sequence': sequence,
@@ -880,6 +925,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
       if (logTable != null) 'log_table': logTable,
       if (logId != null) 'log_id': logId,
       if (action != null) 'action': action,
+      if (rejection != null) 'rejection': rejection,
     });
   }
 
@@ -889,6 +935,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
     Value<String>? logTable,
     Value<String>? logId,
     Value<OutboxAction>? action,
+    Value<String?>? rejection,
   }) {
     return OutboxCompanion(
       sequence: sequence ?? this.sequence,
@@ -896,6 +943,7 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
       logTable: logTable ?? this.logTable,
       logId: logId ?? this.logId,
       action: action ?? this.action,
+      rejection: rejection ?? this.rejection,
     );
   }
 
@@ -919,6 +967,9 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
         $OutboxTable.$converteraction.toSql(action.value),
       );
     }
+    if (rejection.present) {
+      map['rejection'] = Variable<String>(rejection.value);
+    }
     return map;
   }
 
@@ -929,7 +980,8 @@ class OutboxCompanion extends UpdateCompanion<OutboxEntry> {
           ..write('userId: $userId, ')
           ..write('logTable: $logTable, ')
           ..write('logId: $logId, ')
-          ..write('action: $action')
+          ..write('action: $action, ')
+          ..write('rejection: $rejection')
           ..write(')'))
         .toString();
   }
@@ -1245,6 +1297,7 @@ typedef $$OutboxTableCreateCompanionBuilder = OutboxCompanion Function({
   required String logTable,
   required String logId,
   required OutboxAction action,
+  Value<String?> rejection,
 });
 typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
   Value<int> sequence,
@@ -1252,6 +1305,7 @@ typedef $$OutboxTableUpdateCompanionBuilder = OutboxCompanion Function({
   Value<String> logTable,
   Value<String> logId,
   Value<OutboxAction> action,
+  Value<String?> rejection,
 });
 
 class $$OutboxTableFilterComposer
@@ -1288,6 +1342,11 @@ class $$OutboxTableFilterComposer
     column: $table.action,
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
+
+  ColumnFilters<String> get rejection => $composableBuilder(
+    column: $table.rejection,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$OutboxTableOrderingComposer
@@ -1323,6 +1382,11 @@ class $$OutboxTableOrderingComposer
     column: $table.action,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get rejection => $composableBuilder(
+    column: $table.rejection,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxTableAnnotationComposer
@@ -1348,6 +1412,9 @@ class $$OutboxTableAnnotationComposer
 
   GeneratedColumnWithTypeConverter<OutboxAction, String> get action =>
       $composableBuilder(column: $table.action, builder: (column) => column);
+
+  GeneratedColumn<String> get rejection =>
+      $composableBuilder(column: $table.rejection, builder: (column) => column);
 }
 
 class $$OutboxTableTableManager
@@ -1386,12 +1453,14 @@ class $$OutboxTableTableManager
                 Value<String> logTable = const Value.absent(),
                 Value<String> logId = const Value.absent(),
                 Value<OutboxAction> action = const Value.absent(),
+                Value<String?> rejection = const Value.absent(),
               }) => OutboxCompanion(
                 sequence: sequence,
                 userId: userId,
                 logTable: logTable,
                 logId: logId,
                 action: action,
+                rejection: rejection,
               ),
           createCompanionCallback:
               ({
@@ -1400,12 +1469,14 @@ class $$OutboxTableTableManager
                 required String logTable,
                 required String logId,
                 required OutboxAction action,
+                Value<String?> rejection = const Value.absent(),
               }) => OutboxCompanion.insert(
                 sequence: sequence,
                 userId: userId,
                 logTable: logTable,
                 logId: logId,
                 action: action,
+                rejection: rejection,
               ),
           withReferenceMapper: (p0) => p0
               .map(

@@ -1,3 +1,4 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nurtory/core/database/app_database.dart';
@@ -49,5 +50,42 @@ void main() {
     final outbox = await database.select(database.outbox).get();
     expect(feeds.map((row) => row.userId), ['user-2']);
     expect(outbox.map((row) => row.userId), ['user-2']);
+  });
+
+  test('updating from version 1 keeps the waiting changes', () async {
+    await database.close();
+    final old = AppDatabase(
+      NativeDatabase.memory(
+        setup: (raw) => raw
+          ..execute('''
+            CREATE TABLE feed_logs (
+              id TEXT NOT NULL, user_id TEXT NOT NULL,
+              logged_date TEXT NOT NULL, logged_time TEXT NOT NULL,
+              kind TEXT NOT NULL, side TEXT, duration_min INTEGER,
+              amount_ml INTEGER, created_at INTEGER NOT NULL,
+              PRIMARY KEY (user_id, id)
+            )''')
+          ..execute('''
+            CREATE TABLE outbox (
+              sequence INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+              user_id TEXT NOT NULL, log_table TEXT NOT NULL,
+              log_id TEXT NOT NULL, "action" TEXT NOT NULL,
+              UNIQUE (user_id, log_table, log_id)
+            )''')
+          ..execute('''
+            INSERT INTO outbox (user_id, log_table, log_id, "action")
+            VALUES ('user-1', 'feed_logs', 'a', 'save')''')
+          ..userVersion = 1,
+      ),
+    );
+    addTearDown(old.close);
+
+    expect((await old.select(old.outbox).getSingle()).logId, 'a');
+
+    // Reading a missing column gives null, so only writing proves it is there.
+    await old
+        .update(old.outbox)
+        .write(const OutboxCompanion(rejection: Value('refused')));
+    expect((await old.select(old.outbox).getSingle()).rejection, 'refused');
   });
 }

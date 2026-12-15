@@ -83,9 +83,9 @@ Sinkronisasi (latar belakang)
    - Antrean tidak menyimpan isi catatan. Yang dikirim adalah isi baris lokal saat itu.
    - Perubahan baru selalu mendapat nomor baru. Setelah kirim berhasil, yang dihapus hanya nomor yang tadi dikirim, jadi perubahan yang dibuat saat pengiriman berjalan tetap ada di antrean.
 2. Simpan memakai `upsert`, hapus memakai `delete` berdasarkan `id`.
-3. Gangguan jaringan: coba lagi dengan jeda yang makin panjang.
-4. Ditolak server (misalnya melanggar aturan tabel): tandai gagal, lanjutkan antrean, dan tampilkan ke pengguna.
-5. Sesi habis: hentikan antrean sampai pengguna login lagi.
+3. Gangguan jaringan atau server: coba lagi setelah 2 detik, lalu jedanya dilipatgandakan sampai paling lama 5 menit. Jeda ini hanya di memori, jadi membuka ulang app langsung mencoba lagi.
+4. Ditolak server (misalnya melanggar aturan tabel): simpan alasannya, lanjutkan antrean, dan tampilkan ke pengguna. Catatan itu dikirim lagi setelah diubah.
+5. Sesi habis: hentikan antrean sampai pengguna login lagi. Sebelum setiap kiriman, app memastikan akun yang login adalah pemilik catatan.
 
 **Tarik (pull)**
 1. Ambil semua baris per halaman, urut tanggal, jam, `created_at`, lalu `id`, semuanya menurun.

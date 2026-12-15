@@ -8,6 +8,8 @@ import 'package:nurtory/features/auth/domain/auth_failure.dart';
 import 'package:nurtory/features/auth/domain/auth_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../helpers/fake_session.dart';
+
 /// Runs the real Supabase client against a fake server.
 void main() {
   late Future<http.Response> Function(http.Request) server;
@@ -19,34 +21,6 @@ void main() {
     status,
     headers: {'content-type': 'application/json'},
   );
-
-  String fakeToken() {
-    String part(Object value) =>
-        base64Url.encode(utf8.encode(jsonEncode(value))).replaceAll('=', '');
-    final expiry = DateTime.now().add(const Duration(hours: 1));
-    return [
-      part({'alg': 'HS256', 'typ': 'JWT'}),
-      part({'sub': 'user-1', 'exp': expiry.millisecondsSinceEpoch ~/ 1000}),
-      'c2lnbmF0dXJl',
-    ].join('.');
-  }
-
-  final user = {
-    'id': 'user-1',
-    'aud': 'authenticated',
-    'email': 'sample@example.com',
-    'created_at': '2026-01-01T00:00:00Z',
-    'app_metadata': <String, Object>{},
-    'user_metadata': <String, Object>{},
-  };
-
-  Map<String, Object> session() => {
-    'access_token': fakeToken(),
-    'token_type': 'bearer',
-    'expires_in': 3600,
-    'refresh_token': 'refresh',
-    'user': user,
-  };
 
   setUp(() {
     requests = [];
@@ -70,7 +44,7 @@ void main() {
       repository.signUp(email: 'sample@example.com', password: 'secret1');
 
   test('signing in gives the current user', () async {
-    server = (_) async => json(session());
+    server = (_) async => json(fakeSession());
 
     await signIn();
 
@@ -79,14 +53,14 @@ void main() {
   });
 
   test('signing up signs in when no confirmation is needed', () async {
-    server = (_) async => json(session());
+    server = (_) async => json(fakeSession());
 
     expect(await signUp(), SignUpResult.signedIn);
     expect(repository.currentUser, isNotNull);
   });
 
   test('signing up can ask to confirm the email first', () async {
-    server = (_) async => json(user);
+    server = (_) async => json(fakeUser());
 
     expect(await signUp(), SignUpResult.confirmEmail);
     expect(repository.currentUser, isNull);
@@ -117,7 +91,7 @@ void main() {
   });
 
   test('signs out on this phone only', () async {
-    server = (_) async => json(session());
+    server = (_) async => json(fakeSession());
     await signIn();
 
     await repository.signOut();
@@ -128,7 +102,7 @@ void main() {
   });
 
   test('signs out while offline', () async {
-    server = (_) async => json(session());
+    server = (_) async => json(fakeSession());
     await signIn();
     server = (_) => throw http.ClientException('offline');
 
