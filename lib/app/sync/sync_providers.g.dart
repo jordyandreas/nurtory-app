@@ -48,7 +48,7 @@ final class SyncServerProvider
   }
 }
 
-String _$syncServerHash() => r'81c0896050bbddc6effc9c198f0bb17758d85086';
+String _$syncServerHash() => r'46a161813f940cdf21b22693cb100c334f72a4f5';
 
 /// Syncs the signed-in account while the app is open, and again each time the
 /// user comes back to it. Another account gets another worker.
