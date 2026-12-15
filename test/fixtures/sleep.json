@@ -1,0 +1,9533 @@
+{
+ "lists": [
+  {
+   "name": "no moments",
+   "entries": [],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one sleep",
+   "entries": [
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "13:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "s",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 1051,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 1980,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 3540,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a nap",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-11",
+     "time": "14:30",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "13:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "w": 90
+   },
+   "minutesByDay": {
+    "2026-01-11": 90
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "w": 90
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      90
+     ],
+     "summary": {
+      "count": 1,
+      "total": 90,
+      "longest": 90,
+      "average": 90
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      90
+     ],
+     "summary": {
+      "count": 1,
+      "total": 90,
+      "longest": 90,
+      "average": 90
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a night across midnight",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-12",
+     "time": "06:15",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "20:45",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "w": 570
+   },
+   "minutesByDay": {
+    "2026-01-11": 195,
+    "2026-01-12": 375
+   },
+   "rows": {
+    "untilMidnight": {
+     "s": 195
+    },
+    "onWakeDay": {
+     "w": 375
+    },
+    "crossedMidnight": [
+     "w"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      195
+     ],
+     "summary": {
+      "count": 1,
+      "total": 195,
+      "longest": 195,
+      "average": 195
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      375
+     ],
+     "summary": {
+      "count": 1,
+      "total": 375,
+      "longest": 375,
+      "average": 375
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      570
+     ],
+     "summary": {
+      "count": 1,
+      "total": 570,
+      "longest": 570,
+      "average": 570
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      16,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a wake without a sleep",
+   "entries": [
+    {
+     "id": "w2",
+     "date": "2026-01-11",
+     "time": "16:00",
+     "kind": "wake"
+    },
+    {
+     "id": "w1",
+     "date": "2026-01-11",
+     "time": "09:00",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two sleeps in a row pair the later one",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-11",
+     "time": "15:00",
+     "kind": "wake"
+    },
+    {
+     "id": "s2",
+     "date": "2026-01-11",
+     "time": "14:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "s1",
+     "date": "2026-01-11",
+     "time": "12:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "w": 60
+   },
+   "minutesByDay": {
+    "2026-01-11": 60
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "w": 60
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      60
+     ],
+     "summary": {
+      "count": 1,
+      "total": 60,
+      "longest": 60,
+      "average": 60
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      60
+     ],
+     "summary": {
+      "count": 1,
+      "total": 60,
+      "longest": 60,
+      "average": 60
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "exactly 24 hours still counts",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-12",
+     "time": "08:00",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "w": 1440
+   },
+   "minutesByDay": {
+    "2026-01-11": 960,
+    "2026-01-12": 480
+   },
+   "rows": {
+    "untilMidnight": {
+     "s": 960
+    },
+    "onWakeDay": {
+     "w": 480
+    },
+    "crossedMidnight": [
+     "w"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      960
+     ],
+     "summary": {
+      "count": 1,
+      "total": 960,
+      "longest": 960,
+      "average": 960
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      480
+     ],
+     "summary": {
+      "count": 1,
+      "total": 480,
+      "longest": 480,
+      "average": 480
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1440
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1440,
+      "longest": 1440,
+      "average": 1440
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a minute over 24 hours does not",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-12",
+     "time": "08:01",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      839,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a sleep and a wake in the same minute",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a wake saved before a sleep in the same minute",
+   "entries": [
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "w",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "s",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 1351,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 2280,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 3840,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a wake saved right after a sleep of the same minute",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "wake"
+    },
+    {
+     "id": "s2",
+     "date": "2026-01-11",
+     "time": "08:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "s1",
+     "date": "2026-01-11",
+     "time": "07:00",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two midnights are always over 24 hours",
+   "entries": [
+    {
+     "id": "w",
+     "date": "2026-01-13",
+     "time": "00:30",
+     "kind": "wake"
+    },
+    {
+     "id": "s",
+     "date": "2026-01-11",
+     "time": "23:30",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 1",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "04:09",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "23:16",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 249
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 293
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 1582,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 2511,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 4071,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 2",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "22:28",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "13:45",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "20:52",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "18:09",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "17:14",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 163
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1532,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 3",
+   "entries": [
+    {
+     "id": "moment-7",
+     "date": "2026-01-13",
+     "time": "15:55",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "12:12",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "09:07",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "03:11",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "18:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-11",
+     "time": "22:47",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "05:45",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "02:25",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-4": 356
+   },
+   "minutesByDay": {
+    "2026-01-13": 356
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-4": 356
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 73
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 1080
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      356
+     ],
+     "summary": {
+      "count": 1,
+      "total": 356,
+      "longest": 356,
+      "average": 356
+     },
+     "awake": 1376
+    }
+   ],
+   "activeId": "moment-7",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 485,
+     "ongoingSleep": [
+      0,
+      0,
+      485
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 4",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "17:05",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-13",
+     "time": "07:59",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "05:49",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "03:14",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "21:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "14:22",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "19:15",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-10",
+     "time": "02:50",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      415
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 5",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "21:59",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "10:33",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "14:19",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "12:38",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "08:11",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "23:11",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-10",
+     "time": "12:29",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-1": 101,
+    "moment-5": 642
+   },
+   "minutesByDay": {
+    "2026-01-10": 642,
+    "2026-01-12": 101
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-1": 101,
+     "moment-5": 642
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 491
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      101
+     ],
+     "summary": {
+      "count": 1,
+      "total": 101,
+      "longest": 101,
+      "average": 101
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      642,
+      101
+     ],
+     "summary": {
+      "count": 2,
+      "total": 743,
+      "longest": 642,
+      "average": 372
+     },
+     "awake": 1226
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 121,
+     "ongoingSleep": [
+      0,
+      0,
+      121
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 6",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "07:45",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "06:16",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 855,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2415,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 7",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "20:10",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "09:17",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-13",
+     "time": "01:09",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "00:54",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "18:04",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-12",
+     "time": "02:18",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "18:39",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "09:41",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "07:22",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-11",
+     "time": "03:24",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-7": 15,
+    "moment-8": 139,
+    "moment-9": 459
+   },
+   "minutesByDay": {
+    "2026-01-11": 460,
+    "2026-01-12": 138,
+    "2026-01-13": 15
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 321
+    },
+    "onWakeDay": {
+     "moment-7": 15,
+     "moment-8": 139,
+     "moment-9": 138
+    },
+    "crossedMidnight": [
+     "moment-9"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      139,
+      321
+     ],
+     "summary": {
+      "count": 2,
+      "total": 460,
+      "longest": 321,
+      "average": 230
+     },
+     "awake": 776
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      138
+     ],
+     "summary": {
+      "count": 1,
+      "total": 138,
+      "longest": 138,
+      "average": 138
+     },
+     "awake": 946
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      139,
+      459,
+      15
+     ],
+     "summary": {
+      "count": 3,
+      "total": 613,
+      "longest": 459,
+      "average": 204
+     },
+     "awake": 2210
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 230,
+     "ongoingSleep": [
+      0,
+      0,
+      230
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 8",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "01:22",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "10:37",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "08:52",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 9",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "07:40",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "19:29",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "13:43",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "10:04",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-3",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 860,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2420,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 10",
+   "entries": [
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "15:24",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-13",
+     "time": "08:33",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "05:07",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "17:32",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "04:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "22:28",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "08:39",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "07:04",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "20:20",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-2": 695,
+    "moment-5": 383,
+    "moment-6": 644
+   },
+   "minutesByDay": {
+    "2026-01-10": 220,
+    "2026-01-11": 516,
+    "2026-01-12": 679,
+    "2026-01-13": 307
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 388,
+     "moment-1": 92,
+     "moment-3": 220
+    },
+    "onWakeDay": {
+     "moment-2": 307,
+     "moment-5": 291,
+     "moment-6": 424
+    },
+    "crossedMidnight": [
+     "moment-2",
+     "moment-5",
+     "moment-6"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      424,
+      92
+     ],
+     "summary": {
+      "count": 2,
+      "total": 516,
+      "longest": 424,
+      "average": 258
+     },
+     "awake": 829
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      291,
+      388
+     ],
+     "summary": {
+      "count": 2,
+      "total": 679,
+      "longest": 388,
+      "average": 340
+     },
+     "awake": 761
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      644,
+      383,
+      695
+     ],
+     "summary": {
+      "count": 3,
+      "total": 1722,
+      "longest": 695,
+      "average": 574
+     },
+     "awake": 1590
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      516
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 11",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "11:16",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "10:20",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "21:57",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "08:56",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "06:17",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "03:23",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "05:34",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 1309
+   },
+   "minutesByDay": {
+    "2026-01-10": 1106,
+    "2026-01-11": 203
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-4": 1106
+    },
+    "onWakeDay": {
+     "moment-0": 203
+    },
+    "crossedMidnight": [
+     "moment-0"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      203
+     ],
+     "summary": {
+      "count": 1,
+      "total": 203,
+      "longest": 203,
+      "average": 203
+     },
+     "awake": 159
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1309
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1309,
+      "longest": 1309,
+      "average": 1309
+     },
+     "awake": 215
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 764,
+     "ongoingSleep": [
+      0,
+      0,
+      764
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 12",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "09:16",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "04:24",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 884,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 13",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "18:31",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "11:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "05:36",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-1": 326
+   },
+   "minutesByDay": {
+    "2026-01-10": 326
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-1": 326
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      326
+     ],
+     "summary": {
+      "count": 1,
+      "total": 326,
+      "longest": 326,
+      "average": 326
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      329,
+      391,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 14",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "23:35",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-13",
+     "time": "10:54",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "08:14",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "13:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "17:15",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "13:26",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "02:21",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 761,
+    "moment-3": 229
+   },
+   "minutesByDay": {
+    "2026-01-11": 229,
+    "2026-01-13": 761
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 761,
+     "moment-3": 229
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      229
+     ],
+     "summary": {
+      "count": 1,
+      "total": 229,
+      "longest": 229,
+      "average": 229
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 609
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      229,
+      761
+     ],
+     "summary": {
+      "count": 2,
+      "total": 990,
+      "longest": 761,
+      "average": 495
+     },
+     "awake": 1103
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 15",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "03:46",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "17:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "21:12",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "12:10",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "08:58",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-4": 1190
+   },
+   "minutesByDay": {
+    "2026-01-11": 168,
+    "2026-01-12": 1022
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-1": 168
+    },
+    "onWakeDay": {
+     "moment-4": 1022
+    },
+    "crossedMidnight": [
+     "moment-4"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      168
+     ],
+     "summary": {
+      "count": 1,
+      "total": 168,
+      "longest": 168,
+      "average": 168
+     },
+     "awake": 542
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      1022
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1022,
+      "longest": 1022,
+      "average": 1022
+     },
+     "awake": 418
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1190
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1190,
+      "longest": 1190,
+      "average": 1190
+     },
+     "awake": 1186
+    }
+   ],
+   "activeId": "moment-3",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1214,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 16",
+   "entries": [
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "19:21",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "02:19",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "15:03",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "21:39",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "14:32",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-4",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 279,
+     "ongoingSleep": [
+      0,
+      0,
+      279
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 17",
+   "entries": [
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "23:14",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-13",
+     "time": "22:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "10:22",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-13",
+     "time": "05:38",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-12",
+     "time": "21:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-12",
+     "time": "05:19",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "15:18",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "14:06",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "09:50",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "06:39",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-7": 841,
+    "moment-9": 700
+   },
+   "minutesByDay": {
+    "2026-01-11": 522,
+    "2026-01-12": 319,
+    "2026-01-13": 700
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-3": 522
+    },
+    "onWakeDay": {
+     "moment-7": 319,
+     "moment-9": 700
+    },
+    "crossedMidnight": [
+     "moment-7"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      522
+     ],
+     "summary": {
+      "count": 1,
+      "total": 522,
+      "longest": 522,
+      "average": 522
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      319
+     ],
+     "summary": {
+      "count": 1,
+      "total": 319,
+      "longest": 319,
+      "average": 319
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      841,
+      700
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1541,
+      "longest": 841,
+      "average": 771
+     },
+     "awake": 356
+    }
+   ],
+   "activeId": "moment-4",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 46,
+     "ongoingSleep": [
+      0,
+      0,
+      46
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 18",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "13:12",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "13:01",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "03:13",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "07:20",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-2": 588
+   },
+   "minutesByDay": {
+    "2026-01-12": 588
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-2": 588
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      588
+     ],
+     "summary": {
+      "count": 1,
+      "total": 588,
+      "longest": 588,
+      "average": 588
+     },
+     "awake": 11
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      588
+     ],
+     "summary": {
+      "count": 1,
+      "total": 588,
+      "longest": 588,
+      "average": 588
+     },
+     "awake": 11
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 528,
+     "ongoingSleep": [
+      0,
+      528,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2088,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 19",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "10:38",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "14:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "12:59",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "03:46",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-1": 553
+   },
+   "minutesByDay": {
+    "2026-01-10": 553
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-1": 553
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 638
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      553
+     ],
+     "summary": {
+      "count": 1,
+      "total": 553,
+      "longest": 553,
+      "average": 553
+     },
+     "awake": 1236
+    }
+   ],
+   "activeId": "moment-3",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 1193,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 2122,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 3682,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 20",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "15:26",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "15:23",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "09:05",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "08:12",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "23:50",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "02:43",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "01:08",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-10",
+     "time": "22:08",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-10",
+     "time": "22:06",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "21:13",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-7": 180
+   },
+   "minutesByDay": {
+    "2026-01-10": 112,
+    "2026-01-11": 68
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-6": 112
+    },
+    "onWakeDay": {
+     "moment-7": 68
+    },
+    "crossedMidnight": [
+     "moment-7"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      68
+     ],
+     "summary": {
+      "count": 1,
+      "total": 68,
+      "longest": 68,
+      "average": 68
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 378
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      180
+     ],
+     "summary": {
+      "count": 1,
+      "total": 180,
+      "longest": 180,
+      "average": 180
+     },
+     "awake": 380
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 514,
+     "ongoingSleep": [
+      0,
+      0,
+      514
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 21",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-12",
+     "time": "20:56",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "04:06",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "00:52",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "17:59",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "14:23",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "07:11",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "14:27",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "03:05",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "01:16",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-1": 1004,
+    "moment-8": 216
+   },
+   "minutesByDay": {
+    "2026-01-10": 573,
+    "2026-01-11": 647
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 573
+    },
+    "onWakeDay": {
+     "moment-1": 431,
+     "moment-8": 216
+    },
+    "crossedMidnight": [
+     "moment-1"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      431,
+      216
+     ],
+     "summary": {
+      "count": 2,
+      "total": 647,
+      "longest": 431,
+      "average": 324
+     },
+     "awake": 432
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 194
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1004,
+      216
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1220,
+      "longest": 1004,
+      "average": 610
+     },
+     "awake": 626
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 64,
+     "ongoingSleep": [
+      0,
+      64,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1624,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 22",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "13:07",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "07:01",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "04:50",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "17:57",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "06:21",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-11",
+     "time": "12:35",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-0": 696
+   },
+   "minutesByDay": {
+    "2026-01-12": 696
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 696
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 685
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      696
+     ],
+     "summary": {
+      "count": 1,
+      "total": 696,
+      "longest": 696,
+      "average": 696
+     },
+     "awake": 381
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      696
+     ],
+     "summary": {
+      "count": 1,
+      "total": 696,
+      "longest": 696,
+      "average": 696
+     },
+     "awake": 1432
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 653,
+     "ongoingSleep": [
+      0,
+      0,
+      653
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 23",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "12:40",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "18:53",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "13:10",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "17:44",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-2": 343
+   },
+   "minutesByDay": {
+    "2026-01-11": 343
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-2": 343
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      343
+     ],
+     "summary": {
+      "count": 1,
+      "total": 343,
+      "longest": 343,
+      "average": 343
+     },
+     "awake": 307
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 760
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      343
+     ],
+     "summary": {
+      "count": 1,
+      "total": 343,
+      "longest": 343,
+      "average": 343
+     },
+     "awake": 1067
+    }
+   ],
+   "activeId": "moment-3",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 560,
+     "ongoingSleep": [
+      0,
+      560,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2120,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 24",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "17:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "08:23",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "20:45",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "23:05",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "21:27",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "11:49",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "10:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "07:14",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "00:36",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-10",
+     "time": "04:40",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-0": 572,
+    "moment-5": 1300,
+    "moment-6": 221
+   },
+   "minutesByDay": {
+    "2026-01-11": 276,
+    "2026-01-12": 1245,
+    "2026-01-13": 572
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-1": 55
+    },
+    "onWakeDay": {
+     "moment-0": 572,
+     "moment-5": 1245,
+     "moment-6": 221
+    },
+    "crossedMidnight": [
+     "moment-5"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      221,
+      55
+     ],
+     "summary": {
+      "count": 2,
+      "total": 276,
+      "longest": 221,
+      "average": 138
+     },
+     "awake": 452
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      1245
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1245,
+      "longest": 1245,
+      "average": 1245
+     },
+     "awake": 195
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      221,
+      1300,
+      572
+     ],
+     "summary": {
+      "count": 3,
+      "total": 2093,
+      "longest": 1300,
+      "average": 698
+     },
+     "awake": 1150
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      365
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 25",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "13:21",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "07:32",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "21:18",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 614
+   },
+   "minutesByDay": {
+    "2026-01-10": 162,
+    "2026-01-11": 452
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-2": 162
+    },
+    "onWakeDay": {
+     "moment-0": 452
+    },
+    "crossedMidnight": [
+     "moment-0"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      452
+     ],
+     "summary": {
+      "count": 1,
+      "total": 452,
+      "longest": 452,
+      "average": 452
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      614
+     ],
+     "summary": {
+      "count": 1,
+      "total": 614,
+      "longest": 614,
+      "average": 614
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 519,
+     "ongoingSleep": [
+      0,
+      519,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2079,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 26",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "06:35",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "14:54",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "09:00",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "22:24",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "16:14",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-10",
+     "time": "21:19",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "20:41",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-10",
+     "time": "02:47",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-4": 370
+   },
+   "minutesByDay": {
+    "2026-01-11": 370
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-4": 370
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      370
+     ],
+     "summary": {
+      "count": 1,
+      "total": 370,
+      "longest": 370,
+      "average": 370
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 354
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      370
+     ],
+     "summary": {
+      "count": 1,
+      "total": 370,
+      "longest": 370,
+      "average": 370
+     },
+     "awake": 392
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1045,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 27",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "09:16",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-12",
+     "time": "09:09",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "05:30",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "04:20",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "02:52",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "15:59",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "15:41",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "07:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "04:53",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "04:16",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-0": 7,
+    "moment-7": 70
+   },
+   "minutesByDay": {
+    "2026-01-11": 70,
+    "2026-01-12": 7
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 7,
+     "moment-7": 70
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      70
+     ],
+     "summary": {
+      "count": 1,
+      "total": 70,
+      "longest": 70,
+      "average": 70
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      7
+     ],
+     "summary": {
+      "count": 1,
+      "total": 7,
+      "longest": 7,
+      "average": 7
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      70,
+      7
+     ],
+     "summary": {
+      "count": 2,
+      "total": 77,
+      "longest": 70,
+      "average": 39
+     },
+     "awake": 18
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      764,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 28",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "22:27",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "22:25",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "12:18",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 93,
+     "ongoingSleep": [
+      0,
+      0,
+      93
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 29",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "17:46",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "09:25",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 374,
+     "ongoingSleep": [
+      0,
+      0,
+      374
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 30",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "07:20",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "15:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "05:54",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "18:18",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "12:22",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 601,
+    "moment-4": 356
+   },
+   "minutesByDay": {
+    "2026-01-11": 356,
+    "2026-01-12": 601
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 601,
+     "moment-4": 356
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      356
+     ],
+     "summary": {
+      "count": 1,
+      "total": 356,
+      "longest": 356,
+      "average": 356
+     },
+     "awake": 342
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      601
+     ],
+     "summary": {
+      "count": 1,
+      "total": 601,
+      "longest": 601,
+      "average": 601
+     },
+     "awake": 839
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      356,
+      601
+     ],
+     "summary": {
+      "count": 2,
+      "total": 957,
+      "longest": 601,
+      "average": 479
+     },
+     "awake": 1621
+    }
+   ],
+   "activeId": "moment-2",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1000,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 31",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "11:48",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "01:37",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "08:15",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-2": 1042
+   },
+   "minutesByDay": {
+    "2026-01-11": 945,
+    "2026-01-12": 97
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 945
+    },
+    "onWakeDay": {
+     "moment-2": 97
+    },
+    "crossedMidnight": [
+     "moment-2"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      945
+     ],
+     "summary": {
+      "count": 1,
+      "total": 945,
+      "longest": 945,
+      "average": 945
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      97
+     ],
+     "summary": {
+      "count": 1,
+      "total": 97,
+      "longest": 97,
+      "average": 97
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1042
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1042,
+      "longest": 1042,
+      "average": 1042
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      612,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 32",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "23:04",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "01:03",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "00:46",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "20:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "10:48",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "04:12",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 603
+   },
+   "minutesByDay": {
+    "2026-01-11": 603
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 603
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      603
+     ],
+     "summary": {
+      "count": 1,
+      "total": 603,
+      "longest": 603,
+      "average": 603
+     },
+     "awake": 189
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 46
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      603
+     ],
+     "summary": {
+      "count": 1,
+      "total": 603,
+      "longest": 603,
+      "average": 603
+     },
+     "awake": 235
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      56
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 33",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "18:17",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "22:31",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-12",
+     "time": "08:17",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "16:55",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "14:23",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-11",
+     "time": "06:18",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "05:29",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "20:22",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-4": 854
+   },
+   "minutesByDay": {
+    "2026-01-12": 854
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-4": 854
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 152
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      854
+     ],
+     "summary": {
+      "count": 1,
+      "total": 854,
+      "longest": 854,
+      "average": 854
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      854
+     ],
+     "summary": {
+      "count": 1,
+      "total": 854,
+      "longest": 854,
+      "average": 854
+     },
+     "awake": 152
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      343
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 34",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "17:17",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "14:28",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      403
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 35",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "10:36",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 684,
+     "ongoingSleep": [
+      0,
+      684,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 2244,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 36",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "21:14",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 1997,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 2926,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 4486,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 37",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "15:15",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "10:41",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "09:30",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "12:12",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "06:42",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      405,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 38",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "11:22",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "08:34",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      638,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 39",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "04:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "06:48",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "07:59",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 40",
+   "entries": [
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "20:47",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "18:16",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "11:47",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "17:14",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "15:09",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "00:33",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": "moment-4",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 73,
+     "ongoingSleep": [
+      0,
+      73,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1633,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 41",
+   "entries": [
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "17:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "12:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "10:03",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "08:26",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "14:58",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "06:47",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-11",
+     "time": "06:03",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "01:39",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "00:53",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-10",
+     "time": "02:36",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-5": 1048,
+    "moment-6": 172,
+    "moment-9": 264
+   },
+   "minutesByDay": {
+    "2026-01-11": 806,
+    "2026-01-12": 506,
+    "2026-01-13": 172
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-1": 542
+    },
+    "onWakeDay": {
+     "moment-5": 506,
+     "moment-6": 172,
+     "moment-9": 264
+    },
+    "crossedMidnight": [
+     "moment-5"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      264,
+      542
+     ],
+     "summary": {
+      "count": 2,
+      "total": 806,
+      "longest": 542,
+      "average": 403
+     },
+     "awake": 90
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      506
+     ],
+     "summary": {
+      "count": 1,
+      "total": 506,
+      "longest": 506,
+      "average": 506
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      264,
+      1048,
+      172
+     ],
+     "summary": {
+      "count": 3,
+      "total": 1484,
+      "longest": 1048,
+      "average": 495
+     },
+     "awake": 90
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      365
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 42",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "06:13",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "19:10",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "07:48",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "09:11",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "00:27",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-3": 524
+   },
+   "minutesByDay": {
+    "2026-01-11": 524
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-3": 524
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      524
+     ],
+     "summary": {
+      "count": 1,
+      "total": 524,
+      "longest": 524,
+      "average": 524
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 682
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      524
+     ],
+     "summary": {
+      "count": 1,
+      "total": 524,
+      "longest": 524,
+      "average": 524
+     },
+     "awake": 682
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1067,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 43",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "17:53",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      367,
+      391,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 44",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "23:59",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "21:03",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "14:21",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "14:18",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 45",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "16:36",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "21:03",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "00:39",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 177
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 996
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 1173
+    }
+   ],
+   "activeId": "moment-1",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 324,
+     "ongoingSleep": [
+      0,
+      324,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1884,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 46",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "06:24",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "23:31",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-12",
+     "time": "22:06",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "21:04",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "23:16",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "18:24",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-11",
+     "time": "09:05",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "06:21",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "02:18",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "01:08",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-1": 1308,
+    "moment-9": 164
+   },
+   "minutesByDay": {
+    "2026-01-11": 208,
+    "2026-01-12": 1264
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 44
+    },
+    "onWakeDay": {
+     "moment-1": 1264,
+     "moment-9": 164
+    },
+    "crossedMidnight": [
+     "moment-1"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      164,
+      44
+     ],
+     "summary": {
+      "count": 2,
+      "total": 208,
+      "longest": 164,
+      "average": 104
+     },
+     "awake": 559
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      1264
+     ],
+     "summary": {
+      "count": 1,
+      "total": 1264,
+      "longest": 1264,
+      "average": 1264
+     },
+     "awake": 29
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      164,
+      1308
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1472,
+      "longest": 1308,
+      "average": 736
+     },
+     "awake": 972
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1056,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 47",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "16:37",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "09:25",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "05:38",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "05:12",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "21:30",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "10:57",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "12:50",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "12:06",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "06:15",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-3": 26,
+    "moment-7": 1327
+   },
+   "minutesByDay": {
+    "2026-01-10": 670,
+    "2026-01-11": 657,
+    "2026-01-12": 26
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-1": 670
+    },
+    "onWakeDay": {
+     "moment-3": 26,
+     "moment-7": 657
+    },
+    "crossedMidnight": [
+     "moment-7"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      657
+     ],
+     "summary": {
+      "count": 1,
+      "total": 657,
+      "longest": 657,
+      "average": 657
+     },
+     "awake": 150
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      26
+     ],
+     "summary": {
+      "count": 1,
+      "total": 26,
+      "longest": 26,
+      "average": 26
+     },
+     "awake": 312
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      1327,
+      26
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1353,
+      "longest": 1327,
+      "average": 677
+     },
+     "awake": 1245
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 443,
+     "ongoingSleep": [
+      0,
+      0,
+      443
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 48",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "03:56",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "00:07",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 49",
+   "entries": [
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "00:29",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "11:22",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-12",
+     "time": "09:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-11",
+     "time": "22:46",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "07:41",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-1": 905,
+    "moment-3": 787
+   },
+   "minutesByDay": {
+    "2026-01-11": 905,
+    "2026-01-12": 758,
+    "2026-01-13": 29
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-2": 758
+    },
+    "onWakeDay": {
+     "moment-1": 905,
+     "moment-3": 29
+    },
+    "crossedMidnight": [
+     "moment-3"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      905
+     ],
+     "summary": {
+      "count": 1,
+      "total": 905,
+      "longest": 905,
+      "average": 905
+     },
+     "awake": 74
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      758
+     ],
+     "summary": {
+      "count": 1,
+      "total": 758,
+      "longest": 758,
+      "average": 758
+     },
+     "awake": 540
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      905,
+      787
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1692,
+      "longest": 905,
+      "average": 846
+     },
+     "awake": 614
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 50",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "20:10",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-13",
+     "time": "16:06",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-13",
+     "time": "07:55",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "09:54",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "06:30",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-11",
+     "time": "13:04",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-11",
+     "time": "09:35",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-10",
+     "time": "23:08",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "18:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "16:27",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-6": 209
+   },
+   "minutesByDay": {
+    "2026-01-11": 209
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-6": 209
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      209
+     ],
+     "summary": {
+      "count": 1,
+      "total": 209,
+      "longest": 209,
+      "average": 209
+     },
+     "awake": 575
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      209
+     ],
+     "summary": {
+      "count": 1,
+      "total": 209,
+      "longest": 209,
+      "average": 209
+     },
+     "awake": 1118
+    }
+   ],
+   "activeId": "moment-2",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 230,
+     "ongoingSleep": [
+      0,
+      0,
+      230
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 51",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "09:44",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      736,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 52",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "21:44",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "16:10",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "03:47",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-12",
+     "time": "10:43",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "07:32",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "14:58",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-0": 743,
+    "moment-5": 191
+   },
+   "minutesByDay": {
+    "2026-01-12": 191,
+    "2026-01-13": 743
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-0": 743,
+     "moment-5": 191
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      191
+     ],
+     "summary": {
+      "count": 1,
+      "total": 191,
+      "longest": 191,
+      "average": 191
+     },
+     "awake": 797
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      191,
+      743
+     ],
+     "summary": {
+      "count": 2,
+      "total": 934,
+      "longest": 743,
+      "average": 467
+     },
+     "awake": 1358
+    }
+   ],
+   "activeId": "moment-2",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 136,
+     "ongoingSleep": [
+      0,
+      0,
+      136
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 53",
+   "entries": [
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "09:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-12",
+     "time": "10:56",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "06:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "02:30",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 54",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "08:57",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-12",
+     "time": "10:04",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-10",
+     "time": "23:46",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "23:34",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "15:48",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-10",
+     "time": "09:06",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-2": 1373,
+    "moment-4": 466
+   },
+   "minutesByDay": {
+    "2026-01-10": 466,
+    "2026-01-12": 836,
+    "2026-01-13": 537
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-0": 836
+    },
+    "onWakeDay": {
+     "moment-2": 537,
+     "moment-4": 466
+    },
+    "crossedMidnight": [
+     "moment-2"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      836
+     ],
+     "summary": {
+      "count": 1,
+      "total": 836,
+      "longest": 836,
+      "average": 836
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      466,
+      1373
+     ],
+     "summary": {
+      "count": 2,
+      "total": 1839,
+      "longest": 1373,
+      "average": 920
+     },
+     "awake": 402
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 55",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "05:45",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "16:35",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "15:13",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-11",
+     "time": "01:50",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "04:07",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 110
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 445
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 2093
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 1095,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 56",
+   "entries": [
+    {
+     "id": "moment-0",
+     "date": "2026-01-13",
+     "time": "08:56",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-12",
+     "time": "15:12",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-12",
+     "time": "14:36",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-11",
+     "time": "12:09",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-11",
+     "time": "10:15",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-10",
+     "time": "23:02",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "20:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "11:08",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-10",
+     "time": "10:19",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-4": 49
+   },
+   "minutesByDay": {
+    "2026-01-10": 49
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-4": 49
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 114
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 36
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      49
+     ],
+     "summary": {
+      "count": 1,
+      "total": 49,
+      "longest": 49,
+      "average": 49
+     },
+     "awake": 150
+    }
+   ],
+   "activeId": "moment-0",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 904,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 57",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "16:39",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "03:43",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-12",
+     "time": "17:05",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "01:22",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "16:08",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-3": 638
+   },
+   "minutesByDay": {
+    "2026-01-12": 415,
+    "2026-01-13": 223
+   },
+   "rows": {
+    "untilMidnight": {
+     "moment-1": 415
+    },
+    "onWakeDay": {
+     "moment-3": 223
+    },
+    "crossedMidnight": [
+     "moment-3"
+    ]
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [
+      415
+     ],
+     "summary": {
+      "count": 1,
+      "total": 415,
+      "longest": 415,
+      "average": 415
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      638
+     ],
+     "summary": {
+      "count": 1,
+      "total": 638,
+      "longest": 638,
+      "average": 638
+     },
+     "awake": 776
+    }
+   ],
+   "activeId": "moment-2",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 441,
+     "ongoingSleep": [
+      0,
+      0,
+      441
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 58",
+   "entries": [
+    {
+     "id": "moment-2",
+     "date": "2026-01-13",
+     "time": "05:35",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "01:36",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "10:34",
+     "kind": "wake"
+    }
+   ],
+   "durations": {},
+   "minutesByDay": {},
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {},
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    }
+   ],
+   "activeId": null,
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": null,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 59",
+   "entries": [
+    {
+     "id": "moment-5",
+     "date": "2026-01-13",
+     "time": "23:45",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "22:47",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "00:18",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-11",
+     "time": "04:45",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-11",
+     "time": "01:00",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "19:17",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-10",
+     "time": "18:58",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-10",
+     "time": "09:20",
+     "kind": "sleep"
+    }
+   ],
+   "durations": {
+    "moment-3": 225,
+    "moment-7": 578
+   },
+   "minutesByDay": {
+    "2026-01-10": 578,
+    "2026-01-11": 225
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-3": 225,
+     "moment-7": 578
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [
+      225
+     ],
+     "summary": {
+      "count": 1,
+      "total": 225,
+      "longest": 225,
+      "average": 225
+     },
+     "awake": 60
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      578,
+      225
+     ],
+     "summary": {
+      "count": 2,
+      "total": 803,
+      "longest": 578,
+      "average": 402
+     },
+     "awake": 401
+    }
+   ],
+   "activeId": "moment-5",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 15,
+     "ongoingSleep": [
+      0,
+      0,
+      15
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "random 60",
+   "entries": [
+    {
+     "id": "moment-6",
+     "date": "2026-01-13",
+     "time": "18:07",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-5",
+     "date": "2026-01-13",
+     "time": "02:40",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-8",
+     "date": "2026-01-13",
+     "time": "01:35",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-1",
+     "date": "2026-01-13",
+     "time": "01:19",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-3",
+     "date": "2026-01-13",
+     "time": "00:02",
+     "kind": "sleep"
+    },
+    {
+     "id": "moment-7",
+     "date": "2026-01-12",
+     "time": "03:10",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-2",
+     "date": "2026-01-11",
+     "time": "04:40",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-0",
+     "date": "2026-01-10",
+     "time": "22:07",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-9",
+     "date": "2026-01-10",
+     "time": "17:51",
+     "kind": "wake"
+    },
+    {
+     "id": "moment-4",
+     "date": "2026-01-10",
+     "time": "05:06",
+     "kind": "wake"
+    }
+   ],
+   "durations": {
+    "moment-1": 77
+   },
+   "minutesByDay": {
+    "2026-01-13": 77
+   },
+   "rows": {
+    "untilMidnight": {},
+    "onWakeDay": {
+     "moment-1": 77
+    },
+    "crossedMidnight": []
+   },
+   "ranges": [
+    {
+     "from": "2026-01-11",
+     "to": "2026-01-11",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 0
+    },
+    {
+     "from": "2026-01-12",
+     "to": "2026-01-12",
+     "sessions": [],
+     "summary": {
+      "count": 0,
+      "total": 0,
+      "longest": 0,
+      "average": 0
+     },
+     "awake": 1250
+    },
+    {
+     "from": "2026-01-10",
+     "to": "2026-01-16",
+     "sessions": [
+      77
+     ],
+     "summary": {
+      "count": 1,
+      "total": 77,
+      "longest": 77,
+      "average": 77
+     },
+     "awake": 1317
+    }
+   ],
+   "activeId": "moment-6",
+   "nows": [
+    {
+     "now": "2026-01-12T06:30:30",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-12T22:00:00",
+     "elapsed": 0,
+     "ongoingSleep": [
+      0,
+      0,
+      0
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "now": "2026-01-13T23:59:30",
+     "elapsed": 353,
+     "ongoingSleep": [
+      0,
+      0,
+      353
+     ],
+     "ongoingAwake": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

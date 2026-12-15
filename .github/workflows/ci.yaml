@@ -30,3 +30,8 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
+      # Sleep is measured in real minutes. Run it again in a zone with summer
+      # time, so the nights when the clock moves are tested too.
+      - run: flutter test test/features/sleep
+        env:
+          TZ: America/New_York

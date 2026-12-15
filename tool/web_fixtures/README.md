@@ -8,4 +8,7 @@ Run a script again after the rules change in the web app. It needs the web repo 
 WEB=../monitoring-baby-dashboard
 "$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/feed.ts > test/fixtures/feed.json
 "$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/pump.ts > test/fixtures/pump.json
+TZ=UTC "$WEB/node_modules/.bin/tsx" --tsconfig "$WEB/tsconfig.json" tool/web_fixtures/sleep.ts > test/fixtures/sleep.json
 ```
+
+The sleep rules use the phone's time zone. `sleep.ts` only uses dates in January, when no common zone moves its clock, so its results are the same everywhere. The nights when the clock moves have their own tests in `test/features/sleep/sleep_timeline_test.dart`, which CI runs again with `TZ=America/New_York`.
