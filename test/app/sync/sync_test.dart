@@ -1,5 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/core/sync/sync_server.dart';
 import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/auth/domain/auth_user.dart';
 
@@ -97,6 +100,83 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(findLog('Sufor', '90 ml'), findsOneWidget);
+  });
+
+  group('the network', () {
+    late StreamController<bool> online;
+
+    setUp(() => online = StreamController<bool>());
+    tearDown(() => online.close());
+
+    Future<void> setOnline(WidgetTester tester, bool value) async {
+      online.add(value);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('coming back sends what was saved offline at once', (
+      tester,
+    ) async {
+      useTallPhone(tester);
+      server.failure = const ServerUnavailable();
+      await pumpApp(
+        tester,
+        clock: clock,
+        server: server,
+        online: online.stream,
+      );
+      await setOnline(tester, false);
+      await openFeeds(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('90 ml').hitTestable());
+      await tester.pump();
+      await tester.tap(find.byType(FilledButton));
+      await tester.pumpAndSettle();
+      expect(server.rows, isEmpty);
+      server
+        ..failure = null
+        ..requests.clear();
+
+      // Well before the next retry.
+      await setOnline(tester, true);
+
+      expect(server.sent, hasLength(1));
+      expect(server.rows.values.single['amount_ml'], 90);
+    });
+
+    testWidgets('coming back brings new feeds', (tester) async {
+      useTallPhone(tester);
+      await pumpApp(
+        tester,
+        clock: clock,
+        server: server,
+        online: online.stream,
+      );
+      await openFeeds(tester);
+      saveOnWeb('a', amountMl: 90);
+
+      await setOnline(tester, false);
+      await setOnline(tester, true);
+
+      expect(findLog('Sufor', '90 ml'), findsOneWidget);
+    });
+
+    testWidgets('does not sync again while it stays online', (tester) async {
+      useTallPhone(tester);
+      await pumpApp(
+        tester,
+        clock: clock,
+        server: server,
+        online: online.stream,
+      );
+      server.requests.clear();
+
+      // The first answer only says how things are, not that they changed.
+      await setOnline(tester, true);
+      await setOnline(tester, true);
+
+      expect(server.requests, isEmpty);
+    });
   });
 
   testWidgets('does not ask the server anything when signed out', (

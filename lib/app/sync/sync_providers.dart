@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/supabase/supabase.dart';
+import 'package:nurtory/core/sync/online.dart';
 import 'package:nurtory/core/sync/outbox_sender.dart';
 import 'package:nurtory/core/sync/server_puller.dart';
 import 'package:nurtory/core/sync/supabase_sync_server.dart';
@@ -35,5 +36,10 @@ void sync(Ref ref) {
   ref.onDispose(worker.stop);
 
   final lifecycle = AppLifecycleListener(onResume: worker.syncNow);
-  ref.onDispose(lifecycle.dispose);
+  ref
+    ..onDispose(lifecycle.dispose)
+    // Otherwise changes made offline wait for the next retry, up to minutes.
+    ..listen(onlineProvider, (previous, next) {
+      if (previous?.value == false && next.value == true) worker.syncNow();
+    });
 }
