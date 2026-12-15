@@ -37,6 +37,17 @@ void main() {
     }
   });
 
+  testWidgets('a hidden tab stops its animations', (tester) async {
+    await pumpApp(tester);
+    await open(tester, 'Susu');
+
+    bool isTicking(Type screen) => TickerMode.valuesOf(
+      tester.element(find.byType(screen, skipOffstage: false)),
+    ).enabled;
+    expect(isTicking(FeedScreen), isTrue);
+    expect(isTicking(HomeScreen), isFalse);
+  });
+
   testWidgets('a tab stays alive while another one is open', (tester) async {
     await pumpApp(tester);
     await open(tester, 'Susu');

@@ -47,6 +47,15 @@ class AppDatabase extends _$AppDatabase {
     mode: InsertMode.insertOrReplace,
   );
 
+  /// How many logs of an account wait to be sent, or were refused.
+  Future<int> unsentCount(String userId) {
+    final count = outbox.sequence.count();
+    final query = selectOnly(outbox)
+      ..addColumns([count])
+      ..where(outbox.userId.equals(userId));
+    return query.map((row) => row.read(count)!).getSingle();
+  }
+
   /// Removes everything of one account from this phone, unsent changes
   /// included. It covers new tables too, so each one needs a `user_id`.
   Future<void> deleteUserData(String userId) => transaction(() async {

@@ -160,6 +160,61 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedIntervalTitle => 'Jarak antar minum';
 
   @override
+  String get cancel => 'Batal';
+
+  @override
+  String get logActions => 'Pilihan';
+
+  @override
+  String get logShare => 'Kirim ke WhatsApp';
+
+  @override
+  String get logEdit => 'Ubah';
+
+  @override
+  String get logDelete => 'Hapus';
+
+  @override
+  String get logDeleteTitle => 'Hapus catatan ini?';
+
+  @override
+  String get logDeleteBody => 'Catatan yang dihapus tidak bisa dikembalikan.';
+
+  @override
+  String get logDeleteError => 'Catatan tidak terhapus. Coba lagi.';
+
+  @override
+  String get logSaveChanges => 'Simpan perubahan';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareFailed => 'WhatsApp tidak bisa dibuka.';
+
+  @override
+  String get feedEdit => 'Ubah susu';
+
+  @override
+  String get feedUpdated => 'Susu diperbarui';
+
+  @override
+  String get feedDeleted => 'Susu dihapus';
+
+  @override
+  String signOutUnsentTitle(int count) {
+    return '$count catatan belum terkirim';
+  }
+
+  @override
+  String signOutUnsentBody(int count) {
+    return 'Kalau keluar sekarang, $count catatan itu terhapus dari HP ini dan tidak bisa dikembalikan.';
+  }
+
+  @override
+  String get signOutAnyway => 'Tetap keluar';
+
+  @override
   String get diaperEmpty => 'Belum ada catatan popok.';
 
   @override

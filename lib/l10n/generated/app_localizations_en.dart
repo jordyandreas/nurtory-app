@@ -166,6 +166,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedIntervalTitle => 'Time between feeds';
 
   @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get logActions => 'Options';
+
+  @override
+  String get logShare => 'Send to WhatsApp';
+
+  @override
+  String get logEdit => 'Edit';
+
+  @override
+  String get logDelete => 'Delete';
+
+  @override
+  String get logDeleteTitle => 'Delete this entry?';
+
+  @override
+  String get logDeleteBody => 'Deleted entries can\'t be restored.';
+
+  @override
+  String get logDeleteError => 'Not deleted. Try again.';
+
+  @override
+  String get logSaveChanges => 'Save changes';
+
+  @override
+  String get shareWhatsApp => 'WhatsApp';
+
+  @override
+  String get shareFailed => 'WhatsApp couldn\'t be opened.';
+
+  @override
+  String get feedEdit => 'Edit milk';
+
+  @override
+  String get feedUpdated => 'Milk updated';
+
+  @override
+  String get feedDeleted => 'Milk deleted';
+
+  @override
+  String signOutUnsentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries not sent yet',
+      one: '1 entry not sent yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signOutUnsentBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'If you log out now, they are removed from this phone and can\'t be restored.',
+      one: 'If you log out now, it is removed from this phone and can\'t be restored.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutAnyway => 'Log out anyway';
+
+  @override
   String get diaperEmpty => 'No diapers logged yet.';
 
   @override

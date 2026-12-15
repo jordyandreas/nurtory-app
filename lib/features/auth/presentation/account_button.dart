@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nurtory/app/theme/app_dimens.dart';
+import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/features/auth/auth_providers.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
@@ -59,6 +60,15 @@ class _AccountSheet extends ConsumerWidget {
               title: Text(l10n.accountSignOut),
               onTap: () async {
                 final currentUser = ref.read(currentUserProvider.notifier);
+                final userId = ref.read(currentUserProvider)?.id;
+                final unsent = userId == null
+                    ? 0
+                    : await ref.read(appDatabaseProvider).unsentCount(userId);
+                if (!context.mounted) return;
+                if (unsent > 0 && !await _confirmLosing(context, unsent)) {
+                  return;
+                }
+                if (!context.mounted) return;
                 Navigator.pop(context);
                 await currentUser.signOut();
               },
@@ -68,4 +78,31 @@ class _AccountSheet extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Signing out removes the account's logs from this phone, the ones that
+/// never reached the server included.
+Future<bool> _confirmLosing(BuildContext context, int unsent) async {
+  final l10n = context.l10n;
+  final agreed = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.signOutUnsentTitle(unsent)),
+      content: Text(l10n.signOutUnsentBody(unsent)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.error,
+          ),
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(l10n.signOutAnyway),
+        ),
+      ],
+    ),
+  );
+  return agreed ?? false;
 }

@@ -21,9 +21,7 @@ class TabShell extends StatelessWidget {
         if (!didPop) shell.goBranch(0);
       },
       child: Scaffold(
-        // Messages belong to the screen, not to this scaffold. Otherwise they
-        // would cover the screen's floating button.
-        body: ScaffoldMessenger(child: shell),
+        body: shell,
         bottomNavigationBar: NavigationBar(
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (index) => shell.goBranch(
@@ -57,4 +55,29 @@ class TabShell extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Keeps every tab alive, so each one stays where the user left it.
+class TabStack extends StatelessWidget {
+  const new({required this.index, required this.tabs, super.key});
+
+  final int index;
+  final List<Widget> tabs;
+
+  @override
+  Widget build(BuildContext context) => IndexedStack(
+    index: index,
+    children: [
+      for (final (i, tab) in tabs.indexed)
+        // Hidden tabs stop their animations, and providers that only they
+        // watch pause.
+        TickerMode(
+          enabled: i == index,
+          // Each tab has its own messages. A shared messenger would show a
+          // message on every tab at once, and above the bottom bar it would
+          // cover the screen's floating button.
+          child: ScaffoldMessenger(child: tab),
+        ),
+    ],
+  );
 }

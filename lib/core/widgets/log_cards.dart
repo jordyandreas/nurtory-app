@@ -74,6 +74,8 @@ class LogCard extends StatelessWidget {
     required this.tone,
     required this.title,
     required this.details,
+    this.onTap,
+    this.menu,
     super.key,
   });
 
@@ -85,6 +87,11 @@ class LogCard extends StatelessWidget {
   /// Empty when nothing more is known.
   final String details;
 
+  final VoidCallback? onTap;
+
+  /// At the end of the card, such as a `LogMenu`.
+  final Widget? menu;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -94,53 +101,69 @@ class LogCard extends StatelessWidget {
       style: text.titleSmall!.tabular,
     );
 
-    return MergeSemantics(
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(Gap.md),
-          child: Row(
-            spacing: Gap.md,
-            children: [
-              if (!context.isLargeText)
-                // Wide enough for "10:23 PM", so the icons line up.
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minWidth: MediaQuery.textScalerOf(context).scale(68),
-                  ),
-                  child: time,
-                ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: tone.background,
-                  shape: BoxShape.circle,
-                ),
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        children: [
+          Expanded(
+            // One stop for screen readers, apart from the menu.
+            child: MergeSemantics(
+              child: InkWell(
+                onTap: onTap,
                 child: Padding(
-                  padding: const EdgeInsets.all(Gap.sm),
-                  child: IconTheme(
-                    data: IconThemeData(color: tone.foreground, size: 20),
-                    child: AppIcon(icon),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (context.isLargeText) time,
-                    Text(title, style: text.titleSmall),
-                    if (details.isNotEmpty)
-                      Text(
-                        details,
-                        style: text.bodyMedium!.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                  padding: const EdgeInsets.all(Gap.md),
+                  child: Row(
+                    spacing: Gap.md,
+                    children: [
+                      if (!context.isLargeText)
+                        // Wide enough for "10:23 PM", so the icons line up.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: MediaQuery.textScalerOf(context)
+                                .scale(68),
+                          ),
+                          child: time,
+                        ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: tone.background,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Gap.sm),
+                          child: IconTheme(
+                            data: IconThemeData(
+                              color: tone.foreground,
+                              size: 20,
+                            ),
+                            child: AppIcon(icon),
+                          ),
                         ),
                       ),
-                  ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            if (context.isLargeText) time,
+                            Text(title, style: text.titleSmall),
+                            if (details.isNotEmpty)
+                              Text(
+                                details,
+                                style: text.bodyMedium!.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+          ?menu,
+        ],
       ),
     );
   }

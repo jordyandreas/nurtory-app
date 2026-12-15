@@ -19,6 +19,16 @@ extension FeedTexts on AppLocalizations {
     BottleFeed() => '',
   };
 
+  /// What goes to WhatsApp, the same as in the web app:
+  /// `Susu · 16:23` and `Sufor · 90 ml` below it.
+  String feedShareText(FeedEntry entry, AppFormats formats) => [
+    '$navFeed · ${formats.time(entry.loggedAt.toDateTime())}',
+    [
+      feedKind(entry),
+      feedDetails(entry, formats),
+    ].where((text) => text.isNotEmpty).join(' · '),
+  ].join('\n');
+
   String feedSide(FeedSide side) => switch (side) {
     FeedSide.left => feedSideLeft,
     FeedSide.right => feedSideRight,

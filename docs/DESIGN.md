@@ -75,7 +75,11 @@ Pilihan hari ada di atas ringkasan karena mengubah keduanya. Di web letaknya di 
 - Setelah simpan: sheet tertutup, lalu snackbar dengan aksi WhatsApp.
 
 **Riwayat**
-- Ketuk baris untuk mengubah. Hapus lewat menu baris, dengan konfirmasi.
+- Ketuk baris untuk mengubah. Menu ⋮ di ujung baris berisi kirim ke WhatsApp, ubah, dan hapus. Hapus selalu dikonfirmasi.
+- Di web ketiga aksi tampil sebagai ikon di setiap baris. Di HP tempatnya terlalu sempit, jadi digabung dalam satu menu.
+
+**Pesan**
+- Setiap tab punya pesannya sendiri, sehingga pesan dari tab Susu tidak ikut muncul di tab lain.
 
 ## 6. Keadaan layar
 
