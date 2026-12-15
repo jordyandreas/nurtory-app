@@ -89,15 +89,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedMinutesHint => 'e.g. 15';
 
   @override
-  String feedMinutesShort(String minutes) {
-    return '${minutes}m';
-  }
-
-  @override
   String get feedAmountLabel => 'Amount (ml)';
 
   @override
   String get feedAmountHint => 'e.g. 90';
+
+  @override
+  String get logLast => 'Last';
+
+  @override
+  String logAgo(String duration) {
+    return '$duration ago';
+  }
+
+  @override
+  String logYesterday(String time) {
+    return 'Yesterday $time';
+  }
+
+  @override
+  String logDaysAgo(String days, String time) {
+    return '$days days ago · $time';
+  }
+
+  @override
+  String logCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count logs',
+      one: '1 log',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get logEmptyDay => 'Nothing logged on this day.';
+
+  @override
+  String durationMinutes(String minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String durationHours(String hours) {
+    return '${hours}h';
+  }
+
+  @override
+  String durationHoursMinutes(String hours, String minutes) {
+    return '${hours}h ${minutes}m';
+  }
+
+  @override
+  String get intervalAverage => 'Average';
+
+  @override
+  String get intervalShortest => 'Shortest';
+
+  @override
+  String get intervalLongest => 'Longest';
+
+  @override
+  String get feedSummaryTitle => 'Milk summary';
+
+  @override
+  String get feedSummaryCount => 'Feeds';
+
+  @override
+  String get feedSummaryTotal => 'Bottle total';
+
+  @override
+  String get feedSummaryAverage => 'Bottle average';
+
+  @override
+  String get feedIntervalTitle => 'Time between feeds';
 
   @override
   String get diaperEmpty => 'No diapers logged yet.';

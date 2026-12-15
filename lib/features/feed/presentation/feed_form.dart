@@ -6,18 +6,20 @@ import 'package:nurtory/core/logs/bottle_presets.dart';
 import 'package:nurtory/core/logs/log_time.dart';
 import 'package:nurtory/core/time/clock.dart';
 import 'package:nurtory/core/widgets/form_fields.dart';
+import 'package:nurtory/core/widgets/large_text.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_rules.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
 import 'package:nurtory/l10n/l10n.dart';
 import 'package:uuid/uuid.dart';
 
-/// Opens the form as a sheet, and confirms once the feed is saved.
-Future<void> showFeedForm(BuildContext context) async {
+/// Opens the form as a sheet, and confirms once the feed is saved. Returns the
+/// saved feed, or null when the form was closed.
+Future<FeedEntry?> showFeedForm(BuildContext context) async {
   final messenger = ScaffoldMessenger.of(context);
   final savedText = context.l10n.feedSaved;
 
-  final saved = await showModalBottomSheet<bool>(
+  final saved = await showModalBottomSheet<FeedEntry>(
     context: context,
     // Cover the bottom bar, so no tab can be tapped behind the sheet.
     useRootNavigator: true,
@@ -26,11 +28,12 @@ Future<void> showFeedForm(BuildContext context) async {
     builder: (_) => const FeedForm(),
   );
 
-  if (saved ?? false) {
+  if (saved != null) {
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(savedText)));
   }
+  return saved;
 }
 
 enum _Kind { breastMilk, nursing, formula }
@@ -94,7 +97,7 @@ class _FeedFormState extends ConsumerState<FeedForm> {
 
     try {
       await repository.save(entry);
-      if (mounted) Navigator.pop(context, true);
+      if (mounted) Navigator.pop(context, entry);
     } on Exception {
       // Nothing was saved, for example because the phone is full. What was
       // typed stays, so it can be tried again.
@@ -161,8 +164,6 @@ class _FeedFormState extends ConsumerState<FeedForm> {
       icon: Icons.schedule,
       onTap: _pickTime,
     );
-    // Side by side, they would be cut off with very large text.
-    final isLargeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
     return Padding(
       // Stay above the keyboard.
@@ -180,7 +181,7 @@ class _FeedFormState extends ConsumerState<FeedForm> {
                   spacing: Gap.lg,
                   children: [
                     Text(l10n.feedAdd, style: theme.textTheme.titleLarge),
-                    if (isLargeText) ...[
+                    if (context.isLargeText) ...[
                       date,
                       time,
                     ] else
@@ -223,7 +224,7 @@ class _FeedFormState extends ConsumerState<FeedForm> {
                         controller: _minutes,
                         presets: {
                           for (final minutes in FeedRules.minutePresets)
-                            minutes: l10n.feedMinutesShort('$minutes'),
+                            minutes: l10n.durationMinutes('$minutes'),
                         },
                       ),
                     ] else

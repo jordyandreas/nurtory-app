@@ -14,6 +14,8 @@ void main() {
     expect(formats.time(afternoon), '16:23');
     expect(formats.time(midnight), '00:05');
     expect(formats.date(afternoon), '15 Januari 2026');
+    expect(formats.fullDate(afternoon), 'Kamis, 15 Januari 2026');
+    expect(formats.weekday(afternoon), 'Kam');
     expect(formats.number(4.5), '4,5');
   });
 
@@ -23,6 +25,8 @@ void main() {
     expect(formats.time(afternoon), '4:23 PM');
     expect(formats.time(midnight), '12:05 AM');
     expect(formats.date(afternoon), 'January 15, 2026');
+    expect(formats.fullDate(afternoon), 'Thursday, January 15, 2026');
+    expect(formats.weekday(afternoon), 'Thu');
     expect(formats.number(4.5), '4.5');
   });
 }

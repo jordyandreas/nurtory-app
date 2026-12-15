@@ -34,7 +34,10 @@ Fase terpenting, karena polanya dipakai semua fitur lain.
 - [x] Sinkronisasi: tarik, beserta test
 - [ ] Sinkronisasi diaktifkan dan dicoba dengan akun contoh
 - [x] Form catat susu, beserta test widget
-- [ ] Layar: riwayat per hari, ringkasan, ubah, hapus
+- [x] Layar: catatan terakhir, ringkasan, dan riwayat per hari
+- [ ] Ubah, hapus, dan bagikan ke WhatsApp
+- [ ] Peringatan keluar akun saat masih ada catatan yang belum terkirim
+- [ ] Ringkasan 7 hari, 30 hari, dan tanggal bebas, beserta grafik
 
 **Selesai jika:** catatan dibuat saat mode pesawat, terkirim setelah online, dan terbaca benar di web dengan akun contoh.
 

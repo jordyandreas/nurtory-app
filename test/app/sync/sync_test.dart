@@ -1,9 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/auth/domain/auth_user.dart';
 
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_sync_server.dart';
+import '../../helpers/find_log.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -32,44 +34,55 @@ void main() {
     'amount_ml': amountMl,
   };
 
+  DateTime clock() => DateTime(2026, 12, 14, 16, 30);
+
   Future<void> openFeeds(WidgetTester tester, [String tab = 'Susu']) async {
     await tester.tap(find.text(tab).last);
     await tester.pumpAndSettle();
   }
 
   testWidgets('shows the feeds that were saved in the web app', (tester) async {
+    useTallPhone(tester);
     saveOnWeb('a', amountMl: 90);
     saveOnWeb('b', kind: 'bottle-breast');
     saveOnWeb('c', kind: 'breast', side: 'left', minutes: 15);
 
-    await pumpApp(tester, server: server);
+    await pumpApp(tester, clock: clock, server: server);
     await openFeeds(tester);
 
-    expect(find.text('Sufor · 90 ml'), findsOneWidget);
-    expect(find.text('ASI botol'), findsOneWidget);
-    expect(find.text('Menyusui · Kiri · 15 menit'), findsOneWidget);
-    expect(find.text('14 Desember 2026, 16:23'), findsNWidgets(3));
+    expect(findLog('Sufor', '90 ml'), findsOneWidget);
+    expect(findLog('ASI botol', ''), findsOneWidget);
+    expect(findLog('Menyusui', 'Kiri · 15 menit'), findsOneWidget);
+    expect(find.widgetWithText(LogCard, '16:23'), findsNWidgets(3));
   });
 
   testWidgets('shows them in English too', (tester) async {
+    useTallPhone(tester);
     saveOnWeb('a', kind: 'breast', side: 'both', minutes: 15);
 
-    await pumpApp(tester, server: server, phoneLocale: const Locale('en'));
+    await pumpApp(
+      tester,
+      clock: clock,
+      server: server,
+      phoneLocale: const Locale('en'),
+    );
     await openFeeds(tester, 'Milk');
 
-    expect(find.text('Nursing · Both · 15 min'), findsOneWidget);
-    expect(find.text('December 14, 2026, 4:23 PM'), findsOneWidget);
+    expect(findLog('Nursing', 'Both · 15 min'), findsOneWidget);
+    expect(find.widgetWithText(LogCard, '4:23 PM'), findsOneWidget);
   });
 
   testWidgets('says so when there are none', (tester) async {
-    await pumpApp(tester, server: server);
+    useTallPhone(tester);
+    await pumpApp(tester, clock: clock, server: server);
     await openFeeds(tester);
 
     expect(find.text('Belum ada catatan susu.'), findsOneWidget);
   });
 
   testWidgets('coming back to the app brings new feeds', (tester) async {
-    await pumpApp(tester, server: server);
+    useTallPhone(tester);
+    await pumpApp(tester, clock: clock, server: server);
     await openFeeds(tester);
     saveOnWeb('a', amountMl: 90);
 
@@ -83,22 +96,29 @@ void main() {
     ].forEach(tester.binding.handleAppLifecycleStateChanged);
     await tester.pumpAndSettle();
 
-    expect(find.text('Sufor · 90 ml'), findsOneWidget);
+    expect(findLog('Sufor', '90 ml'), findsOneWidget);
   });
 
   testWidgets('does not ask the server anything when signed out', (
     tester,
   ) async {
-    await pumpApp(tester, server: server, auth: FakeAuthRepository());
+    useTallPhone(tester);
+    await pumpApp(
+      tester,
+      clock: clock,
+      server: server,
+      auth: FakeAuthRepository(),
+    );
 
     expect(server.requests, isEmpty);
   });
 
   testWidgets('another account gets its own feeds', (tester) async {
+    useTallPhone(tester);
     saveOnWeb('a', amountMl: 90);
     saveOnWeb('b', userId: 'user-2', amountMl: 120);
     final auth = FakeAuthRepository(currentUser: testUser);
-    await pumpApp(tester, server: server, auth: auth);
+    await pumpApp(tester, clock: clock, server: server, auth: auth);
 
     auth.setUser(null);
     await tester.pumpAndSettle();
@@ -106,7 +126,7 @@ void main() {
     await tester.pumpAndSettle();
     await openFeeds(tester);
 
-    expect(find.text('Sufor · 120 ml'), findsOneWidget);
-    expect(find.text('Sufor · 90 ml'), findsNothing);
+    expect(findLog('Sufor', '120 ml'), findsOneWidget);
+    expect(findLog('Sufor', '90 ml'), findsNothing);
   });
 }

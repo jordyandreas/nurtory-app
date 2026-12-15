@@ -1,10 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
 import 'package:nurtory/features/feed/domain/feed_repository.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
 import 'package:nurtory/features/feed/presentation/feed_form.dart';
 
+import '../../helpers/find_log.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -12,9 +14,11 @@ void main() {
 
   Future<void> openForm(
     WidgetTester tester, {
+    bool isSmallPhone = false,
     Locale phoneLocale = const Locale('id'),
     FeedRepository? repository,
   }) async {
+    if (!isSmallPhone) useTallPhone(tester);
     await pumpApp(
       tester,
       phoneLocale: phoneLocale,
@@ -57,8 +61,8 @@ void main() {
 
     expect(find.byType(FeedForm), findsNothing);
     expect(find.text('Susu tercatat'), findsOneWidget);
-    expect(find.text('ASI botol · 90 ml'), findsOneWidget);
-    expect(find.text('14 Desember 2026, 16:23'), findsOneWidget);
+    expect(findLog('ASI botol', '90 ml'), findsOneWidget);
+    expect(find.widgetWithText(LogCard, '16:23'), findsOneWidget);
     // The message leaves the button free for the next feed.
     expect(find.byType(FloatingActionButton).hitTestable(), findsOneWidget);
   });
@@ -71,7 +75,7 @@ void main() {
     await tester.pump();
     await save(tester);
 
-    expect(find.text('Sufor · 75 ml'), findsOneWidget);
+    expect(findLog('Sufor', '75 ml'), findsOneWidget);
   });
 
   testWidgets('nursing asks for a side and minutes instead', (tester) async {
@@ -84,7 +88,7 @@ void main() {
     await tap(tester, '15m');
     await save(tester);
 
-    expect(find.text('Menyusui · Kanan · 15 menit'), findsOneWidget);
+    expect(findLog('Menyusui', 'Kanan · 15 menit'), findsOneWidget);
   });
 
   testWidgets('switching the kind keeps what was typed', (tester) async {
@@ -136,7 +140,9 @@ void main() {
     await tap(tester, 'OK');
     await save(tester);
 
-    expect(find.text('December 12, 2026, 4:23 AM'), findsOneWidget);
+    // The screen moves to the day of the new feed.
+    expect(find.text('Saturday, December 12, 2026'), findsOneWidget);
+    expect(find.widgetWithText(LogCard, '4:23 AM'), findsOneWidget);
   });
 
   testWidgets('a day in the future can not be picked', (tester) async {
@@ -198,7 +204,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
-    await openForm(tester);
+    await openForm(tester, isSmallPhone: true);
 
     // Side by side, the date and time would be cut off.
     expect(

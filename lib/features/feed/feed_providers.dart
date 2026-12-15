@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:nurtory/core/database/app_database.dart';
 import 'package:nurtory/core/time/clock.dart';
 import 'package:nurtory/features/auth/auth_providers.dart';
@@ -25,3 +26,9 @@ FeedRepository? feedRepository(Ref ref) {
 @riverpod
 Stream<List<FeedEntry>> feedEntries(Ref ref) =>
     ref.watch(feedRepositoryProvider)?.watchAll() ?? Stream.value(const []);
+
+/// The feeds of each date, newest first. Dates look like `2026-12-14`.
+@riverpod
+AsyncValue<Map<String, List<FeedEntry>>> feedsByDate(Ref ref) => ref
+    .watch(feedEntriesProvider)
+    .whenData((entries) => groupBy(entries, (entry) => entry.loggedAt.date));

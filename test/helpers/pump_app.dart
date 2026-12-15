@@ -23,6 +23,15 @@ void resetPreferences() {
       InMemorySharedPreferencesAsync.empty();
 }
 
+/// A phone tall enough to show a whole screen at once. Lists only build what
+/// is in view, so a test could not find the rest.
+void useTallPhone(WidgetTester tester) {
+  tester.view
+    ..physicalSize = const Size(400, 1600)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
 /// Starts the whole app on a phone set to [phoneLocale]. Signed in as
 /// [testUser] unless [auth] says otherwise, with nothing on the [server].
 Future<void> pumpApp(

@@ -1,19 +1,48 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nurtory/app/theme/app_colors.dart';
+import 'package:nurtory/app/theme/app_dimens.dart';
 import 'package:nurtory/core/format/app_formats.dart';
+import 'package:nurtory/core/logs/log_time.dart';
+import 'package:nurtory/core/time/calendar.dart';
+import 'package:nurtory/core/time/current_minute.dart';
 import 'package:nurtory/core/widgets/app_icon.dart';
+import 'package:nurtory/core/widgets/day_strip.dart';
 import 'package:nurtory/core/widgets/empty_state.dart';
+import 'package:nurtory/core/widgets/log_cards.dart';
 import 'package:nurtory/features/feed/domain/feed_entry.dart';
+import 'package:nurtory/features/feed/domain/feed_summary.dart';
 import 'package:nurtory/features/feed/feed_providers.dart';
 import 'package:nurtory/features/feed/presentation/feed_form.dart';
+import 'package:nurtory/features/feed/presentation/feed_summary_card.dart';
+import 'package:nurtory/features/feed/presentation/feed_texts.dart';
 import 'package:nurtory/l10n/l10n.dart';
 
-class FeedScreen extends ConsumerWidget {
+class FeedScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends ConsumerState<FeedScreen> {
+  /// The day that is shown. Null means today, so a screen left open overnight
+  /// moves on to the new day.
+  DateTime? _chosenDay;
+
+  void _choose(DateTime day) {
+    final today = dayOf(ref.read(currentMinuteProvider));
+    setState(() => _chosenDay = day == today ? null : day);
+  }
+
+  Future<void> _add() async {
+    final saved = await showFeedForm(context);
+    // Show the new feed, also when it was logged for another day.
+    if (saved != null && mounted) _choose(dayOf(saved.loggedAt.toDateTime()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     Widget message(String text) => EmptyState(
       icon: AppIcons.feed,
@@ -25,18 +54,17 @@ class FeedScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.navFeed)),
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.feedAdd,
-        onPressed: () => showFeedForm(context),
+        onPressed: _add,
         child: const Icon(Icons.add),
       ),
-      body: switch (ref.watch(feedEntriesProvider)) {
-        AsyncValue(value: final entries?) when entries.isEmpty => message(
+      body: switch (ref.watch(feedsByDateProvider)) {
+        AsyncValue(value: final feeds?) when feeds.isEmpty => message(
           l10n.feedEmpty,
         ),
-        AsyncValue(value: final entries?) => ListView.builder(
-          // Keeps the last feed clear of the button.
-          padding: const EdgeInsets.only(bottom: 88),
-          itemCount: entries.length,
-          itemBuilder: (_, index) => _FeedTile(entries[index]),
+        AsyncValue(value: final feeds?) => _FeedDay(
+          feeds,
+          chosenDay: _chosenDay,
+          onChosen: _choose,
         ),
         AsyncError() => message(l10n.feedLoadError),
         // Reading from the phone takes a moment, too short for a spinner.
@@ -46,42 +74,133 @@ class FeedScreen extends ConsumerWidget {
   }
 }
 
-class _FeedTile extends StatelessWidget {
-  const new(this.entry);
+/// The last feed, then the summary and history of one day.
+class _FeedDay extends ConsumerWidget {
+  const new(this.feeds, {required this.chosenDay, required this.onChosen});
 
-  final FeedEntry entry;
+  /// By date, newest first, and never empty.
+  final Map<String, List<FeedEntry>> feeds;
+  final DateTime? chosenDay;
+  final ValueChanged<DateTime> onChosen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final formats = context.formats;
-    final loggedAt = entry.loggedAt.toDateTime();
+    final theme = Theme.of(context);
+    final tone = context.appColors.feed;
 
-    final (kind, details) = switch (entry) {
-      Nursing(:final side, :final minutes) => (
-        l10n.feedNursing,
-        [
-          switch (side) {
-            FeedSide.left => l10n.feedSideLeft,
-            FeedSide.right => l10n.feedSideRight,
-            FeedSide.both => l10n.feedSideBoth,
-            null => null,
-          },
-          if (minutes != null) l10n.feedMinutes(formats.number(minutes)),
+    final today = ref.watch(currentMinuteProvider.select(dayOf));
+    final latest = latestFeed(feeds.values.first)!;
+    // A feed from a phone in another time zone can be ahead of today.
+    final latestDay = dayOf(latest.loggedAt.toDateTime());
+    final newest = latestDay.isAfter(today) ? latestDay : today;
+    final day = chosenDay ?? today;
+    final entries = feeds[LogTime.from(day).date] ?? const [];
+
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+          sliver: SliverToBoxAdapter(
+            child: LastLogCard(
+              loggedAt: latest.loggedAt,
+              details: [
+                l10n.feedKind(latest),
+                l10n.feedDetails(latest, formats),
+              ].where((text) => text.isNotEmpty).join(' · '),
+              tone: tone,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.only(top: Gap.lg),
+          sliver: SliverToBoxAdapter(
+            child: DayStrip(
+              newest: newest,
+              selected: day,
+              isMarked: (day) => feeds.containsKey(LogTime.from(day).date),
+              onSelected: onChosen,
+            ),
+          ),
+        ),
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        foregroundColor: theme.colorScheme.onSurface,
+                      ),
+                      onPressed: () => _pickDay(context, day, newest),
+                      iconAlignment: IconAlignment.end,
+                      icon: const Icon(Icons.expand_more, size: 20),
+                      label: Text(formats.fullDate(day)),
+                    ),
+                  ),
+                ),
+                Text(
+                  l10n.logCount(entries.length),
+                  style: theme.textTheme.labelLarge!.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (entries.isEmpty)
+          SliverToBoxAdapter(
+            child: EmptyState(
+              icon: AppIcons.feed,
+              tone: tone,
+              message: l10n.logEmptyDay,
+            ),
+          )
+        else ...[
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: Gap.lg),
+            sliver: SliverToBoxAdapter(child: FeedSummaryCard(entries)),
+          ),
+          SliverPadding(
+            // Keeps the last feed clear of the button.
+            padding: const EdgeInsets.fromLTRB(Gap.lg, Gap.md, Gap.lg, 88),
+            sliver: SliverList.separated(
+              itemCount: entries.length,
+              separatorBuilder: (_, _) => const SizedBox(height: Gap.sm),
+              itemBuilder: (_, index) {
+                final entry = entries[index];
+                return LogCard(
+                  loggedAt: entry.loggedAt,
+                  icon: AppIcons.feed,
+                  tone: tone,
+                  title: l10n.feedKind(entry),
+                  details: l10n.feedDetails(entry, formats),
+                );
+              },
+            ),
+          ),
         ],
-      ),
-      BottleFeed(:final milk, :final amountMl) => (
-        switch (milk) {
-          BottleMilk.breastMilk => l10n.feedBreastMilk,
-          BottleMilk.formula => l10n.feedFormula,
-        },
-        [if (amountMl != null) l10n.feedAmount(formats.number(amountMl))],
-      ),
-    };
-
-    return ListTile(
-      title: Text([kind, ...details.nonNulls].join(' · ')),
-      subtitle: Text('${formats.date(loggedAt)}, ${formats.time(loggedAt)}'),
+      ],
     );
+  }
+
+  Future<void> _pickDay(
+    BuildContext context,
+    DateTime day,
+    DateTime newest,
+  ) async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: day,
+      firstDate: DateTime(2000),
+      lastDate: newest,
+    );
+    if (picked != null && context.mounted) onChosen(dayOf(picked));
   }
 }

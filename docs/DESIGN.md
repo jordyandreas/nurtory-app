@@ -60,9 +60,11 @@ Perbedaan dari web: form catat dibuka sebagai bottom sheet, dan menu "lainnya" p
 
 **Layar fitur** (Susu, Popok, Pompa, Tidur), dari atas ke bawah:
 1. Catatan terakhir dan jadwal berikutnya
-2. Pilihan rentang dan ringkasan
-3. Grafik untuk rentang lebih dari satu hari
-4. Pilihan tanggal dan riwayat
+2. Pilihan hari
+3. Ringkasan hari itu. Jarak antar catatan muncul kalau ada minimal dua catatan
+4. Riwayat hari itu
+
+Pilihan hari ada di atas ringkasan karena mengubah keduanya. Di web letaknya di antara ringkasan dan riwayat. Rentang 7 hari, 30 hari, dan grafik menyusul.
 
 **Form catat**
 - Tanggal dan jam sudah terisi waktu sekarang.
