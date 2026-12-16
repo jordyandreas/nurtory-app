@@ -16,6 +16,7 @@ import 'package:nurtory/features/feed/feed_providers.dart';
 import 'package:nurtory/features/feed/presentation/feed_form.dart';
 import 'package:nurtory/features/feed/presentation/feed_texts.dart';
 import 'package:nurtory/features/home/domain/today_activity.dart';
+import 'package:nurtory/features/home/presentation/day_timeline_section.dart';
 import 'package:nurtory/features/pump/presentation/pump_form.dart';
 import 'package:nurtory/features/pump/presentation/pump_texts.dart';
 import 'package:nurtory/features/pump/pump_providers.dart';
@@ -41,6 +42,8 @@ class HomeScreen extends StatelessWidget {
         _TodayCard(),
         SizedBox(height: Gap.lg),
         _QuickLog(),
+        SizedBox(height: Gap.xl),
+        DayTimelineSection(),
       ],
     ),
   );

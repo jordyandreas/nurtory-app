@@ -41,7 +41,8 @@ mixin LogScreenState<W extends ConsumerStatefulWidget, T> on ConsumerState<W> {
   /// Throws when nothing was deleted.
   Future<void> deleteLog(T log);
 
-  String get deletedMessage;
+  /// What the message says after [log] was deleted.
+  String deletedMessageOf(T log);
 
   /// Like the web app, choosing a day also shows the summary of that day.
   void choose(DateTime day) {
@@ -74,7 +75,7 @@ mixin LogScreenState<W extends ConsumerStatefulWidget, T> on ConsumerState<W> {
         if (!await confirmDelete(context)) return;
         try {
           await deleteLog(log);
-          if (mounted) showLogMessage(context, deletedMessage);
+          if (mounted) showLogMessage(context, deletedMessageOf(log));
         } on Exception {
           if (mounted) showLogMessage(context, l10n.logDeleteError);
         }

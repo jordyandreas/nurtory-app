@@ -164,5 +164,12 @@
   "homePumpCount": "{count, plural, =1{1 pump} other{{count} pumps}}",
   "homeMlTotal": "{ml} ml total",
   "sleepAsleepNow": "Asleep now",
-  "sleepForDuration": "for {duration}"
+  "sleepForDuration": "for {duration}",
+  "homeTimelineTitle": "Today",
+  "homeTimelineEmpty": "Nothing logged today yet.",
+  "homeFilterAll": "All",
+  "homeFilterLabel": "Show kind of log",
+  "homeFilterEmptyFeed": "No milk logged on this day.",
+  "homeFilterEmptyPump": "No pumps logged on this day.",
+  "homeFilterEmptySleep": "No sleep logged on this day."
 }

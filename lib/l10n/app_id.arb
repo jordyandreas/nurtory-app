@@ -201,5 +201,12 @@
   "@homeMlTotal": {"placeholders": {"ml": {"type": "String"}}},
   "sleepAsleepNow": "Sedang tidur",
   "sleepForDuration": "selama {duration}",
-  "@sleepForDuration": {"placeholders": {"duration": {"type": "String"}}}
+  "@sleepForDuration": {"placeholders": {"duration": {"type": "String"}}},
+  "homeTimelineTitle": "Hari ini",
+  "homeTimelineEmpty": "Belum ada catatan hari ini.",
+  "homeFilterAll": "Semua",
+  "homeFilterLabel": "Tampilkan jenis catatan",
+  "homeFilterEmptyFeed": "Belum ada susu pada tanggal ini.",
+  "homeFilterEmptyPump": "Belum ada pompa pada tanggal ini.",
+  "homeFilterEmptySleep": "Belum ada tidur pada tanggal ini."
 }

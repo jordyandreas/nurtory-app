@@ -639,4 +639,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String sleepForDuration(String duration) {
     return 'for $duration';
   }
+
+  @override
+  String get homeTimelineTitle => 'Today';
+
+  @override
+  String get homeTimelineEmpty => 'Nothing logged today yet.';
+
+  @override
+  String get homeFilterAll => 'All';
+
+  @override
+  String get homeFilterLabel => 'Show kind of log';
+
+  @override
+  String get homeFilterEmptyFeed => 'No milk logged on this day.';
+
+  @override
+  String get homeFilterEmptyPump => 'No pumps logged on this day.';
+
+  @override
+  String get homeFilterEmptySleep => 'No sleep logged on this day.';
 }

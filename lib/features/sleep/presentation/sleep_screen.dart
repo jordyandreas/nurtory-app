@@ -47,7 +47,7 @@ class _SleepScreenState extends ConsumerState<SleepScreen>
   }
 
   @override
-  String get deletedMessage => context.l10n.sleepDeleted;
+  String deletedMessageOf(SleepEntry log) => context.l10n.sleepDeleted;
 
   @override
   Widget build(BuildContext context) {

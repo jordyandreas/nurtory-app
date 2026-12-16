@@ -39,7 +39,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen>
   }
 
   @override
-  String get deletedMessage => context.l10n.feedDeleted;
+  String deletedMessageOf(FeedEntry log) => context.l10n.feedDeleted;
 
   @override
   Widget build(BuildContext context) {

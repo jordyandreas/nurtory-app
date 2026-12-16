@@ -39,7 +39,7 @@ class _PumpScreenState extends ConsumerState<PumpScreen>
   }
 
   @override
-  String get deletedMessage => context.l10n.pumpDeleted;
+  String deletedMessageOf(PumpEntry log) => context.l10n.pumpDeleted;
 
   @override
   Widget build(BuildContext context) {

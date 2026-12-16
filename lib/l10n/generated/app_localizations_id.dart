@@ -584,4 +584,25 @@ class AppLocalizationsId extends AppLocalizations {
   String sleepForDuration(String duration) {
     return 'selama $duration';
   }
+
+  @override
+  String get homeTimelineTitle => 'Hari ini';
+
+  @override
+  String get homeTimelineEmpty => 'Belum ada catatan hari ini.';
+
+  @override
+  String get homeFilterAll => 'Semua';
+
+  @override
+  String get homeFilterLabel => 'Tampilkan jenis catatan';
+
+  @override
+  String get homeFilterEmptyFeed => 'Belum ada susu pada tanggal ini.';
+
+  @override
+  String get homeFilterEmptyPump => 'Belum ada pompa pada tanggal ini.';
+
+  @override
+  String get homeFilterEmptySleep => 'Belum ada tidur pada tanggal ini.';
 }

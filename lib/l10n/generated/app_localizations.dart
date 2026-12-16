@@ -1087,6 +1087,48 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'selama {duration}'**
   String sleepForDuration(String duration);
+
+  /// No description provided for @homeTimelineTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini'**
+  String get homeTimelineTitle;
+
+  /// No description provided for @homeTimelineEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada catatan hari ini.'**
+  String get homeTimelineEmpty;
+
+  /// No description provided for @homeFilterAll.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua'**
+  String get homeFilterAll;
+
+  /// No description provided for @homeFilterLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Tampilkan jenis catatan'**
+  String get homeFilterLabel;
+
+  /// No description provided for @homeFilterEmptyFeed.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada susu pada tanggal ini.'**
+  String get homeFilterEmptyFeed;
+
+  /// No description provided for @homeFilterEmptyPump.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pompa pada tanggal ini.'**
+  String get homeFilterEmptyPump;
+
+  /// No description provided for @homeFilterEmptySleep.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada tidur pada tanggal ini.'**
+  String get homeFilterEmptySleep;
 }
 
 class _AppLocalizationsDelegate
